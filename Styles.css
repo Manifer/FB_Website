@@ -23,7 +23,7 @@ table {
 }
 .container {
     display: flex;
-    height: 1500px;
+    height: auto;
     margin-left: 150px;
 }
 .add_drop {
