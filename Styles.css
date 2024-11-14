@@ -23,7 +23,7 @@ table {
 }
 .container {
     display: flex;
-    height: auto;
+    height: 1500px;
     margin-left: 150px;
     flex-direction: column;
 }
