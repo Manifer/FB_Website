@@ -18,11 +18,12 @@ table {
     padding-left: 40px;
     padding-right: 40px;
     padding-top: 35px;
-    position: sticky;
+    position: fixed;
     clear: right;
 }
 .container {
     display: flex;
+    height: 1500px;
 }
 .add_drop {
     height: 30px;
