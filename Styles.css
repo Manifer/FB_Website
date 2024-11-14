@@ -25,6 +25,7 @@ table {
     display: flex;
     height: auto;
     margin-left: 150px;
+    flex-direction: column;
 }
 .buttonsize {
     height: 30px;
