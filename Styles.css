@@ -74,3 +74,15 @@ button img:hover {
 .testbgcolour {
     background-color: orange;
 }
+
+caption {
+    font-size: 20px;
+}
+
+#starters {
+    scroll-margin-top: 120px;
+}
+
+#main {
+    scroll-margin-top: 120px;
+}
