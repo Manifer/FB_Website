@@ -666,7 +666,8 @@
                             </div>
                         </td>
                     </tr>
-                    <tr>
+                    <!-- This row will be shown when items are added to the order -->
+                    <tr id="order-section" style="display: none;">
                         <td colspan="2">
                             <h3>Your Order</h3>
                             <!-- This will be replaced with the order items (each item will be displayed as a row with item name and price) -->
@@ -683,12 +684,13 @@
                             </table>
                         </td>
                     </tr>
-                    <tr>
+                    <!-- This row will show the total price -->
+                    <tr id="total-price-row" style="display: none;">
                         <td>
                             <h4>Total Price: $<span id="total-price">0.00</span></h4>
                         </td>
                         <td>
-                            <!--blank placeholder-->
+                            <!-- Blank placeholder -->
                         </td>
                     </tr>
                 </table>
@@ -696,11 +698,7 @@
     </div>
 
     
-
-
-
-    <script src="Javascript copy.js"></script>
-
+    <script src="Javascript copy.js" defer></script>
     
 </body>
 </html>
