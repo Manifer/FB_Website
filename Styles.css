@@ -237,3 +237,37 @@ caption {
     color: #FFF0B5;
 }
 
+/*----------Order specific section-----------*/
+.addToOrderFlex{
+    display: flex;
+    justify-content: center;
+}
+
+.buttonSizeOrder{
+    height:50px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid black;
+    background: linear-gradient(to right, rgba(255,74,56), rgba(254,143,76));
+    cursor: pointer;
+    flex-grow: 0.5; 
+}
+
+.containerImgOrd {
+    display: flex;
+    width: 200px;
+    background-color: #FFF0B5;
+}
+
+.orderList{
+    list-style-type:none;
+    text-align: left;
+}
+
+.roundedBorderOrd {
+    border: 2px solid #E55132; 
+    border-radius: 10px; 
+    padding: 10px;
+    overflow: hidden;
+    background-color: #D92937;
+}
