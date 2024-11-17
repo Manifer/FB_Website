@@ -152,6 +152,11 @@ button img:hover {
     background-color: #D92937;
 }
 
+.textdescription {
+    background: linear-gradient(to right, rgba(255,74,56), rgba(254,143,76));
+    color: #FFF0B5;
+}
+
 .containerfull {
     display: flex;
     flex-direction: row;
