@@ -826,15 +826,6 @@
         <!--Order Section-->
         <div style="margin-top: 50px;">
             <table class="roundedBorderOrd">
-                <tr>
-                    <td colspan="2">
-                        <div class="addToOrderFlex">
-                            <button id="add-to-order" class="buttonSizeOrder">
-                                Add to Order
-                            </button>
-                        </div>
-                    </td>
-                </tr>
                 <!-- This row will be shown when items are added to the order -->
                 <tr id="order-section" style="display: none;">
                     <td colspan="2">
@@ -845,6 +836,7 @@
                                 <tr>
                                     <th>Item Description</th>
                                     <th>Price</th>
+                                    <th>Remove</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -856,7 +848,7 @@
                 <!-- This row will show the total price -->
                 <tr id="total-price-row" style="display: none;">
                     <td>
-                        <h4>Total Price: $<span id="total-price">0.00</span></h4>
+                        <h4 style="text-align: right;">Total Price: $<span id="total-price">0.00</span></h4>
                     </td>
                     <td>
                         <!-- Blank placeholder -->
