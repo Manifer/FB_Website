@@ -42,52 +42,23 @@ body {
 
 .container {
     display: flex;
-    height: 1500px;
+    height: auto;
     margin-left: 150px;
     flex-direction: column;
+    position: relative;
 }
 
 .menutext {
-    background-color: #FFF0B5;
     color: #D92937;
     font-size: 45px;
     text-decoration: underline dotted;
     padding-top: 20px;
-    padding-bottom: 15px;
 }
 
-.buttonsize {
-    height: 30px;
-    width: 30px;
-    padding: 0;
-    border: 1px solid black;
-    background-color: transparent;
-    cursor: pointer;
-}
-
-.buttonsize4 {
-    height: 35px;
-    width: 35px;
-    padding: 0;
-    border: 1px solid black;
-    background-color: transparent;
-    cursor: pointer;
-}
-
-.buttonspace {
-    margin-left: 5px;
-    margin-right: 35px;
-}
-
-button img {
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    transition: 0.15s;
-}
-
-button img:hover {
-    opacity: 0.5;
+.menunavtext {
+    position: sticky;
+    background-color: #FFF0B5;
+    top: 0;    
 }
 
 .quantity {
@@ -160,19 +131,25 @@ button img:hover {
     flex-direction: column;
     width: 410px;
     padding: 20px;
+    text-align: left;
 }
 
 .addToOrderMenu {
-    background-color: transparent;
+    background: linear-gradient(to right, rgba(255, 89, 61), rgba(254, 129, 72));
     color: white;
-    font-size: 21px;
+    font-size: 15px;
     border: 1px solid white;
     border-radius: 20px;
     cursor: pointer;
-    padding: 6px 26px;
-    width: 200px;
+    padding: 7px 20px;
+    width: 135px;
     align-items: center;
-    margin-top: 130px;
+    margin-right: 13px;
+    transition: 0.15s;
+}
+
+.addToOrderMenu:hover {
+    opacity: 0.8;
 }
 
 .radiogroup {
@@ -214,6 +191,7 @@ button img:hover {
     text-align: left;
     color: #262a2b;
     font-weight: bold;
+    padding-left: 5px;
 }
 
 .menudescrip {
@@ -243,27 +221,27 @@ caption {
 }
 
 #starters {
-    scroll-margin-top: 176px;
+    scroll-margin-top: 140px;
 }
 
 #main {
-    scroll-margin-top: 176px;
+    scroll-margin-top: 140px;
 }
 
 #sides {
-    scroll-margin-top: 176px;
+    scroll-margin-top: 140px;
 }
 
 #specials {
-    scroll-margin-top: 176px;
+    scroll-margin-top: 140px;
 }
 
 #drinks {
-    scroll-margin-top: 176px;
+    scroll-margin-top: 140px;
 }
 
 #deserts {
-    scroll-margin-top: 176px;
+    scroll-margin-top: 140px;
 }
 
 
