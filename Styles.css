@@ -153,7 +153,7 @@ button img:hover {
 }
 
 .textdescription {
-    background: linear-gradient(to right, rgba(255,74,56), rgba(254,143,76));
+    background: linear-gradient(to right, rgba(255, 74, 56), rgba(254, 143, 76));
     color: #FFF0B5;
     font-size: 21px;
     display: flex;
@@ -172,7 +172,24 @@ button img:hover {
     padding: 6px 26px;
     width: 200px;
     align-items: center;
-    margin-top: 170px;
+    margin-top: 130px;
+}
+
+.radiogroup {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-left: 5px;
+}
+
+.radiogroup label {
+    width: 100px;
+    text-align: right;
+    margin-right: 10px;
+}
+
+.radiogroup p {
+    margin: 0;
 }
 
 .containerfull {
