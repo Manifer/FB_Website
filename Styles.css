@@ -65,9 +65,13 @@ body {
 
 .homenav-links a {
     text-decoration: none;
-    color: #fff;
+    color: #ffffff;
+    background-color: #F0A500; /* Button background color */
+    padding: 10px 20px;
+    border-radius: 20px; /* Rounded corners */
     font-size: 1rem;
-    transition: color 0.3s ease;
+    font-weight: bold;
+    transition: all 0.3s ease;
 }
 
 .homenav-links a:hover {
