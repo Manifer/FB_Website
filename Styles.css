@@ -27,24 +27,32 @@ body {
     align-items: center;
     max-width: 3000px;
     margin: auto 0;
-    padding: 0 0 0 20px;
+    padding: 0 0 0 10px;
 }
 
 /* Restaurant Name Styling */
 .home-restaurant-name {
-    font-size: 3.5rem;
+    font-size: 3rem;
     display: flex;
     line-height: 0;
 }
 
 .sunway {
     font-family: 'Bebas Neue', sans-serif;
-    color: #ffffff;
+    color: #FFF0B5;
+    font-weight:100;
 }
 
 .sizzle {
     font-family: 'Yellowtail', cursive;
-    color: #f0a500; /* Accent color */
+    color: #f0a500; 
+    font-weight: 100;
+    text-shadow:
+    1.5px 1.5px 0 #FFF0B5,  /* Outline color (bottom-right) */
+    -1.5px 1.5px 0 #FFF0B5, /* Outline color (bottom-left) */
+    1.5px -1.5px 0 #FFF0B5, /* Outline color (top-right) */
+    -1.5px -1.5px 0 #FFF0B5;/* Outline color (top-left) */
+
 }
 
 /* Navigation Links */
