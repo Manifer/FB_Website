@@ -11,6 +11,73 @@ table {
 body {
     background-color: #262a2b;
 }
+
+
+/* Navbar Styles */
+.homenavbar {
+    background-color: #262a2b; /* Dark background color */
+    padding: 0px 0px;
+    box-shadow: 0 10px  rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.homenavbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 3000px;
+    margin: auto 0;
+    padding: 0 0 0 20px;
+}
+
+/* Restaurant Name Styling */
+.home-restaurant-name {
+    font-size: 3.5rem;
+    display: flex;
+    line-height: 0;
+}
+
+.sunway {
+    font-family: 'Bebas Neue', sans-serif;
+    color: #ffffff;
+}
+
+.sizzle {
+    font-family: 'Yellowtail', cursive;
+    color: #f0a500; /* Accent color */
+}
+
+/* Navigation Links */
+.homenav-links {
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.homenav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.homenav-links a:hover {
+    color: #f0a500; /* Highlight color on hover */
+}
+
+/* Login Button with Image */
+.login-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.login-icon:hover {
+    transform: scale(1.1);
+}
+
 .nav {
     float: left;
     width: 90px;
