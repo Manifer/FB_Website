@@ -16,24 +16,25 @@ body {
 /* Navbar Styles */
 .homenavbar {
     background-color: #262a2b; /* Dark background color */
-    padding: 10px 20px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 0px 0px;
+    box-shadow: 0 10px  rgba(0, 0, 0, 0.1);
+    overflow: hidden;
 }
 
 .homenavbar-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
+    max-width: 3000px;
+    margin: auto 0;
+    padding: 0 0 0 20px;
 }
 
 /* Restaurant Name Styling */
 .home-restaurant-name {
-    font-size: 1.8rem;
+    font-size: 3.5rem;
     display: flex;
-    align-items: center;
-    gap: 5px;
+    line-height: 0;
 }
 
 .sunway {
