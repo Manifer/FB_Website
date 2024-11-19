@@ -345,7 +345,7 @@ caption {
     flex-grow: 0.5; 
 }
 
-.containerImgOrd {
+.containerImgOrd { /*Table*/
     display: flex;
     width: 200px;
     background-color: #FFF0B5;
@@ -356,7 +356,7 @@ caption {
     text-align: left;
 }
 
-.roundedBorderOrd {
+.roundedBorderOrd { /*Order section bg*/
     border: 2px solid #E55132; 
     border-radius: 10px; 
     padding: 10px;

@@ -4,11 +4,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Define prices for each item (example for 26 items)
     const itemPrices = {
-        1: 10.00,
-        2: 15.00,
-        3: 20.00,
-        4: 12.50,
+        1: 7.00,
+        2: 6.00,
+        3: 8.00,
+        4: 6.50,
         5: 8.00,
+        15: 20.00,
+        16: 16.00,
         // Add prices for all items up to Item 26
         26: 22.00
     };
