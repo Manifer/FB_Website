@@ -59,7 +59,7 @@ body {
 .homenav-links {
     list-style-type: none;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     gap: 25px;
 }
 
