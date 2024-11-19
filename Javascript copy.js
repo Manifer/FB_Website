@@ -143,24 +143,43 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
+    
+    //function toggleSelection(event, radioButton) {
+        //if (radioButton.checked) {
+            // Prevent the radio button from staying selected
+          //  event.preventDefault();
+            //radioButton.checked = false;
+        //} else {
+            // Allow selection if it wasn't already selected
+          //  radioButton.checked = true;
+        //}
+    //}
 
-    function toggleSelection(radioButton) {
-        // If the radio button is already selected, unselect it
-        if (radioButton.checked) {
-          radioButton.checked = false;
-        } else {
-          // If the radio button is not selected, select it
-          radioButton.checked = true;
+    function enablebutton() {      
+        for (let i = 1; i <= 6; i++) {
+            const hotRadio = document.getElementById(`hot${i}`);
+            const coldRadio = document.getElementById(`cold${i}`);
+            const button = document.getElementById(`addToOrder${16+i}`);
+
+                if (!hotRadio.checked && !coldRadio.checked) {
+                    button.disabled = true;
+                } else {
+                    button.disabled = false;
+                }
+            
         }
-      }
-      
-      // Attach event listeners to toggle selection when clicked
-      document.querySelectorAll('input[type="radio"]').forEach((radio) => {
-        radio.addEventListener('click', function(event) {
-          toggleSelection(event.target);
+    }
+
+    // Add event listeners to the radio buttons once the DOM is fully loaded
+
+        // Attach event listeners to all radio buttons for the "Hot" and "Cold" choices
+        document.querySelectorAll('input[type="radio"]').forEach((radio) => {
+            radio.addEventListener('change', enablebutton); // Trigger getHotCold when any radio button is changed
         });
-      });
-      
+
+        // Call getHotCold initially to set the correct state of the buttons
+        enablebutton();
+
     
 });
 
