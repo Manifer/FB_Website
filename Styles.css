@@ -335,7 +335,7 @@ caption {
     justify-content: center;
 }
 
-.buttonSizeOrder{
+/* .buttonSizeOrder{
     height:50px;
     padding: 0;
     border-radius: 10px;
@@ -343,7 +343,7 @@ caption {
     background: linear-gradient(to right, rgba(255,74,56), rgba(254,143,76));
     cursor: pointer;
     flex-grow: 0.5; 
-}
+} */
 
 .containerImgOrd { /*Table*/
     display: flex;
