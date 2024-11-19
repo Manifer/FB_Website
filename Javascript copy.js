@@ -166,19 +166,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     button.disabled = false;
                 }
-            
         }
     }
-
     // Add event listeners to the radio buttons once the DOM is fully loaded
 
-        // Attach event listeners to all radio buttons for the "Hot" and "Cold" choices
-        document.querySelectorAll('input[type="radio"]').forEach((radio) => {
-            radio.addEventListener('change', enablebutton); // Trigger getHotCold when any radio button is changed
-        });
+    // Attach event listeners to all radio buttons for the "Hot" and "Cold" choices
+    document.querySelectorAll('input[type="radio"]').forEach((radio) => {
+        radio.addEventListener('change', enablebutton); // Trigger getHotCold when any radio button is changed
+    });
 
-        // Call getHotCold initially to set the correct state of the buttons
-        enablebutton();
+    // Call getHotCold initially to set the correct state of the buttons
+    enablebutton();
 
     
 });
