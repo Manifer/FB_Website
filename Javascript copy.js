@@ -143,6 +143,24 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
+
+    function toggleSelection(radioButton) {
+        // If the radio button is already selected, unselect it
+        if (radioButton.checked) {
+          radioButton.checked = false;
+        } else {
+          // If the radio button is not selected, select it
+          radioButton.checked = true;
+        }
+      }
+      
+      // Attach event listeners to toggle selection when clicked
+      document.querySelectorAll('input[type="radio"]').forEach((radio) => {
+        radio.addEventListener('click', function(event) {
+          toggleSelection(event.target);
+        });
+      });
+      
     
 });
 
