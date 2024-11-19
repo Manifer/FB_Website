@@ -125,4 +125,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         return totalPrice;
     }
+
+    function getHotCold() {
+        // Loop through the 6 drink items
+        for (let i = 1; i <= 6; i++) {
+            const hotRadio = document.getElementById(`hot${i}`);
+            const coldRadio = document.getElementById(`cold${i}`);
+            let selectedValue = '';
+    
+            // Check if the hot radio button is selected
+            if (hotRadio.checked) {
+                selectedValue = 'Hot';
+            } 
+            // Check if the cold radio button is selected
+            else if (coldRadio.checked) {
+                selectedValue = 'Cold';
+            }
+        }
+    }
+    
 });
+
