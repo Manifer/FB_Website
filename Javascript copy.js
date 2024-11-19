@@ -143,17 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
-    
-    //function toggleSelection(event, radioButton) {
-        //if (radioButton.checked) {
-            // Prevent the radio button from staying selected
-          //  event.preventDefault();
-            //radioButton.checked = false;
-        //} else {
-            // Allow selection if it wasn't already selected
-          //  radioButton.checked = true;
-        //}
-    //}
 
     function enablebutton() {      
         for (let i = 1; i <= 6; i++) {
@@ -172,10 +161,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Attach event listeners to all radio buttons for the "Hot" and "Cold" choices
     document.querySelectorAll('input[type="radio"]').forEach((radio) => {
-        radio.addEventListener('change', enablebutton); // Trigger getHotCold when any radio button is changed
+        radio.addEventListener('change', enablebutton); // Trigger enablebutton when any radio button is changed
     });
 
-    // Call getHotCold initially to set the correct state of the buttons
+    // Call enablebutton initially to set the correct state of the buttons
     enablebutton();
 
     
