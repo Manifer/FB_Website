@@ -1,0 +1,380 @@
+a {
+    text-decoration: none;
+    color: #FFF0B5;
+}
+table {
+    width: 100%;
+    text-align: center;
+    table-layout: fixed;
+}
+
+body {
+    background-color: #262a2b;
+}
+
+
+/* Navbar Styles */
+.homenavbar {
+    background-color: #262a2b; /* Dark background color */
+    padding: 0px 0px;
+    box-shadow: 0 10px  rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.homenavbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 3000px;
+    margin: auto 0;
+    padding: 0 0 0 10px;
+}
+
+/* Restaurant Name Styling */
+.home-restaurant-name {
+    font-size: 3rem;
+    display: flex;
+    line-height: 0;
+}
+
+.sunway {
+    font-family: 'Bebas Neue', sans-serif;
+    color: #FFF0B5;
+    font-weight:100;
+}
+
+.sizzle {
+    font-family: 'Yellowtail', cursive;
+    color: #f0a500; 
+    font-weight: 100;
+    text-shadow:
+    1.5px 1.5px 0 #FFF0B5,  /* Outline color (bottom-right) */
+    -1.5px 1.5px 0 #FFF0B5, /* Outline color (bottom-left) */
+    1.5px -1.5px 0 #FFF0B5, /* Outline color (top-right) */
+    -1.5px -1.5px 0 #FFF0B5;/* Outline color (top-left) */
+
+}
+
+/* Navigation Links */
+.homenav-links {
+    list-style-type: none;
+    display: flex;
+    align-items: flex-end;
+    gap: 25px;
+}
+
+.homenav-links a {
+    text-decoration: none;
+    color: #ffffff;
+    background-color: #F0A500; /* Button background color */
+    padding: 10px 20px;
+    border-radius: 20px; /* Rounded corners */
+    font-size: 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.homenav-links a:hover {
+    color: #f0a500; /* Highlight color on hover */
+}
+
+/* Login Button with Image */
+.login-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.login-icon:hover {
+    transform: scale(1.1);
+}
+
+.nav {
+    float: left;
+    width: 90px;
+    height: 100%;
+    background-color: #262a2b;
+    color: #FFF0B5;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 10px;
+    position: fixed;
+    clear: right;
+    border-right:#FFF0B5 1px solid;
+}
+
+.nav img {
+    padding: 0; /* Removes any padding */
+    margin-left: -9px;
+}
+
+.menunav {
+    border-collapse: collapse; 
+    border-radius: 20px; 
+    overflow: hidden;
+    background: linear-gradient(to right, rgba(254,52,24), rgba(254,143,47));
+}
+
+.container {
+    display: flex;
+    height: auto;
+    margin-left: 150px;
+    flex-direction: column;
+    position: relative;
+}
+
+.menutext {
+    color: #D92937;
+    font-size: 45px;
+    text-decoration: underline dotted;
+    padding-top: 20px;
+}
+
+.menunavtext {
+    position: sticky;
+    background-color: #FFF0B5;
+    top: 0;    
+}
+
+.menulink {
+    display: block; 
+    width: 100%; 
+    height: 100%;
+    transition: 0.15s;
+    cursor: pointer;
+}
+
+.menulink:hover {
+    color: #262a2b;
+}
+
+.quantity {
+    height: 30px;
+    width: 30px;
+    margin-right: 20px;
+    padding: 0;
+    border: 1px solid black;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.quantity-box {
+    pointer-events: none; 
+    height: 26px;
+    width: 26px;
+    text-align: center;
+    line-height: 30px;
+}
+
+.quantity-box4 {
+    pointer-events: none; 
+    height: 30px;
+    width: 30px;
+    text-align: center;
+    line-height: 30px;
+}
+
+.button_container {
+    display: flex; 
+    flex-direction: row; 
+    justify-content: flex-start;
+    margin-top: 3px;
+}
+
+.containerimgbut {
+    display: block;
+    width: 200px;
+    background-color: #FFF0B5;
+}
+
+.fooddesrciption {
+    background-color: #E55132;
+    color: #262a2b;
+}
+
+.foodborderleft {
+    background-color: #D92937;
+    width: 40px;
+}
+
+.foodborderright {
+    background-color: #D92937;
+    width: 65px;
+}
+
+.rounded-border-cell {
+    border: 2px solid #E55132; 
+    border-radius: 10px; 
+    padding: 10px;
+    overflow: hidden;
+    background-color: #D92937;
+}
+
+.textdescription {
+    background: linear-gradient(to right, rgba(255, 74, 56), rgba(254, 143, 76));
+    color: #FFF0B5;
+    font-size: 21px;
+    display: flex;
+    flex-direction: column;
+    width: 410px;
+    padding: 20px;
+    text-align: left;
+}
+
+.addToOrderMenu {
+    background: linear-gradient(to right, rgba(255, 89, 61), rgba(254, 129, 72));
+    color: white;
+    font-size: 15px;
+    border: 1px solid white;
+    border-radius: 20px;
+    cursor: pointer;
+    padding: 7px 20px;
+    width: 135px;
+    align-items: center;
+    margin-right: 13px;
+    transition: 0.15s;
+}
+
+.addToOrderMenu:hover {
+    opacity: 0.8;
+}
+
+.radiogroup {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-left: 5px;
+}
+
+.radiogroup label {
+    width: 100px;
+    text-align: right;
+    margin-right: 10px;
+}
+
+.radiogroup p {
+    margin: 0;
+}
+
+.containerfull {
+    display: flex;
+    flex-direction: row;
+    overflow: hidden;
+}
+
+.menuimage {
+    height: 150px; 
+    width: 150px; 
+    border: 1px solid black;
+}
+
+.menuimage4 {
+    height: 200px; 
+    width: 200px; 
+    border: 1px solid black;
+}
+
+.imgfont {
+    text-align: left;
+    color: #262a2b;
+    font-weight: bold;
+    padding-left: 5px;
+}
+
+.menudescrip {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.caption-button {
+    padding: 10px 40px;
+    background: linear-gradient(to bottom right, rgba(254,41,22), rgba(255,246,61));
+    color: rgba(254,254,244);
+    border: none;
+    border-radius: 20px;
+    text-align: center;
+    width: fit-content;
+}
+
+.captiontext {
+    font-weight: bold;
+    color: #FFF0B5;
+    text-decoration: underline dotted;
+    font-size: 35px;
+}
+
+caption {
+    font-size: 20px;
+}
+
+#starters {
+    scroll-margin-top: 140px;
+}
+
+#main {
+    scroll-margin-top: 140px;
+}
+
+#sides {
+    scroll-margin-top: 140px;
+}
+
+#specials {
+    scroll-margin-top: 140px;
+}
+
+#drinks {
+    scroll-margin-top: 140px;
+}
+
+#deserts {
+    scroll-margin-top: 140px;
+}
+
+
+
+.colorfontlo {
+    color: #FFF0B5;
+}
+
+/*----------Order specific section-----------*/
+.addToOrderFlex{
+    display: flex;
+    justify-content: center;
+}
+
+/* .buttonSizeOrder{
+    height:50px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid black;
+    background: linear-gradient(to right, rgba(255,74,56), rgba(254,143,76));
+    cursor: pointer;
+    flex-grow: 0.5; 
+} */
+
+.containerImgOrd { /*Table*/
+    display: flex;
+    width: 200px;
+    background-color: #FFF0B5;
+}
+
+.orderList{
+    list-style-type:none;
+    text-align: left;
+}
+
+.roundedBorderOrd { /*Order section bg*/
+    border: 2px solid #E55132; 
+    border-radius: 10px; 
+    padding: 10px;
+    overflow: hidden;
+    background-color: #D92937;
+}
+
+
+/*Test for different order table layout*/
