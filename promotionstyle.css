@@ -1,66 +1,97 @@
+/* General Styles */
 body {
-    font-family: Arial, sans-serif;
+    background-color: #262a2b; /* Dark background color */
+    font-family: Arial, sans-serif; /* Font style */
+    color: #FFFFFF; /* Default text color */
     margin: 0;
     padding: 0;
-    background-color: #f4f4f4;
 }
 
-.promotion-container {
-    max-width: 1200px;
-    margin: 0 auto;
+a {
+    text-decoration: none;
+    color: #FFF0B5; /* Light color for links */
+}
+
+a:hover {
+    color: #FFD700; /* Gold color on hover */
+}
+
+/* Navbar Styles */
+.nav {
+    background-color: #262a2b; /* Dark background color */
     padding: 20px;
+    box-shadow: 0 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* Stack links vertically */
+    align-items: flex-start; /* Align links to the left */
+}
+
+.nav img {
+    height: 100px;
+    width: 110px;
+    margin-bottom: 20px; /* Space below logo */
+}
+
+.nav a {
+    padding: 10px 15px; /* Padding around links */
+    transition: background-color 0.3s; /* Smooth transition */
+}
+
+.nav a:hover {
+    background-color: rgba(255, 240, 181, 0.2); /* Light background on hover */
+}
+
+/* Container Styles */
+.container {
+    padding: 20px;
+}
+
+/* Promotion Styles */
+.promotion-container {
     text-align: center;
 }
 
-h1 {
-    color: #ff6347; 
-    margin-bottom: 10px;
+.promotion {
+    display: flex;
+    justify-content: center; /* Center promotions */
+    align-items: flex-start; /* Align items at the start */
+    margin: 20px 0; /* Space between promotions */
+    border: 1px solid #FFF0B5; /* Border color */
+    border-radius: 8px; /* Rounded corners */
+    overflow: hidden; /* Prevent overflow */
+    background-color: #333; /* Darker background for promotions */
 }
 
-p {
-    font-size: 18px;
-    color: #333;
-    margin-bottom: 20px;
+.textdescription {
+    padding: 15px; /* Padding around text */
 }
 
 .images {
     display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
+    flex-direction: column; /* Stack images vertically */
+    align-items: center; /* Center images */
 }
 
-.image {
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    margin: 10px;
-    padding: 15px;
-    width: 300px; 
-    transition: transform 0.2s; 
+.radiogroup {
+    display: flex;
+    align-items: center; /* Align items in the radio group */
+    justify-content: center; /* Center items */
+    margin: 5px 0; /* Space between radio options */
 }
 
-.image img {
+.foodborderright, .foodborderleft {
+    width: 10px; /* Width of the borders */
+    background-color: #FFF0B5; /* Border color */
+}
+
+/* Footer Styles */
+footer {
+    text-align: center; /* Center footer text */
+    padding: 20px; /* Padding around footer */
+    background-color: #1c1e1f; /* Dark background for footer */
+    color: #FFF0B5; /* Light color for footer text */
+    position: relative;
+    bottom: 0;
     width: 100%;
-    border-radius: 8px;
-}
-
-.image p {
-    margin-top: 10px;
-    font-weight: bold;
-    color: #555;
-}
-
-  {
-    transform: scale(1.05);
-}
-
-@media (max-width: 768px) {
-    .images {
-        flex-direction: column; 
-        align-items: center;
-    }
-
-    .image {
-        width: 90%; 
-    }
 }
