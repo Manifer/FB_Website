@@ -56,7 +56,6 @@ table {
         1.5px -1.5px 0 #FFF0B5, /* Outline color (top-right) */
         -1.5px -1.5px 0 #FFF0B5;/* Outline color (top-left) */
 }
-
 .container {
     padding: 20px; /* Optional: add some padding around the container */
 }
@@ -103,14 +102,19 @@ table {
 /* Style for individual image items */
 .image-item {
     display: flex;
-    flex-direction: column;        /* Stack the image and price vertically inside the image item */
+    flex-direction: column;        /* Stack the image, food name, and price vertically inside the image item */
     align-items: center;           /* Center the image and price text */
+    text-align: center;            /* Ensure everything inside is centered */
+    margin-bottom: 20px;           /* Optional: Add margin between items */
+    width: 200px;                  /* Optional: Set a fixed width for each image-item */
 }
 
-/* Optional: Adjust the image size */
-.image {
-    width: 150px; /* Set the width of the image */
-    height: auto; /* Maintain aspect ratio */
+/* Optional: Style for the food name */
+.food-name {
+    font-size: 1.2rem;  /* Adjust the font size for the food name */
+    color: #fff;        /* Text color for the food name */
+    margin: 10px 0;     /* Add some space above and below the food name */
+    font-weight: bold;  /* Optional: Make the food name bold */
 }
 
 /* Style for the price container */
