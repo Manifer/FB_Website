@@ -56,4 +56,16 @@ table {
         1.5px -1.5px 0 #FFF0B5, /* Outline color (top-right) */
         -1.5px -1.5px 0 #FFF0B5;/* Outline color (top-left) */
 }
+.flex-container {
+    display: flex;
+    justify-content: center; /* Aligns items horizontally center */
+    align-items: center;    /* Aligns items vertically center */
+    height: 100vh;         /* Full viewport height */
+    background-color: #f0f0f0; /* Optional background color */
+}
 
+.promotion {
+    font-size: 2rem; /* Font size for the promotion text */
+    font-weight: bold; /* Bold text */
+    color: #333; /* Text color */
+}
