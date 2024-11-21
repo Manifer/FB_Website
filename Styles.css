@@ -363,6 +363,12 @@ caption {
     background-color: #FFF0B5;
 }
 
+.rButton{
+    cursor: pointer;
+    font: red;
+    content: "X";
+}
+
 .orderList{
     list-style-type:none;
     text-align: left;
