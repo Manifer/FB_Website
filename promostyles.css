@@ -67,5 +67,20 @@ table {
 .promotion {
     font-size: 2rem; /* Font size for the promotion text */
     font-weight: bold; /* Bold text */
-    color: #333; /* Text color */
+    color: #fff; /* Change text color to white for contrast */
+    background-color: #000; /* Set background color to black */
+    padding: 20px; /* Add some padding for better appearance */
+    border-radius: 5px; /* Optional: add rounded corners */
+}
+}
+.image-container {
+    display: flex;                  /* Use flexbox for horizontal layout */
+    justify-content: center;        /* Center images horizontally */
+    margin-top: 20px;              /* Add some space above the images */
+}
+
+.image {
+    width: 200px;                  /* Set a width for the images */
+    height: auto;                  /* Maintain aspect ratio */
+    margin: 0 10px;                /* Add some space between images */
 }
