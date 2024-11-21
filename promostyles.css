@@ -56,22 +56,28 @@ table {
         1.5px -1.5px 0 #FFF0B5, /* Outline color (top-right) */
         -1.5px -1.5px 0 #FFF0B5;/* Outline color (top-left) */
 }
+.container {
+    padding: 20px; /* Optional: add some padding around the container */
+}
+
 .flex-container {
     display: flex;
     justify-content: center; /* Aligns items horizontally center */
-    align-items: center;    /* Aligns items vertically center */
-    height: 100vh;         /* Full viewport height */
+    height: auto; /* Adjust height as needed */
     background-color: #f0f0f0; /* Optional background color */
 }
 
 .promotion {
     font-size: 2rem; /* Font size for the promotion text */
     font-weight: bold; /* Bold text */
-    color: #fff; /* Change text color to white for contrast */
-    background-color: #000; /* Set background color to black */
+    color: #fff; /* Text color */
+    background-color: #262a2b; /* Set background color to black */
     padding: 20px; /* Add some padding for better appearance */
     border-radius: 5px; /* Optional: add rounded corners */
+    width: 100%; /* Make promotion take full width */
+    text-align: center; /* Center the text */
 }
+
 .image-promotion-container {
     display: flex;
     flex-direction: column; /* Stack promotion above images */
@@ -84,20 +90,51 @@ table {
     color: #fff; /* White text */
     font-size: 1.5rem; /* Font size for promotion text */
     font-weight: bold; /* Bold text */
-    width: 30%; /* Take up 30% of the width */
-    text-align: center; /* Center the text */
-    padding: 10px; /* Add some padding */
-    border-radius: 5px; /* Optional: add rounded corners */
-    margin-bottom: 10px; /* Space between promotion and images */
 }
 
+/* Style for the image container to display items horizontally */
 .image-container {
-    display: flex; /* Use flexbox for horizontal layout */
-    justify-content: center; /* Center images horizontally */
+    display: flex;               /* Use flexbox to align items horizontally */
+    justify-content: space-around; /* Space the items evenly */
+    gap: 20px;                   /* Optional: Add some space between the images */
 }
 
-.image {
-    width: 200px; /* Set a width for the images */
-    height: auto; /* Maintain aspect ratio */
-    margin: 0 10px; /* Add some space between images */
+/* Style for individual image items */
+.image-item {
+    display: flex;
+    flex-direction: column;        /* Stack the image, food name, and price vertically inside the image item */
+    align-items: center;           /* Center the image and price text */
+    text-align: center;            /* Ensure everything inside is centered */
+    margin-bottom: 20px;           /* Optional: Add margin between items */
+    width: 200px;                  /* Optional: Set a fixed width for each image-item */
+}
+
+/* Optional: Style for the food name */
+.food-name {
+    font-size: 1.2rem;  /* Adjust the font size for the food name */
+    color: #fff;        /* Text color for the food name */
+    margin: 10px 0;     /* Add some space above and below the food name */
+    font-weight: bold;  /* Optional: Make the food name bold */
+}
+
+/* Style for the price container */
+.price-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    gap: 15px; /* Add space between the original price and the discounted price */
+}
+
+/* Strikethrough style for the original price */
+.original-price {
+    text-decoration: line-through;  /* Add the strikethrough */
+    color: #ff0000; /* Optional: Change the color to red for emphasis */
+    margin-right: 10px; /* Adds space between the original price and the discounted price */
+}
+
+/* Style for the discounted price */
+.discounted-price {
+    color: #00aaff; /* Optional: Change to a different color to highlight the discount */
+    font-weight: bold;
 }
