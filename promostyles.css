@@ -59,8 +59,8 @@ table {
 .flex-container {
     display: flex;
     justify-content: center; /* Aligns items horizontally center */
-    align-items: center;    /* Aligns items vertically center */
-    height: 100vh;         /* Full viewport height */
+    /* Removed align-items to prevent vertical centering */
+    height: auto; /* Adjust height as needed */
     background-color: #f0f0f0; /* Optional background color */
 }
 
@@ -71,6 +71,8 @@ table {
     background-color: #000; /* Set background color to black */
     padding: 20px; /* Add some padding for better appearance */
     border-radius: 5px; /* Optional: add rounded corners */
+    width: 100%; /* Make promotion take full width */
+    text-align: center; /* Center the text */
 }
 
 .image-promotion-container {
@@ -94,8 +96,7 @@ table {
 
 .image-container {
     display: flex; /* Use flexbox for horizontal layout */
-    justify-content: center; /* Center images horizontally */
-}
+   
 
 .image {
     width: 200px; /* Set a width for the images */
