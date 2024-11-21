@@ -109,6 +109,21 @@ table {
     width: 200px;                  /* Optional: Set a fixed width for each image-item */
 }
 
+/* Added 30% OFF label flexbox */
+.discount-label {
+    display: flex;
+    justify-content: center; /* Center the text */
+    align-items: center; /* Vertically center the text */
+    background-color: #ff5733; /* Eye-catching background color */
+    color: white; /* Text color */
+    font-weight: bold; /* Make the text bold */
+    font-size: 1.2rem; /* Adjust font size */
+    width: 100%; /* Make it full width */
+    padding: 5px; /* Add padding for spacing */
+    border-radius: 5px; /* Optional: rounded corners */
+    margin-bottom: 10px; /* Space between the label and the image */
+}
+
 /* Food and Price Combined Flexbox */
 .food-price-container {
     display: flex;
