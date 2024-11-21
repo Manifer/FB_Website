@@ -83,21 +83,21 @@ document.addEventListener('DOMContentLoaded', () => {
             // Update the order summary immediately
             addToOrder();  // Rebuild the order table with the latest quantities
 
-            // Optionally, remove the "Add to Order" button if all items are added
-            document.getElementById(`add-to-order-${i}`).style.display = 'none'; // Hide the individual button after adding an item
+            // // Optionally, remove the "Add to Order" button if all items are added
+            // document.getElementById(`add-to-order-${i}`).style.display = 'none'; // Hide the individual button after adding an item
         });
     }
 
     // Function to calculate the total price of the order
-    function calculateTotalPrice() {
-        let totalPrice = 0;
-        for (let i = 1; i <= 26; i++) {
-            if (quantities[i] > 0) {
-                totalPrice += itemPrices[i] * quantities[i];
-            }
-        }
-        return totalPrice;
-    }
+    // function calculateTotalPrice() {
+    //     let totalPrice = 0;
+    //     for (let i = 1; i <= 26; i++) {
+    //         if (quantities[i] > 0) {
+    //             totalPrice += itemPrices[i] * quantities[i];
+    //         }
+    //     }
+    //     return totalPrice;
+    // }
 
     // Function to add items to the order and calculate the price
     function addToOrder() {
@@ -122,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (quantities[i] > 0) {
                 const itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
 
+                // Create the Order Row
                 const listItem = document.createElement('tr');
                 // Create the "Remove" button (X)
                 const removeButton = document.createElement('button');
@@ -138,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     totalPriceDisplay.textContent = totalPrice.toFixed(2); // Display the updated total
                 });
 
-                // Add the remove button to the rightmost column
+                // Dynamically add the item/quantity, price per (item*quantity), and the remove button
                 listItem.innerHTML = `
                     <td style="text-align: "center"; padding: 8px; border: 0px solid #ddd;">Item ${i}: Quantity ${quantities[i]}</td>
                     <td style="text-align: "center"; padding: 8px; border: 0px solid #ddd;">$${itemTotal.toFixed(2)}</td>
