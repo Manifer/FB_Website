@@ -26,7 +26,7 @@ body{
 
 .wrapper{
     width: 420px;
-    background: transparent;
+    background-color: rgba(38, 42, 43, .4);
     border: 2px solid rgb(255, 255, 255, .2);
     backdrop-filter: blur(5px);
     color: #FFF0b5;
@@ -136,13 +136,12 @@ body{
     border-radius: 25px;
     background-color: rgba(38, 42, 43, .5);
     backdrop-filter: blur(20px);
-    padding: 0 0 0px 25px;
+    padding: 0px 0 10px 0px;
 }
 
-.contactbtn i{
-    /* font-size: 30px;
-    position: absolute;
-    right: 125px;
-    bottom: 30px;
-    z-index: 10; */
+.contactbtn span i{
+    /* position: absolute; */
+    
+    font-size: 30px;
+    transform: translateY(5px);
 }
