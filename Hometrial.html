@@ -840,26 +840,32 @@
             <table class="roundedBorderOrd">
                 <caption class="captiontext" style="text-align: left;" id = "order">Order</caption>
                 <!-- This row will be shown when items are added to the order -->
-                <tr id="order-section" style="display: none;">
-                    <td colspan="2">
+                <tr class="order-section" style="display: none;">
+                    <td colspan="3">
                         <h3>Your Order</h3>
+                        </td>
+                </tr>
+                    <tr class="order-section" style="display: none;">
+                        <th colspan="1">Item Description</th>
+                        <th colspan="1">Price</th>
+                        <th colspan="1">Remove</th>
+                    </tr>
+                        <td colspan="3">
                         <!-- This will be replaced with the order items (each item will be displayed as a row with item name and price) -->
-                        <table id="order-summary" class="orderList" style="width: 100%;">
-                            <thead>
-                                <tr>
-                                    <th>Item Description</th>
-                                    <th>Price</th>
-                                    <th>Remove</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <!-- Items will be dynamically inserted here -->
-                            </tbody>
-                        </table>
+                        <div style="border: 1px solid black">
+                            <table id="order-summary" class="orderList" style="width: 100%; text-align: center;">
+                                <tbody>
+                                    <!-- Items will be dynamically inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
                     </td>
                 </tr>
                 <!-- This row will show the total price -->
                 <tr id="total-price-row" style="display: none;">
+                    <td colspan="1">
+
+                    </td>
                     <td>
                         <h4 style="text-align: right;">Total Price: $<span id="total-price">0.00</span></h4>
                     </td>

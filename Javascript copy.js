@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Define prices for each item (example for 26 items)
     const itemPrices = {
-        //starters
+        //starters (distinct)
         1: 7.00,
         2: 6.00,
         3: 8.00,
@@ -33,12 +33,12 @@ document.addEventListener('DOMContentLoaded', () => {
         20: 9.50,
         21: 11.00,
         22: 12.50,
-        //sides
+        //sides (distinct)
         23: 4.00,
         24: 4.50,
         25: 3.50,
         26: 4.50,
-        //specials
+        //specials (distinct)
         27: 20.00,
         28: 16.00,
         //drink1
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         //drink6
         39: 8.00,
         40: 11.00,
-        //deserts
+        //deserts (distinct)
         41: 13.00,
         42: 10.00,
         43: 11.50,
@@ -108,7 +108,10 @@ document.addEventListener('DOMContentLoaded', () => {
         orderSummary.innerHTML = '';  // Remove previous rows in the table
         
         // Reveal the order section and total price row
-        document.getElementById('order-section').style.display = 'table-row';
+        const elements = document.getElementsByClassName('order-section');
+        for (let i = 0; i < elements.length; i++) {
+            elements[i].style.display = 'table-row';
+            }
         document.getElementById('total-price-row').style.display = 'table-row';
 
         let totalPrice = 0;
@@ -137,9 +140,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Add the remove button to the rightmost column
                 listItem.innerHTML = `
-                    <td style="padding: 8px; border: 1px solid #ddd;">Item ${i}: Quantity ${quantities[i]}</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">$${itemTotal.toFixed(2)}</td>
-                    <td style="padding: 8px; border: 1px solid #ddd;">${removeButton.outerHTML}</td>
+                    <td style="text-align: "center"; padding: 8px; border: 0px solid #ddd;">Item ${i}: Quantity ${quantities[i]}</td>
+                    <td style="text-align: "center"; padding: 8px; border: 0px solid #ddd;">$${itemTotal.toFixed(2)}</td>
+                    <td style="text-align: "center"; padding: 8px; border: 0px solid #ddd;">${removeButton.outerHTML}</td>
                 `;
                 orderSummary.appendChild(listItem); // Add the item to the order summary
                 totalPrice += itemTotal;  // Add item total to the overall total
@@ -177,23 +180,23 @@ document.addEventListener('DOMContentLoaded', () => {
         return totalPrice;
     }
 
-    function getHotCold() {
-        // Loop through the 6 drink items
-        for (let i = 1; i <= 6; i++) {
-            const hotRadio = document.getElementById(`hot${i}`);
-            const coldRadio = document.getElementById(`cold${i}`);
-            let selectedValue = '';
+    // function getHotCold() {
+    //     // Loop through the 6 drink items
+    //     for (let i = 1; i <= 6; i++) {
+    //         const hotRadio = document.getElementById(`hot${i}`);
+    //         const coldRadio = document.getElementById(`cold${i}`);
+    //         let selectedValue = '';
     
-            // Check if the hot radio button is selected
-            if (hotRadio.checked) {
-                selectedValue = 'Hot';
-            } 
-            // Check if the cold radio button is selected
-            else if (coldRadio.checked) {
-                selectedValue = 'Cold';
-            }
-        }
-    }
+    //         // Check if the hot radio button is selected
+    //         if (hotRadio.checked) {
+    //             selectedValue = 'Hot';
+    //         } 
+    //         // Check if the cold radio button is selected
+    //         else if (coldRadio.checked) {
+    //             selectedValue = 'Cold';
+    //         }
+    //     }
+    // }
 
     function enablebutton() {      
         for (let i = 1; i <= 6; i++) {
