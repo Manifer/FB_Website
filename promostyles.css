@@ -76,20 +76,26 @@ table {
     border-radius: 5px; /* Optional: add rounded corners */
     width: 100%; /* Make promotion take full width */
     text-align: center; /* Center the text */
+    margin-bottom: 40px; /* Space between the promotion and the rest of the page */
 }
 
+/* Add extra space above the '30% Off' banner */
 .image-promotion-container {
     display: flex;
     flex-direction: column; /* Stack promotion above images */
     align-items: center; /* Center the items */
-    margin-top: 20px; /* Add some space above */
+    margin-top: 40px; /* Add extra space above */
 }
 
+/* Add spacing to the promotion text itself */
 .image-promotion {
     background-color: #000; /* Black background */
     color: #fff; /* White text */
     font-size: 1.5rem; /* Font size for promotion text */
     font-weight: bold; /* Bold text */
+    padding: 10px 20px; /* Padding for better spacing */
+    border-radius: 5px; /* Rounded corners */
+    margin-bottom: 30px; /* Space between promotion and the next section */
 }
 
 /* Style for the image container to display items horizontally */
