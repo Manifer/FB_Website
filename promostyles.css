@@ -72,15 +72,32 @@ table {
     padding: 20px; /* Add some padding for better appearance */
     border-radius: 5px; /* Optional: add rounded corners */
 }
+.image-promotion-container {
+    display: flex;
+    flex-direction: column; /* Stack promotion above images */
+    align-items: center; /* Center the items */
+    margin-top: 20px; /* Add some space above */
 }
+
+.image-promotion {
+    background-color: #000; /* Black background */
+    color: #fff; /* White text */
+    font-size: 1.5rem; /* Font size for promotion text */
+    font-weight: bold; /* Bold text */
+    width: 30%; /* Take up 30% of the width */
+    text-align: center; /* Center the text */
+    padding: 10px; /* Add some padding */
+    border-radius: 5px; /* Optional: add rounded corners */
+    margin-bottom: 10px; /* Space between promotion and images */
+}
+
 .image-container {
-    display: flex;                  /* Use flexbox for horizontal layout */
-    justify-content: center;        /* Center images horizontally */
-    margin-top: 20px;              /* Add some space above the images */
+    display: flex; /* Use flexbox for horizontal layout */
+    justify-content: center; /* Center images horizontally */
 }
 
 .image {
-    width: 200px;                  /* Set a width for the images */
-    height: auto;                  /* Maintain aspect ratio */
-    margin: 0 10px;                /* Add some space between images */
+    width: 200px; /* Set a width for the images */
+    height: auto; /* Maintain aspect ratio */
+    margin: 0 10px; /* Add some space between images */
 }
