@@ -67,11 +67,12 @@ table {
 .promotion {
     font-size: 2rem; /* Font size for the promotion text */
     font-weight: bold; /* Bold text */
-    color: #fff; /* Change text color to white for contrast */
+    color: #fff; /* Text color */
     background-color: #000; /* Set background color to black */
     padding: 20px; /* Add some padding for better appearance */
     border-radius: 5px; /* Optional: add rounded corners */
 }
+
 .image-promotion-container {
     display: flex;
     flex-direction: column; /* Stack promotion above images */
@@ -98,6 +99,4 @@ table {
 
 .image {
     width: 200px; /* Set a width for the images */
-    height: auto; /* Maintain aspect ratio */
-    margin: 0 10px; /* Add some space between images */
-}
+    height: auto; /* Maintain aspect
