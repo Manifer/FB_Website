@@ -83,21 +83,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // Update the order summary immediately
             addToOrder();  // Rebuild the order table with the latest quantities
 
-            // // Optionally, remove the "Add to Order" button if all items are added
-            // document.getElementById(`add-to-order-${i}`).style.display = 'none'; // Hide the individual button after adding an item
         });
     }
-
-    // Function to calculate the total price of the order
-    // function calculateTotalPrice() {
-    //     let totalPrice = 0;
-    //     for (let i = 1; i <= 26; i++) {
-    //         if (quantities[i] > 0) {
-    //             totalPrice += itemPrices[i] * quantities[i];
-    //         }
-    //     }
-    //     return totalPrice;
-    // }
 
     // Function to add items to the order and calculate the price
     function addToOrder() {
@@ -120,16 +107,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Create the Order Row
                 const listItem = document.createElement('tr');
 
-                // Create the "Remove" button (X)
-                const removeButtonDetails = document.querySelectorAll('.rButton');
+                const removeButton = document.createElement('button');
+                removeButton.textContent = 'X';
+                removeButton.style.cursor = 'pointer';
+                removeButton.style.color = 'red';
 
-                removeButtonDetails.forEach(button => {
                 
                 // Add event listener to decrement the item and update the table when the "X" button is clicked
-                button.addEventListener('click', function() {
-                    // Find parent row of clicked button
-                    const row = this.closest('tr');
-                    const rowIndex = Array.from(row.parentNode.children).indexOf(row);
+                removeButton.addEventListener('click', () => {
                     quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
                     document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
                     removeItemFromOrder(listItem); // Remove the item row from the table
@@ -137,9 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     totalPriceDisplay.textContent = totalPrice.toFixed(2); // Display the updated total
                 
                 });
-            });
-
-                const removeButton = document.createElement('button');
+            
                 
                 // Dynamically add the item/quantity, price per (item*quantity), and the remove button
                 listItem.innerHTML = `
@@ -180,24 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         return totalPrice;
     }
-
-    // function getHotCold() {
-    //     // Loop through the 6 drink items
-    //     for (let i = 1; i <= 6; i++) {
-    //         const hotRadio = document.getElementById(`hot${i}`);
-    //         const coldRadio = document.getElementById(`cold${i}`);
-    //         let selectedValue = '';
-    
-    //         // Check if the hot radio button is selected
-    //         if (hotRadio.checked) {
-    //             selectedValue = 'Hot';
-    //         } 
-    //         // Check if the cold radio button is selected
-    //         else if (coldRadio.checked) {
-    //             selectedValue = 'Cold';
-    //         }
-    //     }
-    // }
 
     function enablebutton() {      
         for (let i = 1; i <= 6; i++) {
