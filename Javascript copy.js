@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Object to store quantity values for each item
     const quantities = {};
-
+    
     // Define prices for each item (example for 26 items)
     const itemPrices = {
         //starters (distinct)
@@ -108,11 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
         orderSummary.innerHTML = '';  // Remove previous rows in the table
         
         // Reveal the order section and total price row
-        const elements = document.getElementsByClassName('order-section');
-        for (let i = 0; i < elements.length; i++) {
-            elements[i].style.display = 'table-row';
-            }
-        document.getElementById('total-price-row').style.display = 'table-row';
+        toggleOrderSection(true);
 
         let totalPrice = 0;
 
@@ -158,6 +154,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Update total price after adding items
         totalPriceDisplay.textContent = totalPrice.toFixed(2); // Display the updated total price
+    }
+
+    // Reveal the order section and total price row function
+    function toggleOrderSection(Show){
+    const elements = document.getElementsByClassName('order-section');
+    for (let i = 0; i < elements.length; i++) {
+        elements[i].style.display = 'table-row';
+        }
+    document.getElementById('total-price-row').style.display = 'table-row';  
     }
 
     // Function to remove an item from the order
