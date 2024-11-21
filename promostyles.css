@@ -90,20 +90,28 @@ table {
     color: #fff; /* White text */
     font-size: 1.5rem; /* Font size for promotion text */
     font-weight: bold; /* Bold
-
+    }
+    /* Style for the image container to display items horizontally */
 .image-container {
-    display: flex; /* Use flexbox for horizontal layout */
-    justify-content: center; /* Center images horizontally */
-    gap: 20px; /* Add space between images */
+    display: flex;               /* Use flexbox to align items horizontally */
+    justify-content: space-around; /* Space the items evenly */
+    gap: 20px;                   /* Optional: Add some space between the images */
 }
 
-.image {
-    width: 300px; /* Set a fixed width for the images */
-    height: auto; /* Maintain aspect ratio */
-    max-width: 100%; /* Ensure images do not exceed the container width */
-    border-radius: 5px; /* Optional: add rounded corners to images */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Optional: add shadow for better appearance */
+/* Style for individual image items */
+.image-item {
+    display: flex;
+    flex-direction: column;        /* Stack the image and price vertically inside the image item */
+    align-items: center;           /* Center the image and price text */
 }
+
+/* Optional: Adjust the image size */
+.image {
+    width: 150px; /* Set the width of the image */
+    height: auto; /* Maintain aspect ratio */
+}
+
+
 /* Style for the price container */
 .price-container {
     display: flex;
