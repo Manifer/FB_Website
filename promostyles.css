@@ -104,3 +104,23 @@ table {
     border-radius: 5px; /* Optional: add rounded corners to images */
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Optional: add shadow for better appearance */
 }
+/* Style for the price container */
+.price-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+}
+
+/* Strikethrough style for the original price */
+.original-price {
+    text-decoration: line-through;  /* Add the strikethrough */
+    color: #ff0000; /* Optional: Change the color to red for emphasis */
+}
+
+/* Style for the discounted price */
+.discounted-price {
+    color: #00aaff; /* Optional: Change to a different color to highlight the discount */
+    font-weight: bold;
+}
+
