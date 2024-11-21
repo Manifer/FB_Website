@@ -14,6 +14,16 @@ body{
     background-size: cover; /* Ensures the image covers the entire area */
     background-position: center; /* Centers the image */
 }
+
+.arrowbtn i{
+    position:absolute;
+    left: 20px;
+    top: 20px;
+    font-size: 40px;
+    color: #FFF0b5;
+    font-weight: 300;
+}
+
 .wrapper{
     width: 420px;
     background: transparent;
@@ -22,10 +32,11 @@ body{
     color: #FFF0b5;
     border-radius: 15px;
     padding: 30px 40px;
-}
-.wrapper h1{
-    font-size: 36px;
     text-align: center;
+}
+.wrapper img{
+    height: 150px;
+    position: relative;
 }
 .wrapper .input-box{
     position: relative;
@@ -50,7 +61,7 @@ body{
 }
 
 .input-box input::placeholder {
-    color:#fff
+    color:#fff;
 }
 
 .input-box i{
@@ -91,6 +102,7 @@ body{
     cursor: pointer;
     font-size: 16px;
     color: #333;
+    background-color: #FFF0b5;
     font-weight: 600;
 }
 
@@ -108,4 +120,29 @@ body{
 
 .register-link p a:hover{
     text-decoration: underline;
+}
+
+.contactbtn button{
+    font-size: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 100;
+    position:absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 150px;
+    height: 50px;
+    color: #FFF0b5;
+    border: 3px solid #FFF0B8;
+    border-radius: 25px;
+    background-color: rgba(38, 42, 43, .5);
+    backdrop-filter: blur(20px);
+    padding: 0 0 0px 25px;
+}
+
+.contactbtn i{
+    /* font-size: 30px;
+    position: absolute;
+    right: 125px;
+    bottom: 30px;
+    z-index: 10; */
 }
