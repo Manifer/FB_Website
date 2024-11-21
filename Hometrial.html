@@ -840,19 +840,18 @@
             <table class="roundedBorderOrd">
                 <caption class="captiontext" style="text-align: left;" id = "order">Order</caption>
                 <!-- This row will be shown when items are added to the order -->
-                <tr class="order-section" style="display: none;">
-                    <td colspan="3">
+                <tr id="order-section" style="display: none;">
+                    <td colspan="2">
                         <h3>Your Order</h3>
-                    </td>
-                </tr>
-                <tr class="order-section" style="display: none;">
-                    <th colspan="1">Item Description</th>
-                    <th colspan="1">Price</th>
-                    <th colspan="1">Remove</th>
-                </tr>
-                    <td colspan="3">              
                         <!-- This will be replaced with the order items (each item will be displayed as a row with item name and price) -->
                         <table id="order-summary" class="orderList" style="width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Item Description</th>
+                                    <th>Price</th>
+                                    <th>Remove</th>
+                                </tr>
+                            </thead>
                             <tbody>
                                 <!-- Items will be dynamically inserted here -->
                             </tbody>
