@@ -1,0 +1,71 @@
+/* General Styles */
+body {
+    background-color: #262a2b;
+    margin: 0; /* Reset default margin */
+}
+
+a {
+    text-decoration: none;
+    color: #FFF0B5;
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    text-align: center;
+    table-layout: fixed;
+}
+
+/* Navbar Styles */
+.homenavbar {
+    background-color: #262a2b; /* Dark background color */
+    padding: 0;
+    box-shadow: 0 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.homenavbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px; /* Adjusted for better responsiveness */
+    margin: auto;
+    padding: 0 10px; /* Added padding for better spacing */
+}
+
+/* Restaurant Name Styling */
+.home-restaurant-name {
+    font-size: 3rem;
+    display: flex;
+    line-height: 1; /* Changed for better vertical alignment */
+}
+
+.sunway {
+    font-family: 'Bebas Neue', sans-serif;
+    color: #FFF0B5;
+    font-weight: 100;
+}
+
+.sizzle {
+    font-family: 'Yellowtail', cursive;
+    color: #f0a500; 
+    font-weight: 100;
+    text-shadow:
+        1.5px 1.5px 0 #FFF0B5,  /* Outline color (bottom-right) */
+        -1.5px 1.5px 0 #FFF0B5, /* Outline color (bottom-left) */
+        1.5px -1.5px 0 #FFF0B5, /* Outline color (top-right) */
+        -1.5px -1.5px 0 #FFF0B5;/* Outline color (top-left) */
+}
+.flex-container {
+    display: flex;
+    justify-content: center; /* Aligns items horizontally center */
+    align-items: center;    /* Aligns items vertically center */
+    height: 100vh;         /* Full viewport height */
+    background-color: #f0f0f0; /* Optional background color */
+}
+
+.promotion {
+    font-size: 2rem; /* Font size for the promotion text */
+    font-weight: bold; /* Bold text */
+    color: #333; /* Text color */
+}
