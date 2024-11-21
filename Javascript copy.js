@@ -32,10 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
             quantities[i] = currentValue + 1;     // Update the quantities object
 
             // Update the order summary immediately
-            addToOrder();  // Rebuild the order table with the latest quantities
+            addToOrder(i);  // Rebuild the order table with the latest quantities
 
-            // Optionally, remove the "Add to Order" button if all items are added
-            document.getElementById(`add-to-order-${i}`).style.display = 'none'; // Hide the individual button after adding an item
+            // // Optionally, remove the "Add to Order" button if all items are added
+            // document.getElementById(`add-to-order-${i}`).style.display = 'none'; // Hide the individual button after adding an item
         });
     }
 
@@ -50,8 +50,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return totalPrice;
     }
 
+
+
     // Function to add items to the order and calculate the price
-    function addToOrder() {
+    function addToOrder(itemIndex) {
         const orderSummary = document.getElementById('order-summary');
         const totalPriceDisplay = document.getElementById('total-price');
         
@@ -64,13 +66,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let totalPrice = 0;
         let itemsAdded = false;
-
-        // Loop through the quantities object and add items with quantity > 0 to the order
-        for (let i = 1; i <= 26; i++) {
-            if (quantities[i] > 0) {
-                const itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
+        
+        // Add the item directly based on the passed itemIndex
+        if (quantities[itemIndex] > 0) {
+                const itemTotal = itemPrices[itemIndex] * quantities[itemIndex]; // Calculate item total
 
                 const listItem = document.createElement('tr');
+
+                // Add a unique ID to each row (e.g., order-item-1)
+                listItem.setAttribute('id', `order-item-${itemIndex}`);
+
                 // Create the "Remove" button (X)
                 const removeButton = document.createElement('button');
                 removeButton.textContent = 'X';
@@ -79,16 +84,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Add event listener to decrement the item and update the table when the "X" button is clicked
                 removeButton.addEventListener('click', () => {
-                    quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
-                    document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
-                    removeItemFromOrder(listItem); // Remove the item row from the table
+                    quantities[itemIndex] = Math.max(0, quantities[itemIndex] - 1); // Decrement quantity but not below 0
+                    
+                    // Update the corresponding quantity input field
+                    const quantityBox = document.getElementById(`quantity-box${itemIndex}`);
+                    quantityBox.value = quantities[itemIndex]; // Update the quantity box with the new value
+                    
+                    // Remove the row by its unique ID
+                    const rowToRemove = document.getElementById(`order-item-${itemIndex}`);
+                    rowToRemove.remove(); // This will remove the row from the table
+                    
                     totalPrice = updateTotalPrice(); // Update total price
                     totalPriceDisplay.textContent = totalPrice.toFixed(2); // Display the updated total
                 });
 
                 // Add the remove button to the rightmost column
                 listItem.innerHTML = `
-                    <td style="padding: 8px; border: 1px solid #ddd;">Item ${i}: Quantity ${quantities[i]}</td>
+                    <td style="padding: 8px; border: 1px solid #ddd;">Item ${itemIndex}: Quantity ${quantities[itemIndex]}</td>
                     <td style="padding: 8px; border: 1px solid #ddd;">$${itemTotal.toFixed(2)}</td>
                     <td style="padding: 8px; border: 1px solid #ddd;">${removeButton.outerHTML}</td>
                 `;
@@ -96,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 totalPrice += itemTotal;  // Add item total to the overall total
                 itemsAdded = true;
             }
-        }
+        
 
         // If no items are added, show a message
         if (!itemsAdded) {
@@ -112,10 +124,10 @@ document.addEventListener('DOMContentLoaded', () => {
         totalPriceDisplay.textContent = totalPrice.toFixed(2); // Display the updated total price
     }
 
-    // Function to remove an item from the order
-    function removeItemFromOrder(itemRow) {
-        itemRow.remove(); // Remove the row from the table
-    }
+    // // Function to remove an item from the order
+    // function removeItemFromOrder(itemRow) {
+    //     itemRow.remove(); // Remove the row from the table
+    // }
 
     // Function to update the total price dynamically
     function updateTotalPrice() {
