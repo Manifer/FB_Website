@@ -89,13 +89,7 @@ table {
     background-color: #000; /* Black background */
     color: #fff; /* White text */
     font-size: 1.5rem; /* Font size for promotion text */
-    font-weight: bold; /* Bold text */
-    width: 30%; /* Take up 30% of the width */
-    text-align: center; /* Center the text */
-    padding: 10px; /* Add some padding */
-    border-radius: 5px; /* Optional: add rounded corners */
-    margin-bottom: 10px; /* Space between promotion and images */
-}
+    font-weight: bold; /* Bold
 
 .image-container {
     display: flex; /* Use flexbox for horizontal layout */
