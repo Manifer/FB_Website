@@ -119,12 +119,14 @@ table {
     justify-content: space-between;
     align-items: center;
     font-size: 16px;
+    gap: 15px; /* Add space between the original price and the discounted price */
 }
 
 /* Strikethrough style for the original price */
 .original-price {
     text-decoration: line-through;  /* Add the strikethrough */
     color: #ff0000; /* Optional: Change the color to red for emphasis */
+    margin-right: 10px; /* Adds space between the original price and the discounted price */
 }
 
 /* Style for the discounted price */
