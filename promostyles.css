@@ -56,10 +56,13 @@ table {
         1.5px -1.5px 0 #FFF0B5, /* Outline color (top-right) */
         -1.5px -1.5px 0 #FFF0B5;/* Outline color (top-left) */
 }
+.container {
+    padding: 20px; /* Optional: add some padding around the container */
+}
+
 .flex-container {
     display: flex;
     justify-content: center; /* Aligns items horizontally center */
-    /* Removed align-items to prevent vertical centering */
     height: auto; /* Adjust height as needed */
     background-color: #f0f0f0; /* Optional background color */
 }
@@ -68,7 +71,7 @@ table {
     font-size: 2rem; /* Font size for the promotion text */
     font-weight: bold; /* Bold text */
     color: #fff; /* Text color */
-     background-color: #262a2b; /* Set background color to black */
+    background-color: #000; /* Set background color to black */
     padding: 20px; /* Add some padding for better appearance */
     border-radius: 5px; /* Optional: add rounded corners */
     width: 100%; /* Make promotion take full width */
@@ -96,8 +99,14 @@ table {
 
 .image-container {
     display: flex; /* Use flexbox for horizontal layout */
-   
+    justify-content: center; /* Center images horizontally */
+    gap: 20px; /* Add space between images */
+}
 
 .image {
-    width: 200px; /* Set a width for the images */
-    height: auto; /* Maintain aspect
+    width: 300px; /* Set a fixed width for the images */
+    height: auto; /* Maintain aspect ratio */
+    max-width: 100%; /* Ensure images do not exceed the container width */
+    border-radius: 5px; /* Optional: add rounded corners to images */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Optional: add shadow for better appearance */
+}
