@@ -9,10 +9,12 @@ document.addEventListener('DOMContentLoaded', () => {
         3: 8.00,
         4: 6.50,
         5: 8.00,
+        //order 8
+        14: 20.00,
         15: 20.00,
         16: 16.00,
         // Add prices for all items up to Item 26
-        26: 22.00
+        26: 22.00,
     };
 
     // Loop through the "Add to Order" buttons (1 to 26)
