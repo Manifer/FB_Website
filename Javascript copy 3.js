@@ -177,25 +177,6 @@ document.addEventListener('DOMContentLoaded', () => {
         totalPriceDisplay.textContent = totalPrice.toFixed(2); // Update the total price
     }
 
-    function addToOrder()   {
-        const orderSummary = document.getElementById('order-summary');
-        const totalPriceDisplay = document.getElementById('total-price');
-
-        // Clear the order summary before adding new items
-        orderSummary.innerHTML = '';  // Remove previous table
-
-        // Reveal the order section and total price row
-        toggleOrderSection(true);
-    
-        let totalPrice = 0;
-    
-        // Create a single table for the order summary
-        const orderTable = document.createElement("table");
-        const tBody = orderTable.createTBody(); // Create a single tbody for the whole table
-
-
-    }
-
     function regularMain() {      
         for (let i = 1; i <= 6; i++) {
             const regularRadio = document.getElementById(`regular${i}`);
