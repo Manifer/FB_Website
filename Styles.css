@@ -74,6 +74,21 @@ body {
     transition: all 0.3s ease;
 }
 
+.homenav-links button{
+    font-size: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 100;
+    /* position:absolute;
+    right: 20px;
+    bottom: 20px; */
+    width: 150px;
+    height: 50px;
+    color: #fff0b8;
+    border: 3px solid #FFF0B8;
+    border-radius: 25px;
+    background-color: rgba(38, 42, 43, .5);
+}
+
 .homenav-links a:hover {
     color: #f0a500; /* Highlight color on hover */
 }
