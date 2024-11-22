@@ -234,7 +234,7 @@ body {
     display: flex;
     align-items: center;
     position: absolute;
-    bottom: 40px;
+    top: 450px;
     left: 20px;
     font-family: 'Bebas Neue', sans-serif;
     display: flex;
