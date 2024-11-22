@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Object to store quantity values for each item
-    const quantities = {};
+    var quantities = {};
     
     // Define prices for each item (example for 26 items)
     const itemPrices = {
@@ -92,49 +92,58 @@ document.addEventListener('DOMContentLoaded', () => {
         const totalPriceDisplay = document.getElementById('total-price');
         
         // Clear the order summary before adding new items
-        orderSummary.innerHTML = '';  // Remove previous rows in the table
+        orderSummary.innerHTML = '';  // Remove previous table
         
         // Reveal the order section and total price row
         toggleOrderSection(true);
-
+    
         let totalPrice = 0;
-
+    
+        // Create a single table for the order summary
+        const orderTable = document.createElement("table");
+        const tBody = orderTable.createTBody(); // Create a single tbody for the whole table
+    
         // Loop through the quantities object and add items with quantity > 0 to the order
         for (let i = 1; i <= 26; i++) {
             if (quantities[i] > 0) {
-                const itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
-
-                // Create the Order Row
-                const listItem = document.createElement('tr');
-
-                const removeButton = document.createElement('button');
-                removeButton.textContent = 'X';
-                removeButton.style.cursor = 'pointer';
-                removeButton.style.color = 'red';
-
-                
-                // Add event listener to decrement the item and update the table when the "X" button is clicked
-                removeButton.addEventListener('click', () => {
+                var itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
+    
+                // Create a row for the current item
+                const row = tBody.insertRow();
+    
+                // Insert item name and quantity into separate cells
+                var cell1 = row.insertCell();
+                cell1.textContent = "item " + i + " x" + quantities[i];
+    
+                var cell2 = row.insertCell();
+                cell2.textContent = "RM " + itemTotal;
+    
+                // Insert "remove" button in the last cell
+                const removeCell = row.insertCell();
+                const removeButton = document.createElement("button");
+                removeButton.textContent = "X";
+                removeButton.onclick = () => {
                     quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
                     document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
-                    removeItemFromOrder(listItem); // Remove the item row from the table
-                    totalPrice = updateTotalPrice(); // Update total price
-                    totalPriceDisplay.textContent = totalPrice.toFixed(2); // Display the updated total
-                
-                });
-            
-                
-                // Dynamically add the item/quantity, price per (item*quantity), and the remove button
-                listItem.innerHTML = `
-                    <td style="text-align: center; padding: 8px; border: 0px solid #ddd;">Item ${i}: Quantity ${quantities[i]}</td>
-                    <td style="text-align: center; padding: 8px; border: 0px solid #ddd;">$${itemTotal.toFixed(2)}</td>
-                    <td style="text-align: center; padding: 8px; border: 0px solid #ddd;">${removeButton.outerHTML}</td>
-                `;
-                orderSummary.appendChild(listItem); // Add the item to the order summary
+                    if (quantities[i] === 0) {
+                        row.remove(); // Remove the row if quantity is 0
+                    } else{
+                        itemTotal -= itemPrices[i];
+                        cell1.textContent = "item " + i + " x" + quantities[i];
+                        cell2.textContent = "RM " + itemTotal;
+                    }
+                    updateTotalPrice(); // Recalculate the total price
+                };
+                removeCell.appendChild(removeButton);
+    
+                // Add the row to the table
                 totalPrice += itemTotal;  // Add item total to the overall total
             }
         }
-
+    
+        // Append the order table to the summary section
+        orderSummary.appendChild(orderTable);
+    
         // Update total price after adding items
         totalPriceDisplay.textContent = totalPrice.toFixed(2); // Display the updated total price
     }
@@ -148,11 +157,6 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('total-price-row').style.display = 'table-row';  
     }
 
-    // Function to remove an item from the order
-    function removeItemFromOrder(itemRow) {
-        itemRow.remove(); // Remove the row from the table
-    }
-
     // Function to update the total price dynamically
     function updateTotalPrice() {
         let totalPrice = 0;
@@ -161,7 +165,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 totalPrice += itemPrices[i] * quantities[i];
             }
         }
-        return totalPrice;
+        const totalPriceDisplay = document.getElementById('total-price');
+        totalPriceDisplay.textContent = totalPrice.toFixed(2); // Update the total price
     }
 
     function enablebutton() {      
