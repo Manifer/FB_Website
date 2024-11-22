@@ -101,6 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
         // Create a single table for the order summary
         const orderTable = document.createElement("table");
+        orderTable.style.backgroundColor = "#FFF0B5";
         const tBody = orderTable.createTBody(); // Create a single tbody for the whole table
     
         // Loop through the quantities object and add items with quantity > 0 to the order
@@ -142,10 +143,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('total-price-row').style.display = 'table-row';  
     }
 
+    // Function to delete order row or decrement order quantity if order > 0.
     function removeButton(row, i, itemTotal, cell1, cell2) {
         var removeCell = row.insertCell();
         var removeButton = document.createElement("button");
         removeButton.textContent = "X";
+        removeButton.style.color = "red";
         removeCell.appendChild(removeButton);
         removeButton.onclick = () => {
             quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
