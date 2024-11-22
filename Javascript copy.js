@@ -9,61 +9,69 @@ document.addEventListener('DOMContentLoaded', () => {
         2: 6.00,
         3: 8.00,
         4: 6.00,
-        //main1
-        5: 8.00,
-        6: 10.00,
-        7: 12.00,
-        //main2
+        //main (regular price)
+        5: 10.00,
+        6: 11.00,
+        7: 11.50,
         8: 10.00,
-        9: 11.00,
-        10: 14.00,
-        //main3
-        11: 10.50,
-        12: 11.50,
-        13: 12.50,
-        //main4
-        14: 9.00,
-        15: 10.00,
-        16: 11.50,
-        //main5
-        17: 10.00,
-        18: 12.00,
-        19: 14.50,
-        //main6
-        20: 9.50,
-        21: 11.00,
-        22: 12.50,
+        9: 12.00,
+        10: 11.00,
         //sides (distinct)
-        23: 4.00,
-        24: 4.50,
-        25: 3.50,
-        26: 4.50,
+        11: 4.00,
+        12: 4.50,
+        13: 3.50,
+        14: 4.50,
         //specials (distinct)
-        27: 20.00,
-        28: 16.00,
-        //drink1
-        29: 8.00,
-        30: 10.00,
-        //drink2
-        31: 8.00,
-        32: 11.00,
-        //drink3
-        33: 8.00,
-        34: 12.00,
-        //drink4
-        35: 9.00,
-        36: 8.00,
-        //drink5
-        37: 10.00,
-        38: 8.00,
-        //drink6
-        39: 8.00,
-        40: 11.00,
+        15: 20.00,
+        16: 16.00,
+        //drinks (cold)
+        17: 10.00,
+        18: 11.00,
+        19: 12.00,
+        20: 8.00,
+        21: 8.00,
+        22: 11.00,
         //deserts (distinct)
-        41: 13.00,
-        42: 10.00,
-        43: 11.50,
-        44: 10.00,
+        23: 13.00,
+        24: 10.00,
+        25: 11.50,
+        26: 10.00,
+    };
+    
+    // Define prices for each item (example for 26 items)
+    const itemNames = {
+        //starters (distinct)
+        1: 'S001: Loaded Fries',
+        2: 'S002: Fried Mozzarella Sticks',
+        3: 'S003: Sizzle Nachos',
+        4: 'S004: Crispy Veg Spring Rolls',
+        //main (regular price)
+        5: 'M001: Sizzling BBQ Ribs',
+        6: 'M002: Sizzling Chicken Fajita Platter',
+        7: 'M003: Grilled Halloumi & Veggies',
+        8: 'M004: Korean Beef Bulgogi Bowl',
+        9: 'M005: Jerk Chicken with Coconut Rice',
+        10: 'M006: Kung Pao Chicken with Cashews',
+        //sides (distinct)
+        11: 'SE001: French Fries',
+        12: 'SE002: Mashed Potatoes',
+        13: 'SE003: Cucumber Yogurt Salad',
+        14: 'SE004: Corn on the Cob',
+        //specials (distinct)
+        15: 'SP001: Sunway Sizzle Platter',
+        16: 'SP002: Sunway Spice Infusion',
+        //drinks (cold)
+        17: 'D001: Matcha Fusion',
+        18: 'D002: Berry Hibiscus Delight',
+        19: 'D003: Spiced Chai Bliss',
+        20: 'D004: Coconut Choco Bliss',
+        21: 'D005: placeholder',
+        22: 'D006: placeholder',
+        //deserts (distinct)
+        23: 'DE001: Chocolate Lava Cake',
+        24: 'DE002: Mango Sticky Rice',
+        25: 'DE003: Pineapple Upside-Down Cake',
+        26: 'DE004: Churros',
     };
 
     // Loop through the "Add to Order" buttons (1 to 26)
@@ -114,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
                 // Insert item name and quantity into separate cells
                 var cell1 = row.insertCell();
-                cell1.textContent = "item " + i + " x" + quantities[i];
+                cell1.textContent = itemNames[i] + "    x" + quantities[i];
     
                 var cell2 = row.insertCell();
                 cell2.textContent = "RM " + itemTotal;
@@ -135,12 +143,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Reveal the order section and total price row function
-    function toggleOrderSection(Show){
-    const elements = document.getElementsByClassName('order-section');
-    for (let i = 0; i < elements.length; i++) {
-        elements[i].style.display = 'table-row';
-        }
+    function toggleOrderSection(Show) {
+        if (Show){
+            const elements = document.getElementsByClassName('order-section');
+            for (let i = 0; i < elements.length; i++) {
+                elements[i].style.display = 'table-row';
+            }
     document.getElementById('total-price-row').style.display = 'table-row';  
+        }
     }
 
     // Function to delete order row or decrement order quantity if order > 0.
@@ -157,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 row.remove(); // Remove the row if quantity is 0
             } else{
                 itemTotal -= itemPrices[i];
-                cell1.textContent = "item " + i + " x" + quantities[i];
+                cell1.textContent = itemNames[i] + "    x" + quantities[i];
                 cell2.textContent = "RM " + itemTotal;
             }
             updateTotalPrice(); // Recalculate the total price
@@ -182,11 +192,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const coldRadio = document.getElementById(`cold${i}`);
             const button = document.getElementById(`addToOrder${16+i}`);
 
-                if (!hotRadio.checked && !coldRadio.checked) {
-                    button.disabled = true;
-                } else {
-                    button.disabled = false;
-                }
+                //temporarily commented for functionality
+                // if (!hotRadio.checked && !coldRadio.checked) {
+                //     button.disabled = true;
+                // } else {
+                //     button.disabled = false;
+                // }
         }
     }
     // Add event listeners to the radio buttons once the DOM is fully loaded
