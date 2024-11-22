@@ -57,6 +57,25 @@ body {
 
 }
 
+/* Restaurant Name subtexts */
+
+.trademark{
+    font-size: 15px;
+    font-weight: 100;
+    font-family: 'Poppins', sans-serif;
+    color: #FFF0B8;
+    padding: 0 0 0 6px;
+    transform: translateY(-15px);
+}
+
+.homenav-subtext{
+    color: #FFF0B8;
+    font-family: 'Poppins', sans-serif;
+    transform: translateX(-10px);
+    padding: 20px 0 0 0;
+}
+
+
 /* Navigation Links */
 .homenav-links {
     list-style-type: none;
