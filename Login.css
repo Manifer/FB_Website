@@ -37,7 +37,9 @@ body{
 .wrapper img{
     height: 150px;
     position: relative;
+    filter: drop-shadow(5px 5px 1px  rgba(0, 0, 0));
 }
+
 .wrapper .input-box{
     position: relative;
     width: 100%;
@@ -140,8 +142,6 @@ body{
 }
 
 .contactbtn span i{
-    /* position: absolute; */
-    
     font-size: 30px;
     transform: translateY(5px);
 }
