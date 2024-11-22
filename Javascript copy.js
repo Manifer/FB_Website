@@ -119,23 +119,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 cell2.textContent = "RM " + itemTotal;
     
                 // Insert "remove" button in the last cell
-                const removeCell = row.insertCell();
-                const removeButton = document.createElement("button");
-                removeButton.textContent = "X";
-                removeButton.onclick = () => {
-                    quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
-                    document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
-                    if (quantities[i] === 0) {
-                        row.remove(); // Remove the row if quantity is 0
-                    } else{
-                        itemTotal -= itemPrices[i];
-                        cell1.textContent = "item " + i + " x" + quantities[i];
-                        cell2.textContent = "RM " + itemTotal;
-                    }
-                    updateTotalPrice(); // Recalculate the total price
-                };
-                removeCell.appendChild(removeButton);
-    
+                removeButton(row, i, itemTotal, cell1, cell2);
+                
                 // Add the row to the table
                 totalPrice += itemTotal;  // Add item total to the overall total
             }
@@ -155,6 +140,25 @@ document.addEventListener('DOMContentLoaded', () => {
         elements[i].style.display = 'table-row';
         }
     document.getElementById('total-price-row').style.display = 'table-row';  
+    }
+
+    function removeButton(row, i, itemTotal, cell1, cell2) {
+        var removeCell = row.insertCell();
+        var removeButton = document.createElement("button");
+        removeButton.textContent = "X";
+        removeCell.appendChild(removeButton);
+        removeButton.onclick = () => {
+            quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
+            document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
+            if (quantities[i] === 0) {
+                row.remove(); // Remove the row if quantity is 0
+            } else{
+                itemTotal -= itemPrices[i];
+                cell1.textContent = "item " + i + " x" + quantities[i];
+                cell2.textContent = "RM " + itemTotal;
+            }
+            updateTotalPrice(); // Recalculate the total price
+        };
     }
 
     // Function to update the total price dynamically
