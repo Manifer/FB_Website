@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Loop through the "Add to Order" buttons (1 to 26)
-    for (let i = 1; i <= 26; i++) {
+    for (let i = 1; i <= 14; i++) {
         const addButton = document.getElementById(`addToOrder${i}`);
         const quantityBox = document.getElementById(`quantity-box${i}`);
 
@@ -108,9 +108,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // Create a single table for the order summary
         const orderTable = document.createElement("table");
         const tBody = orderTable.createTBody(); // Create a single tbody for the whole table
-    
+        
+        
         // Loop through the quantities object and add items with quantity > 0 to the order
-        for (let i = 1; i <= 26; i++) {
+        for (let i = 1; i <= 14; i++) {
             if (quantities[i] > 0) {
                 var itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
     
@@ -146,6 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 totalPrice += itemTotal;  // Add item total to the overall total
             }
         }
+        
     
         // Append the order table to the summary section
         orderSummary.appendChild(orderTable);
@@ -166,13 +168,32 @@ document.addEventListener('DOMContentLoaded', () => {
     // Function to update the total price dynamically
     function updateTotalPrice() {
         let totalPrice = 0;
-        for (let i = 1; i <= 26; i++) {
+        for (let i = 1; i <= 14; i++) {
             if (quantities[i] > 0) {
                 totalPrice += itemPrices[i] * quantities[i];
             }
         }
         const totalPriceDisplay = document.getElementById('total-price');
         totalPriceDisplay.textContent = totalPrice.toFixed(2); // Update the total price
+    }
+
+    function addToOrder()   {
+        const orderSummary = document.getElementById('order-summary');
+        const totalPriceDisplay = document.getElementById('total-price');
+
+        // Clear the order summary before adding new items
+        orderSummary.innerHTML = '';  // Remove previous table
+
+        // Reveal the order section and total price row
+        toggleOrderSection(true);
+    
+        let totalPrice = 0;
+    
+        // Create a single table for the order summary
+        const orderTable = document.createElement("table");
+        const tBody = orderTable.createTBody(); // Create a single tbody for the whole table
+
+
     }
 
     function regularMain() {      
