@@ -19,6 +19,7 @@ body {
     padding: 0px 0px;
     box-shadow: 0 10px  rgba(0, 0, 0, 0.1);
     overflow: hidden;
+    width: 100%;
 }
 
 .homenavbar-container {
@@ -41,6 +42,7 @@ body {
     font-family: 'Bebas Neue', sans-serif;
     color: #FFF0B5;
     font-weight:100;
+    padding-left: 10px;
 }
 
 .sizzle {
@@ -59,8 +61,9 @@ body {
 .homenav-links {
     list-style-type: none;
     display: flex;
-    align-items: flex-end;
+    margin-left: auto;
     gap: 25px;
+    padding: 0 50px 0 0;
 }
 
 .homenav-links a {
@@ -136,6 +139,7 @@ body {
     filter: drop-shadow(3px 5px rgba(0, 0, 0, .6)); /* Highlight color on hover */
     transition: transform 0.3s ease;
     transform: scale(1.1);
+    cursor: pointer;
 }
 
 /* Login Button with Image */
@@ -143,6 +147,7 @@ body {
     width: 50px;
     border-radius: 50%;
     transition: transform 0.3s ease;
+    margin: 0 50px 0 0;
 }
 
 .login-icon:hover {
@@ -185,6 +190,67 @@ body {
     flex-direction: column;
     position: relative;
 }
+
+/* home page description and background image */
+
+.home-background-container {
+    background-image: url('Images/homebg.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 450px; 
+    width: 100%; 
+}
+
+.home-background-content {
+    margin: 0px 0 0 20px; 
+    color: #FDFBF7;
+}
+
+.home-background-content h1{
+    font-family: 'Oswald', sans-serif;
+    font-weight: 400;
+}
+
+.home-background-content p{
+    font-family: 'Poppins', sans-serif;
+    width: 50%;
+    text-align: left;
+}
+
+.home-background-content button{
+    display: flex;
+    align-items: center;
+    position: absolute;
+    bottom: 40px;
+    left: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    display: flex;
+    width: 150px;
+    height: 50px;
+    color: #FDFBF7;
+    border: 3px solid #FFF0B8;
+    border-radius: 25px;
+    background-color: rgba(38, 42, 43, .5);
+    cursor: pointer;
+    transition: transform .3s ease;
+    /* padding: 0 0 10px 0; */
+}
+
+.home-background-content button span{
+    font-family: 'Oswald', 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    width: 100%;
+    font-weight: 200;
+
+}
+
+.home-background-content button:hover{
+    transform: scale(1.1);
+}
+
+
+
+
 
 .menutext {
     color: #D92937;
