@@ -849,12 +849,12 @@
             <table class="roundedBorderOrd">
                 <caption class="captiontext" style="text-align: left;" id = "order">Order</caption>
                 <!-- This row will be shown when items are added to the order -->
-                <tr class="order-section" style="display: none;">
+                <tr class="orderSection" style="display: none;">
                     <td colspan="3">
                         <h3>Your Order</h3>
                     </td>
                 </tr>
-                <tr class="order-section" style="display: none;">
+                <tr class="orderSection" style="display: none;">
                     <th colspan="1">Item Description</th>
                     <th colspan="1">Price</th>
                     <th colspan="1">Remove</th>
@@ -872,15 +872,24 @@
                     </td>
                 </tr>
                 <!-- This row will show the total price -->
-                <tr id="total-price-row" style="display: none;">
+                <tr id="totalPriceRow" style="display: none;">
                     <td colspan="3">
                         <h4 style="text-align: right;">Total Price: $<span id="total-price">0.00</span></h4>
                     </td>
                 </tr>
-                <tr>
+                <tr id="modalSection" style="display: none;">
                     <td colspan="3">
                         <!-- Button to show final order list -->
-                         <button class="buttonOrder" id="finalOrder"></button>
+                         <button class="buttonOrder" id="finalOrder">Submit Order</button>
+
+                         <!-- The modal structure -->
+                         <div id="myModal" class="modal">
+                            <div class="modal-content">
+                              <span id="closeBtn" class="close">&times;</span>
+                              <h2>Order Successful!</h2>
+                              <p>Click the "X" or anywhere else to exit this screen!.</p>
+                            </div>
+                          </div>
                     </td>
                 </tr>
             </table>

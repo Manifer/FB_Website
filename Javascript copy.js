@@ -145,11 +145,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Reveal the order section and total price row function
     function toggleOrderSection(Show) {
         if (Show){
-            const elements = document.getElementsByClassName('order-section');
+            const elements = document.getElementsByClassName('orderSection');
             for (let i = 0; i < elements.length; i++) {
                 elements[i].style.display = 'table-row';
             }
-    document.getElementById('total-price-row').style.display = 'table-row';  
+    document.getElementById('totalPriceRow').style.display = 'table-row';
+    document.getElementById('modalSection').style.display = 'table-row';  
         }
     }
 
@@ -211,5 +212,38 @@ document.addEventListener('DOMContentLoaded', () => {
     enablebutton();
 
     
+    // --------Order Modal Section---------
+    function initModal() {
+        // Get the modal
+        const modal = document.getElementById('myModal');
+      
+        // Get the button that opens the modal
+        const openModalBtn = document.getElementById('finalOrder');
+      
+        // Get the <span> element that closes the modal
+        const closeBtn = document.getElementById('closeBtn');
+      
+        // When the user clicks the button, open the modal
+        openModalBtn.onclick = function() {
+          modal.style.display = "block";
+        }
+      
+        // When the user clicks on <span> (x), close the modal
+        closeBtn.onclick = function() {
+          modal.style.display = "none";
+        }
+      
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function(event) {
+          if (event.target == modal) {
+            modal.style.display = "none";
+          }
+        }
+      }
+      
+      // Initialize the modal functionality
+      initModal();
+
+
 });
 

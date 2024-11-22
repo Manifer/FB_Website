@@ -480,20 +480,55 @@ caption {
 }
 
 /*----------Order specific section-----------*/
+
+/* modal button styles */
+.buttonOrder{
+    height: 50px;
+    width: 50%;
+    padding: 0;
+    border-radius: 10px;
+    border: 2px solid yellow;
+    background: linear-gradient(to right, rgba(255,74,56), rgba(254,143,76));
+    cursor: pointer;
+    flex-grow: 0.5; 
+}
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Modal width */
+  }
+
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    background-color: rgba(0,0,0,0.5); /* Black background with opacity */
+}
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+  }
+  
+  .close:hover,
+  .close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+/* general order stuff */
 .addToOrderFlex{
     display: flex;
     justify-content: center;
 }
-
-/* .buttonSizeOrder{
-    height:50px;
-    padding: 0;
-    border-radius: 10px;
-    border: 1px solid black;
-    background: linear-gradient(to right, rgba(255,74,56), rgba(254,143,76));
-    cursor: pointer;
-    flex-grow: 0.5; 
-} */
 
 .containerImgOrd { /*Table*/
     display: flex;
