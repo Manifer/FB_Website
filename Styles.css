@@ -89,21 +89,24 @@ body {
 }
 
 .contactbtn p{
-    font-size: 20px;
+    font-size: 25px;
     font-family: 'Bebas Neue', sans-serif;
     font-weight: 100;
-    color: #fff0b8;
-    padding: 10px 0 10px 5px;
+    width: 100%;
     margin: 0;
+    padding: 5px 0 5px 0;
 }
 
 .contactbtn span{
     position: relative;
     font-size: 30px;
-    padding: 5px 0 5px 10px;
+    padding: 5px 0 5px 5px;
 }
 
 .cartbtn{
+    color: #FDFBF7;
+    display: flex;
+    align-items: center;
     font-size: 25px;
     font-family: 'Bebas Neue', sans-serif;
     font-weight: 100;
@@ -114,6 +117,21 @@ body {
     background-image: linear-gradient(to right, rgba(254,52,24), rgba(254,143,47));
 }
 
+.cartbtn span{
+    position: relative;
+    font-size: 35px;
+    padding: 10px 0 5px 20px;
+}
+
+.cartbtn p{
+    font-size: 30px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 100;
+    width: 100%;
+    margin: 0;
+    padding: 10px 20px 10px 0;
+}
+
 .homenav-links button:hover {
     filter: drop-shadow(3px 5px rgba(0, 0, 0, .6)); /* Highlight color on hover */
     transition: transform 0.3s ease;
@@ -122,8 +140,7 @@ body {
 
 /* Login Button with Image */
 .login-icon {
-    width: 32px;
-    height: 32px;
+    width: 50px;
     border-radius: 50%;
     transition: transform 0.3s ease;
 }
