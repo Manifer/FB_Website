@@ -113,7 +113,7 @@ table {
     align-items: center;           /* Center the image and price text */
     text-align: center;            /* Ensure everything inside is centered */
     margin-bottom: 20px;           /* Optional: Add margin between items */
-    width: 200px;                  /* Optional: Set a fixed width for each image-item */
+    width: 100px;                  /* Optional: Set a fixed width for each image-item */
 }
 
 
