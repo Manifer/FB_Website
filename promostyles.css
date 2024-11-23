@@ -122,11 +122,19 @@ table {
     transform: translateY(-10px); /* Lift the item slightly on hover */
 }
 
+/* Image active state (when clicked) */
 .image-item img {
     width: 100%;                  /* Make the image take the full width of the item */
     height: auto;                 /* Maintain aspect ratio of the image */
     border-radius: 10px;          /* Optional: rounded corners for the image */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add shadow for depth */
+    transition: transform 0.3s ease, opacity 0.3s ease; /* Smooth transition */
+}
+
+/* This class will be added on click to enlarge and make the image opaque */
+.image-item img.active {
+    transform: scale(1.2);        /* Increase the size by 20% */
+    opacity: 0.7;                 /* Make the image semi-transparent */
 }
 
 /* Added 30% OFF label flexbox */
@@ -184,4 +192,5 @@ table {
     color: #D3D3D3; /* Color to highlight the discounted price */
     font-weight: bold;
 }
+
 
