@@ -102,7 +102,7 @@ table {
 /* Style for the image container to display items horizontally */
 .image-container {
     display: flex;               /* Use flexbox to align items horizontally */
-    justify-content: space-around; /* Space the items evenly */
+    justify-content: center;     /* Center the items */
     gap: 20px;                   /* Optional: Add some space between the images */
 }
 
@@ -113,11 +113,13 @@ table {
     align-items: center;           /* Center the image and price text */
     text-align: center;            /* Ensure everything inside is centered */
     margin-bottom: 20px;           /* Optional: Add margin between items */
-    width: 100px;                  /* Optional: Set a fixed width for each image-item */
+    width: 100px;                  /* Set a fixed width for each image-item */
 }
-.image-item img {
-    width: 100%;
 
+.image-item img {
+    width: 100%;                  /* Make the image take the full width of the item */
+    height: auto;                 /* Maintain aspect ratio */
+    max-height: 100
 
 /* Added 30% OFF label flexbox */
 .discount-label {
