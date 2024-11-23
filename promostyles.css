@@ -135,7 +135,7 @@ table {
     display: flex;
     flex-direction: column;        /* Stack food name and prices vertically */
     align-items: center;           /* Center the content */
-    background-color: ##D3D3D3;     /* Grey background */
+    background-color: #FFFFFF;    /* Grey background */
     padding: 10px;                 /* Add some padding */
     border-radius: 5px;            /* Optional: rounded corners */
     width: 100%;                   /* Stretch to full width */
