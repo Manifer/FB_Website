@@ -115,7 +115,7 @@ table {
     text-align: center;            /* Ensure everything inside is centered */
     margin-bottom: 20px;           /* Optional: Add margin between items */
     width: 250px;                  /* Increased width for better image display */
-    transition: transform 0.3s ease-in-out; /* Smooth hover effect */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease; /* Smooth hover effect */
 }
 
 .image-item:hover {
@@ -128,13 +128,16 @@ table {
     height: auto;                 /* Maintain aspect ratio of the image */
     border-radius: 10px;          /* Optional: rounded corners for the image */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add shadow for depth */
-    transition: transform 0.3s ease, opacity 0.3s ease; /* Smooth transition */
+    transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease; /* Smooth transition */
 }
 
-/* This class will be added on click to enlarge and make the image opaque */
+/* Active class to enlarge and focus the image */
 .image-item img.active {
-    transform: scale(1.2);        /* Increase the size by 20% */
-    opacity: 0.7;                 /* Make the image semi-transparent */
+    transform: scale(1.4);        /* Increase the size by 40% for more focus */
+    opacity: 0.85;                /* Slightly more opaque */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); /* Stronger shadow for focus effect */
+    object-fit: cover;            /* Ensure the image stays well-framed */
+    object-position: center;      /* Center the image */
 }
 
 /* Added 30% OFF label flexbox */
@@ -192,5 +195,6 @@ table {
     color: #D3D3D3; /* Color to highlight the discounted price */
     font-weight: bold;
 }
+
 
 
