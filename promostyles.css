@@ -56,6 +56,7 @@ table {
         1.5px -1.5px 0 #FFF0B5, /* Outline color (top-right) */
         -1.5px -1.5px 0 #FFF0B5;/* Outline color (top-left) */
 }
+
 .container {
     padding: 20px; /* Optional: add some padding around the container */
 }
@@ -114,6 +115,8 @@ table {
     margin-bottom: 20px;           /* Optional: Add margin between items */
     width: 200px;                  /* Optional: Set a fixed width for each image-item */
 }
+
+
 
 /* Added 30% OFF label flexbox */
 .discount-label {
