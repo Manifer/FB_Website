@@ -115,7 +115,8 @@ table {
     margin-bottom: 20px;           /* Optional: Add margin between items */
     width: 100px;                  /* Optional: Set a fixed width for each image-item */
 }
-
+.image-item img {
+    width: 100%;
 
 
 /* Added 30% OFF label flexbox */
