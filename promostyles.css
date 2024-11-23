@@ -135,7 +135,7 @@ table {
     display: flex;
     flex-direction: column;        /* Stack food name and prices vertically */
     align-items: center;           /* Center the content */
-    background-color: #f0f0f0;     /* Grey background */
+    background-color: ##D3D3D3;     /* Grey background */
     padding: 10px;                 /* Add some padding */
     border-radius: 5px;            /* Optional: rounded corners */
     width: 100%;                   /* Stretch to full width */
@@ -161,12 +161,12 @@ table {
 /* Strikethrough style for the original price */
 .original-price {
     text-decoration: line-through;  /* Add the strikethrough */
-    color: #ff0000; /* Change the color to red for emphasis */
+    color: #FFFFFF; /* Change the color to red for emphasis */
     margin-right: 10px; /* Adds space between the original price and the discounted price */
 }
 
 /* Style for the discounted price */
 .discounted-price {
-    color: #00aaff; /* Color to highlight the discounted price */
+    color: #FFFFFF; /* Color to highlight the discounted price */
     font-weight: bold;
 }
