@@ -161,12 +161,12 @@ table {
 /* Strikethrough style for the original price */
 .original-price {
     text-decoration: line-through;  /* Add the strikethrough */
-    color: #FFFFFF; /* Change the color to red for emphasis */
+    color: #D3D3D3; 
     margin-right: 10px; /* Adds space between the original price and the discounted price */
 }
 
 /* Style for the discounted price */
 .discounted-price {
-    color: #FFFFFF; /* Color to highlight the discounted price */
+    color: #D3D3D3; /* Color to highlight the discounted price */
     font-weight: bold;
 }
