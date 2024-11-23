@@ -1,4 +1,4 @@
-// Wait for the DOM to load
+
 document.addEventListener("DOMContentLoaded", function() {
     // Get all the images with the class "image"
     const images = document.querySelectorAll('.image');
