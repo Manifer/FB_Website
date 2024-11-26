@@ -120,15 +120,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Create a row for the current item
                 const row = tBody.insertRow();
     
-                // Insert item name and quantity into separate cells
+                // Insert item name 
                 var cell1 = row.insertCell();
-                cell1.textContent = itemNames[i] + "    x" + quantities[i];
-    
+                cell1.textContent = itemNames[i]
+                
+                // Insert item quantity
                 var cell2 = row.insertCell();
-                cell2.textContent = "RM " + itemTotal;
+                cell2.textContent = "x" + quantities[i];
+
+                // Insert individual item total
+                var cell3 = row.insertCell();
+                cell3.textContent = "RM " + itemTotal;
     
                 // Insert "remove" button in the last cell
-                removeButton(row, i, itemTotal, cell1, cell2);
+                removeButton(row, i, itemTotal, cell1, cell2, cell3);
                 
                 // Add the row to the table
                 totalPrice += itemTotal;  // Add item total to the overall total
@@ -155,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Function to delete order row or decrement order quantity if order > 0.
-    function removeButton(row, i, itemTotal, cell1, cell2) {
+    function removeButton(row, i, itemTotal, cell1, cell2, cell3) {
         var removeCell = row.insertCell();
         var removeButton = document.createElement("button");
         removeButton.textContent = "X";
@@ -168,8 +173,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 row.remove(); // Remove the row if quantity is 0
             } else{
                 itemTotal -= itemPrices[i];
-                cell1.textContent = itemNames[i] + "    x" + quantities[i];
-                cell2.textContent = "RM " + itemTotal;
+                cell1.textContent = itemNames[i];
+                cell2.textContent = "x" + quantities[i];
+                cell3.textContent = "RM " + itemTotal;
             }
             updateTotalPrice(); // Recalculate the total price
         };
