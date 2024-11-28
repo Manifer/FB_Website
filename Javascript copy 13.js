@@ -196,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Insert individual item total
                 var cell3 = row.insertCell();
-                cell3.textContent = "RM " + itemTotal;
+                cell3.textContent = "RM " + itemTotal.toFixed(2);
     
                 // Insert "remove" button in the last cell
                 removeButton(row, i, itemTotal, cell1, cell2, cell3);
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 itemTotal -= itemPrices[i];
                 cell1.textContent = itemNames[i];
                 cell2.textContent = "x" + quantities[i];
-                cell3.textContent = "RM " + itemTotal;
+                cell3.textContent = "RM " + itemTotal.toFixed(2);
             }
             updateTotalPrice(); // Recalculate the total price
         };
