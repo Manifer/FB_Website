@@ -165,8 +165,8 @@ input.error {
 
 /* Error message styling */
 .user-error-msg , .pass-error-msg {
-    color: red;
+    color: #FFF0B8;
     font-size: 0.9em;
     padding: 0;
-    background-color: #FFF0B8;
+    background-color: #6d6d6d;
 }

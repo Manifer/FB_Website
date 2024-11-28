@@ -11,6 +11,22 @@ function hasSymbols(s) {
 }
 
 
+function removeUserError(){
+    const usernameError = document.getElementById('username-error');
+    usernameError.textContent= '';
+    document.forms[0].elements['username'].classList.remove('error');
+
+}
+
+function removePassError(){
+    const passwordError = document.getElementById('password-error');
+    passwordError.textContent = '';
+    document.forms[0].elements['userpass'].classList.remove('error');
+
+}
+
+
+
 function validateForm(event){   
     event.preventDefault();
     
@@ -22,6 +38,9 @@ function validateForm(event){
     
     usernameError.textContent= '';
     passwordError.textContent = '';
+
+    document.forms[0].elements['username'].classList.remove('error');
+    document.forms[0].elements['userpass'].classList.remove('error');
 
     let isValid = true;
 
@@ -59,6 +78,12 @@ function validateForm(event){
         localStorage.setItem('username', username);
         window.location.href = 'Hometrial.html';
 
+    }else{
+        document.getElementById('password-error').addEventListener('click', removePassError)
+        document.getElementById('username-error').addEventListener('click', removeUserError)
     }
+
+    
 }
-document.getElementById('loginform').addEventListener('submit', validateForm)
+document.getElementById('loginform').addEventListener('submit', validateForm);
+

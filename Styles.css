@@ -83,7 +83,7 @@ body {
     display: flex;
     justify-content: flex-end;
     margin-left: auto;
-    gap: 3%;
+    gap: 1%;
     width: 100%;
     padding: 0 10px 0 0;
 }
@@ -158,6 +158,13 @@ body {
 .login-icon-container{
     display: flex;
     flex-direction: row;
+    align-items: center;
+    justify-content: end;
+}
+
+.login-icon-container a{
+    display: flex;
+    align-items: center;
 }
 
 .login-icon {
@@ -166,6 +173,15 @@ body {
     transition: transform 0.3s ease;
     margin: 0 0px 0 0px;
     background: none;
+}
+
+.login-icon-username{
+    font-size: 20px;
+    color: rgb(201, 201, 201);
+    margin: 0 5px;
+    max-width: 20%;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
 }
 
 .login-icon:hover {
@@ -191,7 +207,8 @@ body {
 
 .nav img {
     padding: 0; /* Removes any padding */
-    margin-left: -9px;
+    margin: 0;
+    /* margin-left: -9px; */
 }
 
 .menunav {
