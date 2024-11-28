@@ -48,7 +48,7 @@ function validateForm(event){
         usernameError.textContent = "Username cannot be empty";
         document.forms[0].elements['username'].classList.add('error');
         isValid = false;
-    } else if(hasWhiteSpace(username) || hasWhiteSpace(username)){
+    } else if(hasWhiteSpace(username) || hasSymbols(username)){
         usernameError.textContent = "Username cannot have spaces or symbols"
         document.forms[0].elements['username'].classList.add('error')
         isValid = false;
@@ -59,7 +59,7 @@ function validateForm(event){
         passwordError.textContent = "Password cannot be empty";
         document.forms[0].elements['username'].classList.add('error');
         isValid = false;
-    }else if(hasWhiteSpace(password) || hasWhiteSpace(password)){
+    }else if(hasWhiteSpace(password) || hasSymbols(password)){
         passwordError.textContent = "Username cannot have spaces or symbols";
         document.forms[0].elements['userpass'].classList.add('error');
         isValid = false;
