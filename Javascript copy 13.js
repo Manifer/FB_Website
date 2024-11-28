@@ -186,17 +186,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Create a row for the current item
                 const row = tBody.insertRow();
     
-               // Insert item name 
-               var cell1 = row.insertCell();
-               cell1.textContent = itemNames[i]
+                // Insert item name 
+                var cell1 = row.insertCell();
+                cell1.textContent = itemNames[i]
                
-               // Insert item quantity
-               var cell2 = row.insertCell();
-               cell2.textContent = "x" + quantities[i];
+                // Insert item quantity
+                var cell2 = row.insertCell();
+                cell2.textContent = "x" + quantities[i];
 
-               // Insert individual item total
-               var cell3 = row.insertCell();
-               cell3.textContent = "RM " + itemTotal;
+                // Insert individual item total
+                var cell3 = row.insertCell();
+                cell3.textContent = "RM " + itemTotal;
     
                 // Insert "remove" button in the last cell
                 removeButton(row, i, itemTotal, cell1, cell2, cell3);
@@ -205,6 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 totalPrice += itemTotal;  // Add item total to the overall total
             }
         }
+        
 
         for (const key in radioQuantities) {
             if (radioQuantities[key] > 0) {
@@ -224,12 +225,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 cell3.textContent = `RM ${itemTotal.toFixed(2)}`;
     
                 // Insert remove button
-                removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
+                // removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
+                removeButton1(row, key, itemTotal, cell1, cell2, cell3);
     
                 // Add item total to overall price
                 totalPrice += itemTotal;
             }
         } 
+        
     
         // Append the order table to the summary section
         orderSummary.appendChild(orderTable);
@@ -273,7 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // Function to delete order row or decrement order quantity if order > 0.
-    function removeButton1(row, i, key, itemTotal, cell1, cell2, cell3) {
+    function removeButton1(row, key, itemTotal, cell1, cell2, cell3) {
         const removeCell = row.insertCell();
         const removeButton1 = document.createElement("button");
         removeButton1.textContent = "X";
