@@ -10,7 +10,7 @@
 </head>
 <body>  
     <div class="wrapper">
-        <form action="">
+        <form id="loginform">
             <div class="arrowbtn">
                 <a href="gabhomebackup19Nov.html" >
                     <i class='bx bx-arrow-back'></i>
@@ -19,11 +19,13 @@
             <img src="Images/Screenshot_2024-11-11_132731-removebg-preview.png" alt="Logo">
             <div class="input-box">
                 <i class='bx bx-user-circle'></i>
-                <input type="text" placeholder="Username" required>
+                <input type="text" placeholder="Username" name="username" required>
+                <span id="username-error" class="user-error-msg"></span>
             </div>
             <div class="input-box">
                 <i class='bx bx-lock-alt'></i>
-                <input type="password" placeholder="Password" required>
+                <input type="password" placeholder="Password" name="userpass" required>
+                <span id="password-error" class="pass-error-msg"></span>
             </div>
             <div class="remember-forgot">
                 <label>
@@ -48,5 +50,6 @@
         </button>
     </div>
 
+    <script src="loginjs.js"></script>
 </body>
 </html>
