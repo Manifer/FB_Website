@@ -153,6 +153,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Update the order summary immediately
             addToOrder();  // Rebuild the order table with the latest quantities
+            
+            updateTotalPrice();
 
         });
     }
@@ -160,7 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Function to add items to the order and calculate the price
     function addToOrder() {
         const orderSummary = document.getElementById('order-summary');
-        const totalPriceDisplay = document.getElementById('total-price');
         
         // Clear the order summary before adding new items
         orderSummary.innerHTML = '';  // Remove previous table
@@ -168,10 +169,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // Reveal the order section and total price row
         toggleOrderSection(true);
     
-        let totalPrice = 0;
-    
         // Create a single table for the order summary
         const orderTable = document.createElement("table");
+        orderTable.id = 'oTable';
         orderTable.style.backgroundColor = "#FFF0B5";
         const tBody = orderTable.createTBody(); // Create a single tbody for the whole table
     
@@ -194,13 +194,9 @@ document.addEventListener('DOMContentLoaded', () => {
             
                             // Insert item total price
                             var cell3 = row.insertCell();
-                            cell3.textContent = `RM ${itemTotal.toFixed(2)}`;
-                            
-                            // Add item total to overall price
-                            totalPrice += itemTotal;
+                            cell3.textContent = `${itemTotal.toFixed(2)}`;
             
                             // Insert remove button
-                            // removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
                             removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
                             
                         }
@@ -224,13 +220,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Insert individual item total
                 var cell3 = row.insertCell();
-                cell3.textContent = "RM " + itemTotal.toFixed(2);
-    
+                cell3.textContent = itemTotal.toFixed(2);
+
                 // Insert "remove" button in the last cell
                 removeButton(row, i, itemTotal, cell1, cell2, cell3);
-                
+
                 // Add the row to the table
-                totalPrice += itemTotal;  // Add item total to the overall total
+                // totalPrice += itemTotal;  // Add item total to the overall total
             }
         }
         
@@ -267,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
         orderSummary.appendChild(orderTable);
     
         // Update total price after adding items
-        totalPriceDisplay.textContent = totalPrice.toFixed(2); // Display the updated total price
+        // totalPriceDisplay.textContent = totalPrice.toFixed(2); // Display the updated total price
     }
 
     // Reveal the order section and total price row function
@@ -297,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 itemTotal -= itemPrices[i];
                 cell1.textContent = itemNames[i];
                 cell2.textContent = "x" + quantities[i];
-                cell3.textContent = "RM " + itemTotal.toFixed(2);
+                cell3.textContent = itemTotal.toFixed(2);
             }
             updateTotalPrice(); // Recalculate the total price
         };
@@ -322,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     itemTotal = radioQuantities[key] * itemPrices[key]; ///the issue
                     cell1.textContent = `${itemNames[key]}`;
                     cell2.textContent = `x${radioQuantities[key]}`;
-                    cell3.textContent = `RM ${itemTotal.toFixed(2)}`;
+                    cell3.textContent = `${itemTotal.toFixed(2)}`;
                     document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
                     quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
                 }
@@ -334,7 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     itemTotal = radioQuantities[key] * itemPrices[key];
                     cell1.textContent = `${itemNames[key]}`;
                     cell2.textContent = `x${radioQuantities[key]}`;
-                    cell3.textContent = `RM ${itemTotal.toFixed(2)}`;
+                    cell3.textContent = `${itemTotal.toFixed(2)}`;
                     document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
                     quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
                 }
@@ -347,12 +343,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Function to update the total price dynamically
     function updateTotalPrice() {
+        const table = document.getElementById('oTable');
         let totalPrice = 0;
-        for (let i = 1; i <= 26; i++) {
-            if (quantities[i] > 0) {
-                totalPrice += itemPrices[i] * quantities[i];
+        if (table) {
+            for (let rowIndex = 0; rowIndex < table.rows.length; rowIndex++){
+                const row = table.rows[rowIndex];
+                if (row.cells.length > 2) {
+                    let priceFloat = parseFloat(row.cells[2].textContent)
+                    totalPrice += priceFloat;
+                }    
             }
         }
+        
         const totalPriceDisplay = document.getElementById('total-price');
         totalPriceDisplay.textContent = totalPrice.toFixed(2); // Update the total price
     }
