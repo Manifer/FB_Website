@@ -155,6 +155,11 @@ body {
 }
 
 /* Login Button with Image */
+.login-icon-container{
+    display: flex;
+    flex-direction: row;
+}
+
 .login-icon {
     width: 50px;
     border-radius: 50%;

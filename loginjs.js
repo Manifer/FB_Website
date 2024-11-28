@@ -49,8 +49,16 @@ function validateForm(event){
 
     if(isValid){
         window.alert("Form submitted succesfully!");
+
+        usernameError.textContent = '';
+        passwordError.textContent = '';
+        document.forms[0].elements['username'].classList.remove('error');
+        document.forms[0].elements['userpass'].classList.remove('error');
+        document.forms[0].reset();
+        
+        localStorage.setItem('username', username);
+        window.location.href = 'Hometrial.html';
+
     }
 }
-    
-
 document.getElementById('loginform').addEventListener('submit', validateForm)

@@ -431,3 +431,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
+// Get username after login from localStorage
+const username = localStorage.getItem('username');
+
+// Display or use the username
+if (username) {
+    document.getElementById('login-icon-username').textContent = `${username}`;
+}

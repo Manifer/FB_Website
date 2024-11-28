@@ -22,6 +22,12 @@ body{
     font-size: 40px;
     color: #FFF0b5;
     font-weight: 300;
+    transition: transform .3s ease;
+}
+
+.arrowbtn i:hover{
+    transform: scale(1.2);
+    
 }
 
 .wrapper{
@@ -162,5 +168,5 @@ input.error {
     color: red;
     font-size: 0.9em;
     padding: 0;
-    background-color: grey;
+    background-color: #FFF0B8;
 }
