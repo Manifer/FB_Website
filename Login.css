@@ -151,3 +151,16 @@ body{
     cursor: pointer;
     transform: scale(1.1);
 }
+
+/* Input error styling */
+input.error {
+    border: 2px solid red;
+}
+
+/* Error message styling */
+.user-error-msg , .pass-error-msg {
+    color: red;
+    font-size: 0.9em;
+    padding: 0;
+    background-color: grey;
+}
