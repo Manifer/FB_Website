@@ -188,10 +188,13 @@ document.addEventListener('DOMContentLoaded', () => {
     
                 // Insert item name and quantity into separate cells
                 var cell1 = row.insertCell();
-                cell1.textContent = itemNames[i] + "    x" + quantities[i];
+                cell1.textContent = itemNames[i];
     
                 var cell2 = row.insertCell();
-                cell2.textContent = "RM " + itemTotal;
+                cell2.textContent = "x" + quantities[i];
+
+                var cell3 = row.insertCell();
+                cell3.textContent = "RM " + itemTotal;
     
                 // Insert "remove" button in the last cell
                 removeButton(row, i, itemTotal, cell1, cell2);
@@ -208,11 +211,14 @@ document.addEventListener('DOMContentLoaded', () => {
     
                 // Insert item name and quantity
                 const cell1 = row.insertCell();
-                cell1.textContent = `${itemNames[key]} x${radioQuantities[key]}`;
+                cell1.textContent = `${itemNames[key]}`;
     
                 // Insert item total price
                 const cell2 = row.insertCell();
-                cell2.textContent = `RM ${itemTotal.toFixed(2)}`;
+                cell2.textContent = `x${radioQuantities[key]}`
+
+                const cell3 = row.insertCell();
+                cell3.textContent = `RM ${itemTotal.toFixed(2)}`;
     
                 // Insert remove button
                 removeButton1(row, key, itemTotal, cell1, cell2);
@@ -348,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const coldRadio = document.getElementById(`cold${i}`);
             const button = document.getElementById(`addToOrder${16 + i}`);
     
-            if (!hotRadio.checked && !coldRadio.checked) {
+            if ((!hotRadio.checked) && (!coldRadio.checked)) {
                 button.disabled = true;
             } else {
                 button.disabled = false;
