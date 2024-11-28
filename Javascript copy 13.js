@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (radioQuantities[key] === 0) {
                     row.remove(); // Remove the row if quantity becomes 0
                 } else {
-                    const newItemTotal = radioQuantities[key] * itemPrices[key];
+                    const newItemTotal = radioQuantities[key] * itemPrices[key]; ///the issue
                     cell1.textContent = `${itemNames[key]}`;
                     cell2.textContent = `x${radioQuantities[key]}`;
                     cell3.textContent = `RM ${newItemTotal.toFixed(2)}`;
@@ -383,6 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     itemNames[key] = `${radioNames[i + 18]} (Cold)`; // Name for cold
                     radioQuantities[key] = (radioQuantities[key] || 0) + 1; // Increment cold count
                 }
+
             }
         }
     }
