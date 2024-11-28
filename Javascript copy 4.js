@@ -178,9 +178,37 @@ document.addEventListener('DOMContentLoaded', () => {
         // Loop through the quantities object and add items with quantity > 0 to the order
         for (let i = 1; i <= 26; i++) {
             if((i>=5 && i<=10) || (i>=17 && i<=22)) {
-                continue;
+                if (quantities[i] > 0) {
+                    for (const key in radioQuantities) {
+                        if (radioQuantities[key] > 0) {
+                            var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
+                            const row = tBody.insertRow();
+                
+                            // Insert item name
+                            var cell1 = row.insertCell();
+                            cell1.textContent = `${itemNames[key]}`;
+                            
+                            // Insert item row
+                            var cell2 = row.insertCell();
+                            cell2.textContent = `x${radioQuantities[key]}`;
+            
+                            // Insert item total price
+                            var cell3 = row.insertCell();
+                            cell3.textContent = `RM ${itemTotal.toFixed(2)}`;
+                            
+                            // Add item total to overall price
+                            totalPrice += itemTotal;
+            
+                            // Insert remove button
+                            // removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
+                            removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
+                            
+                        }
+                    } 
+                }
+                // continue;
             }
-            if (quantities[i] > 0) {
+            else if (quantities[i] > 0) {
                 var itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
     
                 // Create a row for the current item
@@ -207,31 +235,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         
 
-        for (const key in radioQuantities) {
-            if (radioQuantities[key] > 0) {
-                var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
-                const row = tBody.insertRow();
+        // for (const key in radioQuantities) {
+        //     if (radioQuantities[key] > 0) {
+        //         var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
+        //         const row = tBody.insertRow();
     
-                // Insert item name
-                var cell1 = row.insertCell();
-                cell1.textContent = `${itemNames[key]}`;
+        //         // Insert item name
+        //         var cell1 = row.insertCell();
+        //         cell1.textContent = `${itemNames[key]}`;
                 
-                // Insert item row
-                var cell2 = row.insertCell();
-                cell2.textContent = `x${radioQuantities[key]}`;
+        //         // Insert item row
+        //         var cell2 = row.insertCell();
+        //         cell2.textContent = `x${radioQuantities[key]}`;
 
-                // Insert item total price
-                var cell3 = row.insertCell();
-                cell3.textContent = `RM ${itemTotal.toFixed(2)}`;
-    
-                // Insert remove button
-                // removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
-                removeButton1(row, key, itemTotal, cell1, cell2, cell3);
-    
-                // Add item total to overall price
-                totalPrice += itemTotal;
-            }
-        } 
+        //         // Insert item total price
+        //         var cell3 = row.insertCell();
+        //         cell3.textContent = `RM ${itemTotal.toFixed(2)}`;
+                
+        //         // Add item total to overall price
+        //         totalPrice += itemTotal;
+
+        //         // Insert remove button
+        //         // removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
+        //         removeButton1(row, key, itemTotal, cell1, cell2, cell3);
+                
+        //     }
+        // } 
         
     
         // Append the order table to the summary section
@@ -276,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // Function to delete order row or decrement order quantity if order > 0.
-    function removeButton1(row, key, itemTotal, cell1, cell2, cell3) {
+    function removeButton1(row, i, key, itemTotal, cell1, cell2, cell3) {
         const removeCell = row.insertCell();
         const removeButton1 = document.createElement("button");
         removeButton1.textContent = "X";
@@ -290,10 +319,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (radioQuantities[key] === 0) {
                     row.remove(); // Remove the row if quantity becomes 0
                 } else {
-                    const newItemTotal = radioQuantities[key] * itemPrices[key]; ///the issue
+                    itemTotal = radioQuantities[key] * itemPrices[key]; ///the issue
                     cell1.textContent = `${itemNames[key]}`;
                     cell2.textContent = `x${radioQuantities[key]}`;
-                    cell3.textContent = `RM ${newItemTotal.toFixed(2)}`;
+                    cell3.textContent = `RM ${itemTotal.toFixed(2)}`;
                     document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
                     quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
                 }
@@ -302,10 +331,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (radioQuantities[key] === 0) {
                     row.remove(); // Remove the row if quantity becomes 0
                 } else {
-                    const newItemTotal = radioQuantities[key] * itemPrices[key];
+                    itemTotal = radioQuantities[key] * itemPrices[key];
                     cell1.textContent = `${itemNames[key]}`;
                     cell2.textContent = `x${radioQuantities[key]}`;
-                    cell3.textContent = `RM ${newItemTotal.toFixed(2)}`;
+                    cell3.textContent = `RM ${itemTotal.toFixed(2)}`;
                     document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
                     quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
                 }
