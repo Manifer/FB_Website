@@ -408,4 +408,5 @@ const username = localStorage.getItem('username');
 // Display or use the username
 if (username) {
     document.getElementById('login-icon-username').textContent = `${username}`;
+    document.getElementById('order-confirm-username').textContent = `${username}`
 }
