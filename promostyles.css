@@ -71,13 +71,16 @@ table {
 .promotion {
     font-size: 2rem; /* Font size for the promotion text */
     font-weight: bold; /* Bold text */
-    color: #fff; /* Text color */
+    color: #FFF0B5; /* Text color to match the navbar links */
     background-color: #262a2b; /* Set background color to black */
     padding: 20px; /* Add some padding for better appearance */
     border-radius: 5px; /* Optional: add rounded corners */
     width: 100%; /* Make promotion take full width */
     text-align: center; /* Center the text */
     margin-bottom: 40px; /* Space between the promotion and the rest of the page */
+    display: inline-block; /* Ensures the border is applied to the text */
+    border-bottom: 2px dotted #FFF0B5; /* Dotted underline effect */
+    padding-bottom: 5px; /* Space between text and dotted line */
 }
 
 /* Add extra space above the '30% Off' banner */
@@ -110,19 +113,43 @@ table {
 /* Style for individual image items */
 .image-item {
     display: flex;
-    flex-direction: column;        /* Stack the image, food name, and price vertically inside the image item */
-    align-items: center;           /* Center the image and price text */
-    text-align: center;            /* Ensure everything inside is centered */
-    margin-bottom: 20px;           /* Optional: Add margin between items */
-    width: 250px;                  /* Increased width for better image display */
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease; /* Smooth hover effect */
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 20px;
+    width: 250px;
+    position: relative; /* Positioning context for the discount label */
+    overflow: hidden;   /* Hide anything outside the container */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
 }
 
 .image-item:hover {
     transform: translateY(-10px); /* Lift the item slightly on hover */
 }
 
-/* Image active state (when clicked) */
+/* Position the discount label inside the image */
+.discount-label {
+    position: absolute; /* Position relative to the image-item container */
+    top: 10px;          /* Adjust this value to move the label */
+    left: 50%;
+    transform: translateX(-50%); /* Center the label horizontally */
+    background-color: #ff5733;  /* Background color for the label */
+    color: white;             /* Text color */
+    font-weight: bold;        /* Bold text */
+    font-size: 1.2rem;        /* Adjust font size */
+    padding: 5px 15px;        /* Adjust padding for better spacing */
+    border-radius: 5px;       /* Rounded corners */
+    z-index: 10;              /* Ensure label is above the image */
+    opacity: 1;               /* Make label visible initially */
+    transition: opacity 0.3s ease; /* Smooth transition for opacity */
+}
+
+/* Hover effect for the image (and the label) */
+.image-item:hover .discount-label {
+    opacity: 0.85; /* Reduce opacity on hover */
+}
+
+/* Style for the image */
 .image-item img {
     width: 100%;                  /* Make the image take the full width of the item */
     height: auto;                 /* Maintain aspect ratio of the image */
@@ -195,6 +222,3 @@ table {
     color: #D3D3D3; /* Color to highlight the discounted price */
     font-weight: bold;
 }
-
-
-
