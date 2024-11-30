@@ -75,13 +75,14 @@ table {
     background-color: #262a2b; /* Set background color to black */
     padding: 20px; /* Add some padding for better appearance */
     border-radius: 5px; /* Optional: add rounded corners */
-    width: 100%; /* Make promotion take full width */
+    width: fit-content; /* Adjust width to fit the content (PROMOS text) */
     text-align: center; /* Center the text */
     margin-bottom: 40px; /* Space between the promotion and the rest of the page */
     display: inline-block; /* Ensures the border is applied to the text */
     border-bottom: 2px dotted #FFF0B5; /* Dotted underline effect */
     padding-bottom: 5px; /* Space between text and dotted line */
 }
+
 
 /* Add extra space above the '30% Off' banner */
 .image-promotion-container {
