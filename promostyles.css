@@ -83,7 +83,6 @@ table {
     padding-bottom: 5px; /* Space between text and dotted line */
 }
 
-
 /* Add extra space above the '30% Off' banner */
 .image-promotion-container {
     display: flex;
@@ -122,10 +121,9 @@ table {
     position: relative; /* Positioning context for the discount label */
     overflow: hidden;   /* Hide anything outside the container */
     transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
-}
-
-.image-item:hover {
-    transform: translateY(-10px); /* Lift the item slightly on hover */
+    background-color: #f0f0f0;  /* Grey background for image-item container */
+    padding: 10px; /* Optional: add padding for spacing */
+    border-radius: 5px; /* Optional: rounded corners for the image item */
 }
 
 /* Position the discount label inside the image */
@@ -146,8 +144,14 @@ table {
 }
 
 /* Hover effect for the image (and the label) */
+.image-item:hover img {
+    opacity: 0.85;                /* Reduce image opacity on hover */
+}
+
+/* Hover effect for the image (and the label) */
 .image-item:hover .discount-label {
-    opacity: 0.85; /* Reduce opacity on hover */
+    opacity: 0.85;                /* Reduce the opacity of the discount label */
+    transition: opacity 0.3s ease; /* Smooth transition for opacity */
 }
 
 /* Style for the image */
@@ -186,14 +190,13 @@ table {
 /* Food and Price Combined Flexbox */
 .food-price-container {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: #808080;    /* Dark grey background */
-    padding: 10px;
-    border-radius: 5px;
-    width: 100%;
+    flex-direction: column;        /* Stack food name and prices vertically */
+    align-items: center;           /* Center the content */
+    background-color: #f0f0f0;    /* Grey background for food-price-container */
+    padding: 10px;                 /* Add some padding */
+    border-radius: 5px;            /* Optional: rounded corners */
+    width: 100%;                   /* Stretch to full width */
 }
-
 
 /* Style for the food name */
 .food-name {
@@ -209,8 +212,8 @@ table {
     justify-content: space-between;
     align-items: center;
     font-size: 16px;
-    gap: 15px; /* Add space between the original price and the discounted price */
-}
+    gap: 15
+
 
 /* Strikethrough style for the original price */
 .original-price {
