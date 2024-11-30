@@ -68,6 +68,7 @@ table {
     background-color: #262a2b; /* Optional background color */
 }
 
+/* Promotion title with dots underneath */
 .promotion {
     font-size: 2rem; /* Font size for the promotion text */
     font-weight: bold; /* Bold text */
@@ -79,8 +80,19 @@ table {
     text-align: center; /* Center the text */
     margin-bottom: 40px; /* Space between the promotion and the rest of the page */
     display: inline-block; /* Ensures the border is applied to the text */
-    border-bottom: 2px dotted #FFF0B5; /* Dotted underline effect */
-    padding-bottom: 5px; /* Space between text and dotted line */
+    position: relative;
+}
+
+/* Dotted line under promotion */
+.promotion::after {
+    content: "";
+    position: absolute;
+    bottom: -5px; /* Adjust the space between the text and the dots */
+    left: 0;
+    width: 100%; /* Dotted line will be same width as the text */
+    height: 2px;
+    background-image: radial-gradient(circle, #FFF0B5 1px, transparent 1px); /* Dotted line effect */
+    background-size: 10px 10px; /* Adjust the spacing between the dots */
 }
 
 /* Add extra space above the '30% Off' banner */
@@ -141,12 +153,13 @@ table {
     border-radius: 5px;       /* Rounded corners */
     z-index: 10;              /* Ensure label is above the image */
     opacity: 1;               /* Make label visible initially */
-    transition: opacity 0.3s ease; /* Smooth transition for opacity */
+    transition: opacity 0.3s ease, transform 0.3s ease; /* Smooth transition for opacity */
 }
 
 /* Hover effect for the image (and the label) */
 .image-item:hover .discount-label {
     opacity: 0.85; /* Reduce opacity on hover */
+    transform: translateX(-50%) scale(1.1); /* Slight scale-up effect on hover */
 }
 
 /* Style for the image */
@@ -180,6 +193,8 @@ table {
     padding: 5px; /* Add padding for spacing */
     border-radius: 5px; /* Optional: rounded corners */
     margin-bottom: 10px; /* Space between the label and the image */
+    opacity: 0.85; /* Make it slightly opaque initially */
+    transition: opacity 0.3s ease; /* Smooth opacity transition */
 }
 
 /* Food and Price Combined Flexbox */
@@ -201,24 +216,4 @@ table {
     font-weight: bold;  /* Make the food name bold */
 }
 
-/* Style for the price container */
-.price-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 16px;
-    gap: 15px; /* Add space between the original price and the discounted price */
-}
-
-/* Strikethrough style for the original price */
-.original-price {
-    text-decoration: line-through;  /* Add the strikethrough */
-    color: #D3D3D3; 
-    margin-right: 10px; /* Adds space between the original price and the discounted price */
-}
-
-/* Style for the discounted price */
-.discounted-price {
-    color: #D3D3D3; /* Color to highlight the discounted price */
-    font-weight: bold;
-}
+/* Style for
