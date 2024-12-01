@@ -440,7 +440,7 @@ body {
 
 .menunavtext {
     position: sticky;
-    background: linear-gradient(to right, #262a2b, #cccccc);
+    background: linear-gradient(to right, #262a2b, #7c7e81);
     top: 0;    
 }
 
