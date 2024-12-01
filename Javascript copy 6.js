@@ -176,31 +176,41 @@ document.addEventListener('DOMContentLoaded', () => {
         orderTable.id = 'oTable';
         orderTable.style.backgroundColor = "#FFF0B5";
         const tBody = orderTable.createTBody(); // Create a single tbody for the whole table
-    
+        
+        const seenItems = new Set();  // To keep track of items we've already processed
+
         // Loop through the quantities object and add items with quantity > 0 to the order
         for (let i = 1; i <= 26; i++) {
             if((i>=5 && i<=10) || (i>=17 && i<=22)) {
                 if (quantities[i] > 0) {
                     for (const key in radioQuantities) {
                         if (radioQuantities[key] > 0) {
-                            var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
-                            const row = tBody.insertRow();
+
+                            const itemName = itemNames[key];
+                            const itemKey = `${itemName}-${radioQuantities[key]}`;
+
+                            if (!seenItems.has(itemKey)){
+                                var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
+                                const row = tBody.insertRow();
+                    
+                                // Insert item name
+                                var cell1 = row.insertCell();
+                                cell1.textContent = `${itemNames[key]}`;
+                                
+                                // Insert item row
+                                var cell2 = row.insertCell();
+                                cell2.textContent = `x${radioQuantities[key]}`;
                 
-                            // Insert item name
-                            var cell1 = row.insertCell();
-                            cell1.textContent = `${itemNames[key]}`;
-                            
-                            // Insert item row
-                            var cell2 = row.insertCell();
-                            cell2.textContent = `x${radioQuantities[key]}`;
-            
-                            // Insert item total price
-                            var cell3 = row.insertCell();
-                            cell3.textContent = `${itemTotal.toFixed(2)}`;
-            
-                            // Insert remove button
-                            removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
-                            
+                                // Insert item total price
+                                var cell3 = row.insertCell();
+                                cell3.textContent = `${itemTotal.toFixed(2)}`;
+                
+                                // Insert remove button
+                                removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
+
+                                // Mark this item as processed
+                                seenItems.add(itemKey);
+                            }
                         }
                     } 
                 }
