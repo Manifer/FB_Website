@@ -85,7 +85,7 @@ function validateForm(event){
         document.forms[0].reset();
         
         localStorage.setItem('username', username);
-        window.location.href = 'gabhomebackup1Dec.html';
+        window.location.href = 'Hometrial.html';
 
     }else{
         document.getElementById('password-error').addEventListener('click', removePassError)

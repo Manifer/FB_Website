@@ -462,13 +462,49 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// Get username from localStorage after login successful
-const username = localStorage.getItem('username');
 
-// Display or use the username
-if (username) {
-    document.getElementById('login-icon-username').textContent = `${username}`;
-    document.getElementById('order-confirm-username').textContent = `${username}.`;
+// Gabriel's snippet
+
+updateUsername();
+
+function updateUsername(event) {
+    // Get username from localStorage after login successful
+    const username = localStorage.getItem('username');
+
+    // Display the username if available
+    if (username) {
+        document.getElementById('login-icon-username').textContent = `${username}`;
+        document.getElementById('order-confirm-username').textContent = `${username}.`;
+
+        // Update dropdown options
+        document.getElementById('submenu-link1').setAttribute('href', '#');
+        document.getElementById('submenu-link1').textContent = `Accounts`;
+        document.getElementById('submenu-link2').setAttribute('href', '#');
+        document.getElementById('submenu-link2').textContent = `Logout`;
+
+        // Add the event listener to the logout link
+        document.getElementById('submenu-link2').addEventListener('click', logoutHandler); // Add logout handler
+
+    } else {
+        // Set to default guest when no username
+        document.getElementById('login-icon-username').textContent = `Guest`;
+        document.getElementById('order-confirm-username').textContent = `Guest`;
+
+        // Update dropdown options
+        document.getElementById('submenu-link1').setAttribute('href', '#');
+        document.getElementById('submenu-link1').textContent = `Signup`;
+        document.getElementById('submenu-link2').setAttribute('href', 'Login.html');
+        document.getElementById('submenu-link2').textContent = `Login`;
+
+        // Add the event listener to the login link (if needed)
+        document.getElementById('submenu-link2').removeEventListener('click', logoutHandler); // Ensure no logout handler
+    }
+}
+
+function logoutHandler(event) {
+    event.preventDefault(); // Prevent navigation for logout
+    localStorage.removeItem('username');
+    updateUsername(); // Update the UI after logout
 }
 
 
