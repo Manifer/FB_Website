@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             if (!seenItems.has(itemKey)){
                                 var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
                                 const row = tBody.insertRow();
-                    
+
                                 // Insert item name
                                 var cell1 = row.insertCell();
                                 cell1.textContent = `${itemNames[key]}`;
@@ -224,7 +224,9 @@ document.addEventListener('DOMContentLoaded', () => {
     
                 // Insert item name 
                 var cell1 = row.insertCell();
-                cell1.textContent = itemNames[i]
+                cell1.textContent = itemNames[i];
+                cell1.style.textAlign = 'left';
+                // cell1.style.paddingLeft = '75px';
                
                 // Insert item quantity
                 var cell2 = row.insertCell();
@@ -237,45 +239,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Insert "remove" button in the last cell
                 removeButton(row, i, itemTotal, cell1, cell2, cell3);
 
-                // Add the row to the table
-                // totalPrice += itemTotal;  // Add item total to the overall total
             }
         }
-        
-
-        // for (const key in radioQuantities) {
-        //     if (radioQuantities[key] > 0) {
-        //         var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
-        //         const row = tBody.insertRow();
-    
-        //         // Insert item name
-        //         var cell1 = row.insertCell();
-        //         cell1.textContent = `${itemNames[key]}`;
-                
-        //         // Insert item row
-        //         var cell2 = row.insertCell();
-        //         cell2.textContent = `x${radioQuantities[key]}`;
-
-        //         // Insert item total price
-        //         var cell3 = row.insertCell();
-        //         cell3.textContent = `RM ${itemTotal.toFixed(2)}`;
-                
-        //         // Add item total to overall price
-        //         totalPrice += itemTotal;
-
-        //         // Insert remove button
-        //         // removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
-        //         removeButton1(row, key, itemTotal, cell1, cell2, cell3);
-                
-        //     }
-        // } 
-        
     
         // Append the order table to the summary section
         orderSummary.appendChild(orderTable);
     
-        // Update total price after adding items
-        // totalPriceDisplay.textContent = totalPrice.toFixed(2); // Display the updated total price
     }
 
     // Reveal the order section and total price row function
@@ -289,6 +258,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('modalSection').style.display = 'table-row';  
         }
     }
+
+    function buildRow(){
+
+    }
+
+
 
     function removeButton(row, i, itemTotal, cell1, cell2, cell3) {
         var removeCell = row.insertCell();
