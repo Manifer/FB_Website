@@ -694,6 +694,29 @@ caption {
     height: 100%; /* Full height */
     background-color: rgba(0,0,0,0.5); /* Black background with opacity */
 }
+
+.orderFlexContainer{
+    display: flex;
+    padding-bottom: 10px;
+    font-weight: bold;
+}
+
+.orderFlexNo{
+    text-align: left;
+    width: 55px;
+    flex:none;
+}
+
+.orderFlexDesc{
+    text-align: left;
+    flex: 25%;
+}
+
+.orderFlexItem{
+    text-align: center;
+    flex: 25%;
+}
+
 .close {
     color: #aaa;
     float: right;

@@ -871,18 +871,28 @@
                 <caption class="captiontext" style="text-align: left;" id = "order">Order</caption>
                 <!-- This row will be shown when items are added to the order -->
                 <tr class="orderSection" style="display: none;">
-                    <td colspan="4">
+                    <td colspan="5">
                         <h3>Your Order</h3>
                     </td>
                 </tr>
                 <tr class="orderSection" style="display: none;">
-                    <th colspan="1">Item Description</th>
-                    <th colspan="1">Quantity</th>
-                    <th colspan="1">Price (RM)</th>
-                    <th colspan="1">Remove</th>
+                    <!-- <td colspan="1" style="text-align: left; width: 50px; height: auto;" >No.</td>
+                    <td colspan="1" style="text-align: left; width: auto;">Item Description</td>
+                    <td colspan="1" style="width: 10%">Quantity</td>
+                    <td colspan="1" style="width: 10%">Price (RM)</td>
+                    <td colspan="1" style="width: 10%">Remove</td> -->
+                    <td colspan="5">
+                        <div class="orderFlexContainer">
+                            <div class="orderFlexNo">No.</div>
+                            <div class="orderFlexDesc">Item Description</div>
+                            <div class="orderFlexItem">Quantity</div>
+                            <div class="orderFlexItem">Price (RM)</div>
+                            <div class="orderFlexItem">Remove</div>
+                        </div>
+                    </td>
                 </tr>
                 <tr>
-                    <td colspan="4">
+                    <td colspan="5">
                         <!-- This will be replaced with the order items (each item will be displayed as a row with item name and price) -->
                         <div style="border: 1px solid black">
                             <div id="order-summary" class="orderList" style="width: 100%; text-align: center;">
@@ -895,12 +905,12 @@
                 </tr>
                 <!-- This row will show the total price -->
                 <tr id="totalPriceRow" style="display: none;">
-                    <td colspan="4">
+                    <td colspan="5">
                         <h4 style="text-align: right;">Total Price: $<span id="total-price">0.00</span></h4>
                     </td>
                 </tr>
                 <tr id="modalSection" style="display: none;">
-                    <td colspan="4">
+                    <td colspan="5">
                         <!-- Button to show final order list -->
                          <button class="buttonOrder" id="finalOrder">Submit Order</button>
 

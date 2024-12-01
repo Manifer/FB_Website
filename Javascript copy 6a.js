@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         23: 'D005: placeholder',
         24: 'D006: placeholder',
     }
-
+    
     // Loop through the "Add to Order" buttons (1 to 26)
     for (let i = 1; i <= 26; i++) {
         const addButton = document.getElementById(`addToOrder${i}`);
@@ -205,6 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
             else if (quantities[i] > 0) {
                 isRadio = false;
                 key = null;
+
                 buildRow(isRadio, i, tBody, key);
 
             }
@@ -222,8 +223,8 @@ document.addEventListener('DOMContentLoaded', () => {
             for (let i = 0; i < elements.length; i++) {
                 elements[i].style.display = 'table-row';
             }
-    document.getElementById('totalPriceRow').style.display = 'table-row';
-    document.getElementById('modalSection').style.display = 'table-row';  
+            document.getElementById('totalPriceRow').style.display = 'table-row';
+            document.getElementById('modalSection').style.display = 'table-row';  
         }
     }
 
@@ -232,12 +233,19 @@ document.addEventListener('DOMContentLoaded', () => {
             var itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
             // Create a row for the current item
             const row = tBody.insertRow();
+
+            // Get the current number of rows in the table body
+            const currentRowCount = tBody ? tBody.rows.length : 0;
+            var cell0 = row.insertCell();
+            cell0.textContent = currentRowCount;
+            cell0.style.textAlign = 'left';
+            cell0.style.width = '50px';
+            cell0.id = `${i}-${currentRowCount}`; // button ID-currentrowcount
         
             // Insert item name 
             var cell1 = row.insertCell();
-            cell1.textContent = itemNames[i];
             cell1.style.textAlign = 'left';
-            // cell1.style.paddingLeft = '75px';
+            cell1.textContent = itemNames[i];
         
             // Insert item quantity
             var cell2 = row.insertCell();
@@ -254,8 +262,17 @@ document.addEventListener('DOMContentLoaded', () => {
             var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
             const row = tBody.insertRow();
 
+            // Get the current number of rows in the table body
+            const currentRowCount = tBody ? tBody.rows.length : 0;
+            var cell0 = row.insertCell();
+            cell0.textContent = currentRowCount;
+            cell0.style.textAlign = 'left';
+            cell0.style.width = '50px';
+            cell0.id = `${i}-${currentRowCount}`; // button ID-currentRowCount
+
             // Insert item name
             var cell1 = row.insertCell();
+            cell1.style.textAlign = 'left';
             cell1.textContent = `${itemNames[key]}`;
             
             // Insert item row
@@ -343,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
             for (let rowIndex = 0; rowIndex < table.rows.length; rowIndex++){
                 const row = table.rows[rowIndex];
                 if (row.cells.length > 2) {
-                    let priceFloat = parseFloat(row.cells[2].textContent)
+                    let priceFloat = parseFloat(row.cells[3].textContent)
                     totalPrice += priceFloat;
                 }    
             }
