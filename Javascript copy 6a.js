@@ -176,12 +176,14 @@ document.addEventListener('DOMContentLoaded', () => {
         orderTable.id = 'oTable';
         orderTable.style.backgroundColor = "#FFF0B5";
         const tBody = orderTable.createTBody(); // Create a single tbody for the whole table
-        
+        let isRadio = false;
+
         const seenItems = new Set();  // To keep track of items we've already processed
 
         // Loop through the quantities object and add items with quantity > 0 to the order
         for (let i = 1; i <= 26; i++) {
             if((i>=5 && i<=10) || (i>=17 && i<=22)) {
+                isRadio = true;
                 if (quantities[i] > 0) {
                     for (const key in radioQuantities) {
                         if (radioQuantities[key] > 0) {
@@ -190,23 +192,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             const itemKey = `${itemName}-${radioQuantities[key]}`;
 
                             if (!seenItems.has(itemKey)){
-                                var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
-                                const row = tBody.insertRow();
-
-                                // Insert item name
-                                var cell1 = row.insertCell();
-                                cell1.textContent = `${itemNames[key]}`;
                                 
-                                // Insert item row
-                                var cell2 = row.insertCell();
-                                cell2.textContent = `x${radioQuantities[key]}`;
-                
-                                // Insert item total price
-                                var cell3 = row.insertCell();
-                                cell3.textContent = `${itemTotal.toFixed(2)}`;
-                
-                                // Insert remove button
-                                removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
+                                buildRow(isRadio, i, tBody, key)
 
                                 // Mark this item as processed
                                 seenItems.add(itemKey);
@@ -214,30 +201,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     } 
                 }
-                // continue;
             }
             else if (quantities[i] > 0) {
-                var itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
-    
-                // Create a row for the current item
-                const row = tBody.insertRow();
-    
-                // Insert item name 
-                var cell1 = row.insertCell();
-                cell1.textContent = itemNames[i];
-                cell1.style.textAlign = 'left';
-                // cell1.style.paddingLeft = '75px';
-               
-                // Insert item quantity
-                var cell2 = row.insertCell();
-                cell2.textContent = "x" + quantities[i];
-
-                // Insert individual item total
-                var cell3 = row.insertCell();
-                cell3.textContent = itemTotal.toFixed(2);
-
-                // Insert "remove" button in the last cell
-                removeButton(row, i, itemTotal, cell1, cell2, cell3);
+                isRadio = false;
+                key = null;
+                buildRow(isRadio, i, tBody, key);
 
             }
         }
@@ -259,8 +227,49 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function buildRow(){
+    function buildRow(isRadio, i, tBody, key) {
+        if (!isRadio) {
+            var itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
+            // Create a row for the current item
+            const row = tBody.insertRow();
+        
+            // Insert item name 
+            var cell1 = row.insertCell();
+            cell1.textContent = itemNames[i];
+            cell1.style.textAlign = 'left';
+            // cell1.style.paddingLeft = '75px';
+        
+            // Insert item quantity
+            var cell2 = row.insertCell();
+            cell2.textContent = "x" + quantities[i];
 
+            // Insert individual item total
+            var cell3 = row.insertCell();
+            cell3.textContent = itemTotal.toFixed(2);
+
+            // Insert "remove" button in the last cell
+            removeButton(row, i, itemTotal, cell1, cell2, cell3);
+        
+        } else {
+            var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
+            const row = tBody.insertRow();
+
+            // Insert item name
+            var cell1 = row.insertCell();
+            cell1.textContent = `${itemNames[key]}`;
+            
+            // Insert item row
+            var cell2 = row.insertCell();
+            cell2.textContent = `x${radioQuantities[key]}`;
+
+            // Insert item total price
+            var cell3 = row.insertCell();
+            cell3.textContent = `${itemTotal.toFixed(2)}`;
+
+            // Insert remove button
+            removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
+
+        }
     }
 
 
