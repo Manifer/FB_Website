@@ -429,7 +429,7 @@ body {
 
 .menutext {
     font-family: 'Bebas Neue';
-    color: #f38d1b;
+    color: #D92937;
     font-size: 45px;
     font-weight: 100;
     text-decoration: underline dotted;
@@ -440,7 +440,7 @@ body {
 
 .menunavtext {
     position: sticky;
-    background: linear-gradient(to right, #262a2b, #7c7e81);
+    background: #FFF0B8;
     top: 0;    
 }
 
@@ -520,7 +520,7 @@ body {
 }
 
 .textdescription {
-    background-color: rgba(38, 42, 43, .2);
+    background: linear-gradient(to right, rgba(255, 89, 61), rgba(254, 129, 72));
     color: #FFF0B5;
     border-radius: 10px;
     font-size: 21px;
@@ -608,7 +608,10 @@ body {
 }
 
 .captiontext {
-    font-weight: bold;
+    font-family: 'Poppins' ,sans-serif;
+    letter-spacing: 3px;
+    padding: 20px 40px;
+    font-weight: 600;
     color: #FFF0B5;
     text-decoration: underline dotted;
     font-size: 35px;
