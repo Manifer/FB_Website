@@ -336,7 +336,8 @@ body {
     color: #FFF0B5;
     margin-left: auto;
     margin-right: auto;
-    font-size: 20px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
     padding-left: 20px;
     padding-right: 20px;
     padding-top: 10px;
@@ -450,6 +451,7 @@ body {
     height: 100%;
     transition: 0.15s;
     cursor: pointer;
+    font-family: 'Poppins', sans-serif;
 }
 
 .menulink:hover {
@@ -516,7 +518,8 @@ body {
     border-radius: 10px; 
     padding: 10px;
     overflow: hidden;
-    background: linear-gradient(to right, rgb(255, 49, 49), rgba(255, 74, 56), rgba(254, 143, 76));
+    /* background: linear-gradient(to right, rgb(255, 49, 49), rgba(255, 74, 56), rgba(254, 143, 76)); */
+    background-color: #D92937;
 }
 
 .textdescription {
@@ -529,6 +532,10 @@ body {
     width: 410px;
     padding: 20px;
     text-align: left;
+}
+
+.textdescription p{
+    font-family: 'Poppins', sans-serif;
 }
 
 .addToOrderMenu {
