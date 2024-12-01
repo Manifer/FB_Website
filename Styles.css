@@ -1,3 +1,7 @@
+html{
+    scroll-behavior: smooth;
+}
+
 a {
     text-decoration: none;
     color: #FFF0B5;
@@ -222,7 +226,6 @@ body {
 
     .menu .link::after {
         content: "";
-        position: absolute;
         top: 0;
         left: 0;
         width: 100%;
@@ -399,25 +402,25 @@ body {
     position: absolute;
     top: 450px;
     left: 20px;
-    font-family: 'Bebas Neue', sans-serif;
     display: flex;
     width: 150px;
     height: 50px;
-    color: #FDFBF7;
+
     border: 3px solid #FFF0B8;
     border-radius: 25px;
     background-color: rgba(38, 42, 43, .5);
     cursor: pointer;
     transition: transform .3s ease;
     /* padding: 0 0 10px 0; */
+    
 }
 
-.home-background-content button span{
+.home-background-content button a{
     font-family: 'Oswald', 'Bebas Neue', sans-serif;
     font-size: 30px;
     width: 100%;
     font-weight: 200;
-
+    color: #FDFBF7;
 }
 
 .home-background-content button:hover{
@@ -526,7 +529,7 @@ body {
     background: linear-gradient(to right, rgba(255, 89, 61), rgba(254, 129, 72));
     color: #FFF0B5;
     border-radius: 10px;
-    font-size: 21px;
+    font-size: 15px;
     display: flex;
     flex-direction: column;
     width: 410px;
@@ -567,6 +570,8 @@ body {
     width: 100px;
     text-align: right;
     margin-right: 10px;
+    font-family: 'Poppins',sans-serif;
+    font-size: 15px;
 }
 
 .radiogroup p {
