@@ -97,8 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
         18: 'D002: Berry Hibiscus Delight',
         19: 'D003: Spiced Chai Bliss',
         20: 'D004: Coconut Choco Bliss',
-        21: 'D005: placeholder',
-        22: 'D006: placeholder',
+        21: 'D005: Peach Green Tea',
+        22: 'D006: Strawberry Matcha Latte',
         //deserts (distinct)
         23: 'DE001: Chocolate Lava Cake',
         24: 'DE002: Mango Sticky Rice',
@@ -354,7 +354,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
             for (let i = 0; i<=6; i++) {
-
                 // Check if it's a hot or cold drink and decrement the corresponding quantity
             quantities[16+i] = Math.max(0, quantities[16+i] - 1); // Decrement quantity but not below 0
             document.getElementById(`quantity-box${16+i}`).value = quantities[16+i]; // Update the quantity box
