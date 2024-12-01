@@ -159,6 +159,8 @@ body {
     flex-direction: row;
     align-items: center;
     justify-content: end;
+    width: 200px;
+
 }
 
 .login-icon-container a{
