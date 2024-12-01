@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Update the order summary immediately
             addToOrder();  // Rebuild the order table with the latest quantities
-            
+            hotColdUnCheck();
             updateTotalPrice();
 
         });
@@ -312,6 +312,8 @@ document.addEventListener('DOMContentLoaded', () => {
     
         removeButton1.onclick = () => {
             // Check if it's a hot or cold drink and decrement the corresponding quantity
+            quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
+            document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
             if (key.startsWith("hot")) {
                 radioQuantities[key] = Math.max(0, radioQuantities[key] - 1);
                 if (radioQuantities[key] === 0) {
@@ -413,18 +415,28 @@ document.addEventListener('DOMContentLoaded', () => {
             const coldRadio = document.getElementById(`cold${i}`);
             
             if (hotRadio.checked) {
-                const key = `hot${i}`; // Unique key for hot
-                itemPrices[key] = radioPrices[i + 12]; // Assign price for hot
-                itemNames[key] = `${radioNames[i + 12]} (Hot)`; // Name for hot
-                radioQuantities[key] = (radioQuantities[key] || 0) + 1; // Increment hot count
+                const key = `hot${i}`;
+                itemPrices[key] = radioPrices[i + 12];
+                itemNames[key] = `${radioNames[i + 12]} (Hot)`;
+                radioQuantities[key] = (radioQuantities[key] || 0) + 1;
             }
     
             if (coldRadio.checked) {
-                const key = `cold${i}`; // Unique key for cold
-                itemPrices[key] = radioPrices[i + 18]; // Assign price for cold
-                itemNames[key] = `${radioNames[i + 18]} (Cold)`; // Name for cold
-                radioQuantities[key] = (radioQuantities[key] || 0) + 1; // Increment cold count
+                const key = `cold${i}`;
+                itemPrices[key] = radioPrices[i + 18];
+                itemNames[key] = `${radioNames[i + 18]} (Cold)`;
+                radioQuantities[key] = (radioQuantities[key] || 0) + 1;
             }
+        }
+    }
+
+    function hotColdUnCheck() {
+        for (let i = 1; i <= 6; i++) {
+            const hotRadio = document.getElementById(`hot${i}`);
+            const coldRadio = document.getElementById(`cold${i}`);
+
+            hotRadio.checked = false;
+            coldRadio.checked = false;
         }
     }
 
@@ -451,3 +463,8 @@ if (username) {
     document.getElementById('login-icon-username').textContent = `${username}`;
     document.getElementById('order-confirm-username').textContent = `${username}.`;
 }
+
+
+// Updated everytime u select it
+// We assign before the function the values for hot cold
+// check w3hich option, then update a quantity local for the the x3,x2 
