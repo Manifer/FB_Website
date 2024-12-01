@@ -10,6 +10,11 @@ function hasSymbols(s) {
     return symbolRegex.test(s);
 }
 
+function underCharLimit(s) {
+    return s.length >= 15;
+}
+
+
 
 function removeUserError(){
     const usernameError = document.getElementById('username-error');
@@ -50,6 +55,10 @@ function validateForm(event){
         isValid = false;
     } else if(hasWhiteSpace(username) || hasSymbols(username)){
         usernameError.textContent = "Username cannot have spaces or symbols"
+        document.forms[0].elements['username'].classList.add('error')
+        isValid = false;
+    } else if(underCharLimit(username)){
+        usernameError.textContent = "Usernames are less than 15 characters"
         document.forms[0].elements['username'].classList.add('error')
         isValid = false;
     }
