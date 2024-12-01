@@ -333,8 +333,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     cell1.textContent = `${itemNames[key]}`;
                     cell2.textContent = `x${radioQuantities[key]}`;
                     cell3.textContent = `${itemTotal.toFixed(2)}`;
-                    document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
-                    quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
                 }
             } else if (key.startsWith("cold")) {
                 radioQuantities[key] = Math.max(0, radioQuantities[key] - 1);
@@ -345,8 +343,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     cell1.textContent = `${itemNames[key]}`;
                     cell2.textContent = `x${radioQuantities[key]}`;
                     cell3.textContent = `${itemTotal.toFixed(2)}`;
-                    document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
-                    quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
                 }
             }
     
