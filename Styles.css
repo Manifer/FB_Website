@@ -285,6 +285,9 @@ body {
     }
 
     .submenu .submenu-link {
+        font-size: 20px;
+        font-family: 'Oswald', sans-serif;
+        font-weight: 100;
         display: block;
         padding: 12px 0px;
         width: 100%;
@@ -425,15 +428,19 @@ body {
 
 
 .menutext {
-    color: #D92937;
+    font-family: 'Bebas Neue';
+    color: #f38d1b;
     font-size: 45px;
+    font-weight: 100;
     text-decoration: underline dotted;
     padding-top: 20px;
+    padding-left: 30px;
+    letter-spacing: 15px;
 }
 
 .menunavtext {
     position: sticky;
-    background-color: #FFF0B5;
+    background: linear-gradient(to right, #262a2b, #cccccc);
     top: 0;    
 }
 
