@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Link to Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Bebas+Neue&family=Yellowtail&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <!-- Link to icons for insane styling -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Styles.css">
+    <title>Home</title>
+</head>
+<body>
+    <nav class="nav">
+        <img src="Images/Screenshot_2024-11-11_132731-removebg-preview.png" style="height: 100px; width: 110px; padding-left:0;">
+        <a href="#home1">Home</a><br>
+        <a href="">Promotions</a><br>
+        <a href="#starters">Menu</a><br>
+        <a href="#order">Order</a><br>
+        <a href="">Contact us</a><br>
+    </nav>
+    <div class="container"> <!-- This is needed for the side bar so stuff should be in it -->
+        <div> <!--Home top navigation bar-->
+            <nav class="homenavbar"> 
+                <div id = "home1" class="homenavbar-container">
+
+                    <!-- Restaurant Name -->
+                    <h1 class="home-restaurant-name">
+                        <span class="sunway">SUNWAY</span> 
+                        <span class="sizzle">SIZZLE</span>
+                    </h1>
+
+                    <!-- trademark just for fun -->
+                    <div class="trademark"> 
+                        <i class='bx bx-registered'></i>
+                    </div>
+
+                    <!-- "menu" sub text -->
+                    <div class="homenav-subtext">
+                        Menu
+                    </div>
+
+                    <!-- Navigation Links -->
+                    <div class="homenav-links">
+                        <button class="contactbtn" type="button" onclick="location.href='contact.html'">
+                            <span>
+                                <i class='bx bx-paper-plane'></i>
+                            </span>
+                            <p>Contact Us</p>
+                        </button>      
+                        <button class="cartbtn" type="button" onclick="location.href='#order'">
+                            <span>
+                                <i class='bx bx-cart'></i>
+                            </span>
+                            <p>Order</p>
+                        </button>   
+                        <div class="login-icon-container">
+                            <a href="login.html">   
+                                <p id="login-icon-username" class="login-icon-username"></p>
+                            </a> 
+                            <a href="login.html">   
+                                <img src="Images/login.jpg" alt="Login" class="login-icon">
+                            </a> 
+                        </div>
+                                          
+                    </div>
+                    
+                    
+                    
+                </div>
+            </nav>
+        </div>
+
+        <!-- The background for home screen above the promos -->
+        <div class="home-background-container">
+            <div class="home-background-content">
+                <h1>EXPERIENCE THE FLAVOURS OF FIRE!</h1>
+                <p>At Sunway Sizzle, we bring the heat with our expertly grilled skewers and sizzling delights. Visit our menu to explore the full range of our fiery offerings.</p>
+                <button type="button" onclick="location.href='#starters'">
+                    <span>
+                        TO MENU
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div>
+            <div class="menunavtext">
+                <h1 class="menutext">Menu</h1>
+                <table border="1" class="menunav"> 
+                    <td>
+                    <a class="menulink" href="#starters">Starters</a>
+                    </td>
+                    <td>
+                        <a class="menulink" href="#main">Main</a>
+                    </td>
+                    <td>
+                        <a class="menulink" href="#sides">Sides</a>
+                    </td>
+                    <td>
+                        <a class="menulink" href="#specials">Specials</a>
+                    </td>
+                    <td>
+                        <a class="menulink" href="#drinks">Drinks</a>
+                    </td>
+                    <td>
+                        <a class="menulink" href="#deserts">Deserts</a>
+                    </td>
+                </table>
+            </div>
+            <div style="margin-top: 50px;">
+                <table>
+                    <caption class="captiontext" style="text-align: left;" id = "starters">Starters</caption>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/starter1.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">S001: Loaded Fries</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder1" class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box1" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price: RM 7</p>
+                                    <p>A hearty serving of crispy golden fries topped with creamy cheese sauce, crispy bacon bits, sliced jalapenos, and a drizzle of special Sizzle sauce.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/starter2.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">S002: Fried Mozzarella Sticks</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button  id="addToOrder2" class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box2" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price: RM 6</p>
+                                    <p>A mouth-watering plate of golden-brown mozzarella sticks with a side of marinara sauce for dipping, and cheesy goodness oozing from the ends.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding-top: 20px;"> </td>
+                    </tr>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/starter3.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">S003: Sizzle Nachos</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button  id="addToOrder3" class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box3" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price: RM 8</p>
+                                    <p>A vibrant dish of crunchy tortilla chips generously topped with melted cheese, diced tomatoes, and jalapenos. The nachos are garnished with a dollop of tasty sour cream as well.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/starter4.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">S004: Crispy Veg Spring Rolls</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button  id="addToOrder4" class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box4" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price: RM 6</p>
+                                    <p>A plate of golden, crispy vegetable spring rolls filled with a colorful mix of veggies like carrots, cabbage, and bell peppers, paired with a small bowl of sweet chili sauce.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                </table>  
+            </div>
+            <div style="margin-top: 50px;">
+                <table>
+                    <caption class="captiontext" style="text-align: left;" id = "main">Main</caption>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/main1.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">M001: Sizzling BBQ Ribs</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder5" class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box5" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <div class="radiogroup">
+                                        <label for="radio2">Regular</label>
+                                        <input style="margin-right: 10px;" type="radio" name="medium1" id="radio2">
+                                        <p>Price: RM 10.00</p>
+                                    </div>
+                                    <div class="radiogroup">
+                                        <label for="radio3">Large</label>
+                                        <input style="margin-right: 10px;" type="radio" name="large1" id="radio3">
+                                        <p>Price: RM 12.00</p>
+                                    </div>
+                                    <p>Tender ribs glazed in honey-bourbon BBQ sauce, served sizzling on a hot plate with fresh herbs and dipping sauce.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/main2.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">M002: Sizzling Chicken Fajita Platter</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder6"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box6" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription"> 
+                                    <div class="radiogroup">
+                                        <label for="radio2">Regular</label>
+                                        <input style="margin-right: 10px;" type="radio" name="medium1" id="radio2">
+                                        <p>Price: RM 11.00</p>
+                                    </div>
+                                    <div class="radiogroup">
+                                        <label for="radio3">Large</label>
+                                        <input style="margin-right: 10px;" type="radio" name="large1" id="radio3">
+                                        <p>Price: RM 14.00</p>
+                                    </div>
+                                    <p>Grilled chicken strips with bell peppers, onions, and tomatoes, accompanied by sour cream, guacamole, salsa, and warm tortillas.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding-top: 20px;"> </td>
+                    </tr>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/main3.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">M003: Grilled Halloumi & Veggies</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder7"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box7" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <div class="radiogroup">
+                                        <label for="radio2">Regular</label>
+                                        <input style="margin-right: 10px;" type="radio" name="medium1" id="radio2">
+                                        <p>Price: RM 11.50</p>
+                                    </div>
+                                    <div class="radiogroup">
+                                        <label for="radio3">Large</label>
+                                        <input style="margin-right: 10px;" type="radio" name="large1" id="radio3">
+                                        <p>Price: RM 12.50</p>
+                                    </div>
+                                    <p>Skewers of grilled halloumi, zucchini, cherry tomatoes, peppers, and onions, drizzled with balsamic glaze. Paired with herb-garnished couscous and tzatziki sauce.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/main4.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">M004: Korean Beef Bulgogi Bowl</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder8"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box8" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <div class="radiogroup">
+                                        <label for="radio2">Regular</label>
+                                        <input style="margin-right: 10px;" type="radio" name="medium1" id="radio2">
+                                        <p>Price: RM 10.00</p>
+                                    </div>
+                                    <div class="radiogroup">
+                                        <label for="radio3">Large</label>
+                                        <input style="margin-right: 10px;" type="radio" name="large1" id="radio3">
+                                        <p>Price: RM 11.50</p>
+                                    </div>
+                                    <p>Tender beef bulgogi over jasmine rice, topped with sautéed kimchi, fresh veggies, and a soft-boiled egg. Garnished with sesame seeds and green onions.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding-top: 20px;"> </td>
+                    </tr>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/main5.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">M005: Jerk Chicken with Coconut Rice</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder9"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box9" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription"> 
+                                    <div class="radiogroup">
+                                        <label for="radio2">Regular</label>
+                                        <input style="margin-right: 10px;" type="radio" name="medium1" id="radio2">
+                                        <p>Price: RM 12.00</p>
+                                    </div>
+                                    <div class="radiogroup">
+                                        <label for="radio3">Large</label>
+                                        <input style="margin-right: 10px;" type="radio" name="large1" id="radio3">
+                                        <p>Price: RM 14.50</p>
+                                    </div>
+                                    <p>Spicy jerk chicken with coconut rice, topped with pineapple salsa and crispy plantain chips for a sweet and savory kick.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/main6.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">M006: Kung Pao Chicken with Cashews</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder10"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box10" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <div class="radiogroup">
+                                        <label for="radio2">Regular</label>
+                                        <input style="margin-right: 10px;" type="radio" name="medium1" id="radio2">
+                                        <p>Price: RM:11.00</p>
+                                    </div>
+                                    <div class="radiogroup">
+                                        <label for="radio3">Large</label>
+                                        <input style="margin-right: 10px;" type="radio" name="large1" id="radio3">
+                                        <p>Price: RM:12.50</p>
+                                    </div>
+                                    <p>Stir-fried chicken with bell peppers, onions, and cashews in a savory, spicy sauce. Served with steamed rice.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                </table>  
+            </div>
+            <div style="margin-top: 50px;">
+                <table>
+                    <caption class="captiontext" style="text-align: left;" id = "sides">Sides</caption>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/sides1.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">French Fries</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder11"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box11" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price RM 4.00</p>
+                                    <p>Golden, perfectly crispy fries sprinkled with sea salt, served with sides of ketchup and mayonnaise for dipping.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/sides2.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">Mashed Potatoes</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder12"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box12" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price RM 4.50</p>
+                                    <p>Fluffy mashed potatoes topped with a swirl of melted butter and garnished with fresh parsley.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding-top: 20px;"> </td>
+                    </tr>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/sides3.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">Cucumber Yogurt Salad</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder13"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box13" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price RM 3.50</p>
+                                    <p>Refreshing cucumber slices in creamy yogurt, garnished with dill, black pepper, and a drizzle of olive oil.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/sides4.jpeg" class = "menuimage4">
+                                        <figcaption class="imgfont">Corn on the Cob</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder14"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box14" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price RM 4.50</p>
+                                    <p>Tender mini corn cobs brushed with melted herb-infused butter, offering a savory and flavorful bite.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                </table>  
+            </div>
+            <div style="margin-top: 50px;">
+                <table>
+                    <caption class="captiontext" style="text-align: left;" id = "specials">Specials</caption>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/special1.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">SP001: Sunway Sizzle Platter</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder15"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box15" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price: RM 20</p>
+                                    <p>A vibrant mix of grilled chicken, steak, prawns, and roasted veggies with a smoky dipping sauce, served hot.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/special2.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">SP002: Sunway Spice Infusion</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder16"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box16" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price: RM 16</p>
+                                    <p>Pan-seared spiced chicken on turmeric rice, with grilled asparagus, cherry tomatoes, and a coconut-lime drizzle.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                </table>  
+            </div>
+            <div style="margin-top: 50px;">
+                <table>
+                    <caption class="captiontext" style="text-align: left;" id = "drinks">Drinks</caption>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/drinks1.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">D001: Matcha Fusion</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder17"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box17" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <form>
+                                        <div style="margin-top: 5px;" class="radiogroup">
+                                            <label for="hot1">Hot</label>
+                                            <input style="margin-right: 10px;" type="radio" name="temperature1" id="hot1" onclick="toggleSelection(event,this)">
+                                            <p>Price: RM 8.00</p>
+                                        </div>
+                                        <div class="radiogroup">
+                                            <label for="cold1">Cold</label>
+                                            <input style="margin-right: 10px;" type="radio" name="temperature1" id="cold1" onclick="toggleSelection(event,this)">
+                                            <p>Price: RM 10.00</p>
+                                        </div>
+                                    </form>
+                                    <p>A vibrant matcha latte available hot or cold. The hot version is creamy with vanilla foam, while the cold version is iced with a swirl of coconut milk and a drizzle of honey.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/drinks2.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">D002: Berry Hibiscus Delight</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder18"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box18" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <form>
+                                        <div  style="margin-top: 5px;" class="radiogroup">
+                                            <label for="hot2">Hot</label>
+                                            <input style="margin-right: 10px;" type="radio" name="temperature2" id="hot2">
+                                            <p>Price: RM 8.00</p>
+                                        </div>
+                                        <div class="radiogroup">
+                                            <label for="cold2">Cold</label>
+                                            <input style="margin-right: 10px;" type="radio" name="temperature2" id="cold2">
+                                            <p>Price: RM 11.00</p>
+                                        </div>
+                                    </form>
+                                    <p>A refreshing hibiscus and berry drink, served hot with a cinnamon stick and hibiscus petals or iced with fresh berries and a mint sprig.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding-top: 20px;"> </td>
+                    </tr>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/drinks3.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">D003: Spiced Chai Bliss</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder19"  class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box19" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <form>
+                                        <div style="margin-top: 5px;" class="radiogroup">
+                                            <label for="hot3">Hot</label>
+                                            <input style="margin-right: 10px;" type="radio" name="temperature3" id="hot3">
+                                            <p>Price: RM 8.00</p>
+                                        </div>
+                                        <div class="radiogroup">
+                                            <label for="cold3">Cold</label>
+                                            <input style="margin-right: 10px;" type="radio" name="temperature3" id="cold3">
+                                            <p>Price: RM 12.00</p>
+                                        </div>
+                                    </form>
+                                    <p>A cozy spiced chai tea, served hot with frothy milk and cinnamon garnish or cold over ice, topped with whipped cream and a dusting of cinnamon.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/drinks4.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">D004: Coconut Choco Bliss</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder20" class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box20" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <form>
+                                        <div style="margin-top: 5px;" class="radiogroup">
+                                            <label for="hot4">Hot</label>
+                                            <input style="margin-right: 10px;" type="radio" name="temperature4" id="hot4">
+                                            <p>Price: RM 9.00</p>
+                                        </div>
+                                        <div class="radiogroup">
+                                            <label for="cold4">Cold</label>
+                                            <input style="margin-right: 10px;" type="radio" name="temperature4" id="cold4">
+                                            <p>Price: RM 8.00</p>
+                                        </div>
+                                    </form>
+                                    <p>rich mocha with coconut milk, served hot with whipped cream and toasted coconut or cold with chocolate drizzle and a coconut garnish.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding-top: 20px;"> </td>
+                    </tr>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/drinks5.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">Food Name</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder21" class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box21" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <form>
+                                        <div  style="margin-top: 5px;" class="radiogroup">
+                                            <label for="hot5">Hot</label>
+                                            <input style="margin-right: 10px;" type="radio" name="temperature5" id="hot5">
+                                            <p>Price: RM:10.00</p>
+                                        </div>
+                                        <div class="radiogroup">
+                                            <label for="cold5">Cold</label>
+                                            <input style="margin-right: 10px;" type="radio" name="temperature5" id="cold5">
+                                            <p>Price: RM:8.00</p>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/drinks6.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">Food Name</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder22" class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box22" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <form>
+                                        <div  style="margin-top: 5px;" class="radiogroup">
+                                            <label for="hot6">Hot</label>
+                                            <input style="margin-right: 10px;" type="radio" name="temperature6" id="hot6">
+                                            <p>Price: RM:8.00</p>
+                                        </div>
+                                        <div class="radiogroup">
+                                            <label for="cold6">Cold</label>
+                                            <input style="margin-right: 10px;" type="radio" name="temperature6" id="cold6">
+                                            <p>Price: RM:11.00</p>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                </table> 
+            </div>
+            <div style="margin-top: 50px;">
+                <table>
+                    <caption class="captiontext" style="text-align: left;" id = "deserts">Deserts</caption>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/deserts1.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">Chocolate Lava Cake</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder23" class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box23" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price: RM 13.00</p>
+                                    <p>Warm, molten chocolate encased in a moist cake, served with vanilla ice cream.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/deserts2.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">Mango Sticky Rice</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder24" class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box24" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>RM 10.00</p>
+                                    <p>Sweet sticky rice with fresh mango and a drizzle of coconut cream.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding-top: 20px;"> </td>
+                    </tr>
+                    <tr>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/deserts3.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">Pineapple Upside-Down Cake</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder25" class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box25" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price: RM 11.50</p>
+                                    <p>Caramelized pineapple atop a buttery, moist cake.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                        <td class="rounded-border-cell">
+                            <div class="containerfull">
+                                <div class="foodborderleft"></div>
+                                <div class="containerimgbut">
+                                    <figure style="margin-left: -1px;">
+                                        <img src="images/deserts4.webp" class = "menuimage4">
+                                        <figcaption class="imgfont">Churros</figcaption>
+                                    </figure>
+                                    <div class = "button_container">
+                                        <button id="addToOrder26" class="addToOrderMenu">Add to Order</button>
+                                        <input type="number" id="quantity-box26" value="0" class="quantity-box4" min="0" readonly>
+                                    </div>
+                                </div>
+                                <div class="foodborderright"></div>
+                                <div class="textdescription">
+                                    <p>Price: RM 10.00</p>
+                                    <p>Crispy churros with cinnamon sugar, served with chocolate and caramel sauces.</p>
+                                </div>
+                                <div class="foodborderleft"></div>
+                            </div> 
+                        </td>
+                    </tr>
+                </table>  
+            </div>
+        </div>
+
+        <!--Order Section-->
+        <div style="margin-top: 50px;">
+            <table class="roundedBorderOrd">
+                <caption class="captiontext" style="text-align: left;" id = "order">Order</caption>
+                <!-- This row will be shown when items are added to the order -->
+                <tr class="orderSection" style="display: none;">
+                    <td colspan="4">
+                        <h3>Your Order</h3>
+                    </td>
+                </tr>
+                <tr class="orderSection" style="display: none;">
+                    <th colspan="1">Item Description</th>
+                    <th colspan="1">Quantity</th>
+                    <th colspan="1">Price (RM)</th>
+                    <th colspan="1">Remove</th>
+                </tr>
+                <tr>
+                    <td colspan="4">
+                        <!-- This will be replaced with the order items (each item will be displayed as a row with item name and price) -->
+                        <div style="border: 1px solid black">
+                            <div id="order-summary" class="orderList" style="width: 100%; text-align: center;">
+                                
+                                <!-- Items will be dynamically inserted here -->
+                            
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <!-- This row will show the total price -->
+                <tr id="totalPriceRow" style="display: none;">
+                    <td colspan="4">
+                        <h4 style="text-align: right;">Total Price: $<span id="total-price">0.00</span></h4>
+                    </td>
+                </tr>
+                <tr id="modalSection" style="display: none;">
+                    <td colspan="4">
+                        <!-- Button to show final order list -->
+                         <button class="buttonOrder" id="finalOrder">Submit Order</button>
+
+                         <!-- The modal structure -->
+                         <div id="myModal" class="modal">
+                            <div class="modal-content">
+                              <span id="closeBtn" class="close">&times;</span>
+                              <h1>Hi, <span id="order-confirm-username"></span></h1>
+                              <h2>Order Successful!</h2>
+                              <p>Click the "X" or anywhere else to exit this screen!.</p>
+                            </div>
+                          </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="Javascript copy 4.js" defer></script>
+    </script>
+
+    
+</body>
+</html>
