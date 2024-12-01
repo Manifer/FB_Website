@@ -701,13 +701,8 @@ caption {
     font-weight: bold;
 }
 
-.orderFlexNo{
-    text-align: left;
-    width: 55px;
-    flex:none;
-}
-
 .orderFlexDesc{
+    padding-left: 55px;
     text-align: left;
     flex: 25%;
 }
