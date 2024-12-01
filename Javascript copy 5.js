@@ -437,6 +437,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             hotRadio.checked = false;
             coldRadio.checked = false;
+            hotCold();
         }
     }
 
