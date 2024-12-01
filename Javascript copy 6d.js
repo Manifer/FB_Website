@@ -284,9 +284,6 @@ document.addEventListener('DOMContentLoaded', () => {
             var cell3 = row.insertCell();
             cell3.textContent = `${itemTotal.toFixed(2)}`;
 
-            console.log(quantities[i])
-            console.log(radioQuantities[key])
-
             // Insert remove button
             removeButton1(row, key, itemTotal, cell0, cell1, cell2, cell3, currentRowCount);
 
@@ -309,7 +306,6 @@ document.addEventListener('DOMContentLoaded', () => {
         removeButton.onclick = () => {
             
             refId = removeCell.id;
-            console.log(quantities[refId])
             quantities[refId] = Math.max(0, quantities[refId] - 1); // Decrement quantity but not below 0
             document.getElementById(`quantity-box${refId}`).value = quantities[refId]; // Update the quantity box
             if (quantities[i] === 0) {
@@ -349,9 +345,6 @@ document.addEventListener('DOMContentLoaded', () => {
         removeButton1.onclick = () => {
 
             refId = removeCell.id;
-            
-            console.log('after remove:' + quantities[refId])
-
 
             for (let i = 0; i<=6; i++) {
                 // Check if it's a hot or cold drink and decrement the corresponding quantity
