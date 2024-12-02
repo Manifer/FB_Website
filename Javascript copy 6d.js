@@ -126,15 +126,15 @@ document.addEventListener('DOMContentLoaded', () => {
         14: 'D002: Berry Hibiscus Delight',
         15: 'D003: Spiced Chai Bliss',
         16: 'D004: Coconut Choco Bliss',
-        17: 'D005: placeholder',
-        18: 'D006: placeholder',
+        17: 'D005: Peach Green Tea',
+        18: 'D006: Strawberry Matcha Latte',
         //drink cold
         19: 'D001: Matcha Fusion',
         20: 'D002: Berry Hibiscus Delight',
         21: 'D003: Spiced Chai Bliss',
         22: 'D004: Coconut Choco Bliss',
-        23: 'D005: placeholder',
-        24: 'D006: placeholder',
+        23: 'D005: Peach Green Tea',
+        24: 'D006: Strawberry Matcha Latte',
     }
     
     // Loop through the "Add to Order" buttons (1 to 26)
@@ -344,13 +344,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         removeButton1.onclick = () => {
 
-            refId = removeCell.id;
+            refId = parseInt(removeCell.id);
 
             for (let i = 1; i<=6; i++) {
-                // Check if it's a hot or cold drink and decrement the corresponding quantity
-            quantities[16+i] = Math.max(0, quantities[16+i] - 1); // Decrement quantity but not below 0
-            document.getElementById(`quantity-box${16+i}`).value = quantities[16+i]; // Update the quantity box
-            }
+            // Check if it's a hot or cold drink and decrement the corresponding quantity
+                if ((16+i) === refId) {
+                    quantities[16+i] = Math.max(0, quantities[16+i] - 1); // Decrement quantity but not below 0
+                    document.getElementById(`quantity-box${16+i}`).value = quantities[16+i]; // Update the quantity box
+                };
+            };
             if (key.startsWith("hot")) {
                 radioQuantities[key] = Math.max(0, radioQuantities[key] - 1);
                 if (radioQuantities[key] === 0) {
@@ -398,7 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Update the total price after changes
             updateTotalPrice();
         };
-    }
+    };
 
     // Function to update the total price dynamically
     function updateTotalPrice() {
