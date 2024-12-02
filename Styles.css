@@ -362,6 +362,8 @@ body {
     background: linear-gradient(to right, rgba(254,52,24), rgba(254,143,47));
 }
 
+/*MAIN CONTAINER*/
+
 .container {
     display: flex;
     height: auto;
