@@ -346,7 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             refId = removeCell.id;
 
-            for (let i = 0; i<=6; i++) {
+            for (let i = 1; i<=6; i++) {
                 // Check if it's a hot or cold drink and decrement the corresponding quantity
             quantities[16+i] = Math.max(0, quantities[16+i] - 1); // Decrement quantity but not below 0
             document.getElementById(`quantity-box${16+i}`).value = quantities[16+i]; // Update the quantity box
