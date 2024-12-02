@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 elements[i].style.display = 'table-row';
             }
             document.getElementById('totalPriceRow').style.display = 'table-row';
-            document.getElementById('modalSection').style.display = 'table-row';  
+            document.getElementById('modalOrderSection').style.display = 'table-row';  
         }
         if (!Show){
             const elements = document.getElementsByClassName('orderSection');
@@ -428,19 +428,56 @@ document.addEventListener('DOMContentLoaded', () => {
         totalPriceDisplay.textContent = totalPrice.toFixed(2); // Update the total price
     }
     
+    // Promotions select/deselect
+    function promoAtF(){
+        for (let i = 1; i<=3; i++) {
+            promoId = document.getElementById(`promo${i}`)
+            let clickCount = 0; //track number of clicks
+            
+            promoId.addEventListener("click", function() {
+                initPromoModal()
+            });
+        }
+    }
+
+    promoAtF()
+    
     // --------Order Modal Section---------
-    function initModal() {
+    function initPromoModal() {
+        // Get the modal
+        const modal = document.getElementById('promoModal');
+      
+        // Get the <span> element that closes the modal
+        const closePromoBtn = document.getElementById('closePromoBtn');
+        modal.style.display = "block";
+        
+      
+        // When the user clicks on <span> (x), close the modal
+        closePromoBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+      
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    }
+
+    // --------Order Modal Section---------
+    function initOrderModal() {
         // Get the modal
         const modal = document.getElementById('confirmModal');
       
         // Get the button that opens the modal
-        const openModalBtn = document.getElementById('finalOrder');
+        const confirmOrder = document.getElementById('confirmOrder');
       
         // Get the <span> element that closes the modal
         const closeBtn = document.getElementById('closeBtn');
       
         // When the user clicks the button, open the modal
-        openModalBtn.onclick = function() {
+        confirmOrder.onclick = function() {
           modal.style.display = "block";
         }
       
@@ -511,8 +548,8 @@ document.addEventListener('DOMContentLoaded', () => {
     hotCold();
 
       
-      // Initialize the modal functionality
-      initModal();
+      // Initialize the order modal functionality
+      initOrderModal();
 
 
 });
