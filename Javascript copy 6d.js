@@ -226,14 +226,6 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('totalPriceRow').style.display = 'table-row';
             document.getElementById('modalOrderSection').style.display = 'table-row';  
         }
-        if (!Show){
-            const elements = document.getElementsByClassName('orderSection');
-            for (let i = 0; i < elements.length; i++) {
-                elements[i].style.display = 'none';
-            }
-            document.getElementById('totalPriceRow').style.display = 'none';
-            document.getElementById('modalSection').style.display = 'none';
-        }
     }
 
     // Function to construct order table
@@ -318,7 +310,6 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById(`quantity-box${refId}`).value = quantities[refId]; // Update the quantity box
             if (quantities[i] === 0) {
                 row.remove(); // Remove the row if quantity is 0
-                toggleOrderSection(false)
             } else{
                 itemTotal -= itemPrices[i];
 
@@ -364,7 +355,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 radioQuantities[key] = Math.max(0, radioQuantities[key] - 1);
                 if (radioQuantities[key] === 0) {
                     row.remove(); // Remove the row if quantity becomes 0
-                    toggleOrderSection(false)
                 } else {
                     itemTotal = radioQuantities[key] * itemPrices[key]; 
                     
@@ -432,23 +422,22 @@ document.addEventListener('DOMContentLoaded', () => {
     function promoAtF(){
         for (let i = 1; i<=3; i++) {
             promoId = document.getElementById(`promo${i}`)
-            let clickCount = 0; //track number of clicks
             
             promoId.addEventListener("click", function() {
-                initPromoModal()
+                initPromoModal(i)
             });
         }
     }
 
     promoAtF()
-    
+
     // --------Order Modal Section---------
-    function initPromoModal() {
+    function initPromoModal(i) {
         // Get the modal
-        const modal = document.getElementById('promoModal');
+        const modal = document.getElementById(`promoModal${i}`);
       
         // Get the <span> element that closes the modal
-        const closePromoBtn = document.getElementById('closePromoBtn');
+        const closePromoBtn = document.getElementById(`closePromoBtn${i}`);
         modal.style.display = "block";
         
       
