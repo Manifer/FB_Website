@@ -10,10 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
         2: 6.00,
         3: 8.00,
         4: 6.00,
-        //main (regular price)
+        //main (regular/large)
         5: 0.00,
         6: 0.00,
-        7: 0.50,
+        7: 0.00,
         8: 0.00,
         9: 0.00,
         10: 0.00,
@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         //specials (distinct)
         15: 20.00,
         16: 16.00,
-        //drinks (cold)
+        //drinks (hot/cold)
         17: 0.00,
         18: 0.00,
         19: 0.00,
@@ -97,8 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
         18: 'D002: Berry Hibiscus Delight',
         19: 'D003: Spiced Chai Bliss',
         20: 'D004: Coconut Choco Bliss',
-        21: 'D005: placeholder',
-        22: 'D006: placeholder',
+        21: 'D005: Peach Green Tea',
+        22: 'D006: Strawberry Matcha Latte',
         //deserts (distinct)
         23: 'DE001: Chocolate Lava Cake',
         24: 'DE002: Mango Sticky Rice',
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         23: 'D005: placeholder',
         24: 'D006: placeholder',
     }
-
+    
     // Loop through the "Add to Order" buttons (1 to 26)
     for (let i = 1; i <= 26; i++) {
         const addButton = document.getElementById(`addToOrder${i}`);
@@ -205,6 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
             else if (quantities[i] > 0) {
                 isRadio = false;
                 key = null;
+
                 buildRow(isRadio, i, tBody, key);
 
             }
@@ -222,25 +223,41 @@ document.addEventListener('DOMContentLoaded', () => {
             for (let i = 0; i < elements.length; i++) {
                 elements[i].style.display = 'table-row';
             }
-    document.getElementById('totalPriceRow').style.display = 'table-row';
-    document.getElementById('modalSection').style.display = 'table-row';  
+            document.getElementById('totalPriceRow').style.display = 'table-row';
+            document.getElementById('modalSection').style.display = 'table-row';  
+        }
+        if (!Show){
+            const elements = document.getElementsByClassName('orderSection');
+            for (let i = 0; i < elements.length; i++) {
+                elements[i].style.display = 'none';
+            }
+            document.getElementById('totalPriceRow').style.display = 'none';
+            document.getElementById('modalSection').style.display = 'none';
         }
     }
 
+    // Function to construct order table
     function buildRow(isRadio, i, tBody, key) {
         if (!isRadio) {
             var itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
             // Create a row for the current item
             const row = tBody.insertRow();
+
+            // Get the current number of rows in the table body
+            const currentRowCount = tBody ? tBody.rows.length : 0;
+            var cell0 = row.insertCell();
+            cell0.style.width = '1px';
+            cell0.id = `${i}-${currentRowCount}`; // button ID-currentRowCount
         
             // Insert item name 
             var cell1 = row.insertCell();
-            cell1.textContent = itemNames[i];
             cell1.style.textAlign = 'left';
-            // cell1.style.paddingLeft = '75px';
+            cell1.style.paddingLeft = '50px';
+            cell1.textContent = itemNames[i];
         
             // Insert item quantity
             var cell2 = row.insertCell();
+            cell2.style.paddingLeft = '55px';
             cell2.textContent = "x" + quantities[i];
 
             // Insert individual item total
@@ -248,18 +265,27 @@ document.addEventListener('DOMContentLoaded', () => {
             cell3.textContent = itemTotal.toFixed(2);
 
             // Insert "remove" button in the last cell
-            removeButton(row, i, itemTotal, cell1, cell2, cell3);
+            removeButton(row, i, itemTotal, cell0, cell1, cell2, cell3, currentRowCount);
         
         } else {
             var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
             const row = tBody.insertRow();
 
+            // Get the current number of rows in the table body
+            const currentRowCount = tBody ? tBody.rows.length : 0;
+            var cell0 = row.insertCell();
+            cell0.style.width = '1px';
+            cell0.id = `${i}-${currentRowCount}`; // button ID-currentRowCount
+
             // Insert item name
             var cell1 = row.insertCell();
+            cell1.style.textAlign = 'left';
+            cell1.style.paddingLeft = '50px';
             cell1.textContent = `${itemNames[key]}`;
             
             // Insert item row
             var cell2 = row.insertCell();
+            cell2.style.paddingLeft = '55px';
             cell2.textContent = `x${radioQuantities[key]}`;
 
             // Insert item total price
@@ -267,28 +293,45 @@ document.addEventListener('DOMContentLoaded', () => {
             cell3.textContent = `${itemTotal.toFixed(2)}`;
 
             // Insert remove button
-            removeButton1(row, i, key, itemTotal, cell1, cell2, cell3);
+            removeButton1(row, key, itemTotal, cell0, cell1, cell2, cell3, currentRowCount);
 
         }
     }
 
 
 
-    function removeButton(row, i, itemTotal, cell1, cell2, cell3) {
+    function removeButton(row, i, itemTotal, cell0, cell1, cell2, cell3, currentRowCount) {
         var removeCell = row.insertCell();
         var removeButton = document.createElement("button");
+
         removeButton.textContent = "X";
         removeButton.style.color = "red";
         removeCell.appendChild(removeButton);
+
+        let setId = parseInt(cell0.id.split('-')[0]);
+        removeCell.id = setId;
+
         removeButton.onclick = () => {
-            quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
-            document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
+            
+            refId = removeCell.id;
+            quantities[refId] = Math.max(0, quantities[refId] - 1); // Decrement quantity but not below 0
+            document.getElementById(`quantity-box${refId}`).value = quantities[refId]; // Update the quantity box
             if (quantities[i] === 0) {
                 row.remove(); // Remove the row if quantity is 0
+                toggleOrderSection(false)
             } else{
                 itemTotal -= itemPrices[i];
+
+                cell0.style.width = '1px';
+                cell0.id = `${refId}-${currentRowCount}`;
+
+                cell1.style.textAlign = 'left';
+                cell1.style.paddingLeft = '50px';
                 cell1.textContent = itemNames[i];
+
+                cell2.style.paddingLeft = '55px';
                 cell2.textContent = "x" + quantities[i];
+
                 cell3.textContent = itemTotal.toFixed(2);
             }
             updateTotalPrice(); // Recalculate the total price
@@ -297,25 +340,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     // Function to delete order row or decrement order quantity if order > 0.
-    function removeButton1(row, i, key, itemTotal, cell1, cell2, cell3) {
-        const removeCell = row.insertCell();
-        const removeButton1 = document.createElement("button");
+    function removeButton1(row, key, itemTotal, cell0, cell1, cell2, cell3, currentRowCount) {
+        var removeCell = row.insertCell();
+        var removeButton1 = document.createElement("button");
+
         removeButton1.textContent = "X";
         removeButton1.style.color = "red";
         removeCell.appendChild(removeButton1);
     
+        let setId = parseInt(cell0.id.split('-')[0]);
+        removeCell.id = setId;
+
         removeButton1.onclick = () => {
-            // Check if it's a hot or cold drink and decrement the corresponding quantity
-            quantities[i] = Math.max(0, quantities[i] - 1); // Decrement quantity but not below 0
-            document.getElementById(`quantity-box${i}`).value = quantities[i]; // Update the quantity box
+
+            refId = removeCell.id;
+
+            for (let i = 1; i<=6; i++) {
+                // Check if it's a hot or cold drink and decrement the corresponding quantity
+            quantities[16+i] = Math.max(0, quantities[16+i] - 1); // Decrement quantity but not below 0
+            document.getElementById(`quantity-box${16+i}`).value = quantities[16+i]; // Update the quantity box
+            }
             if (key.startsWith("hot")) {
                 radioQuantities[key] = Math.max(0, radioQuantities[key] - 1);
                 if (radioQuantities[key] === 0) {
                     row.remove(); // Remove the row if quantity becomes 0
+                    toggleOrderSection(false)
                 } else {
-                    itemTotal = radioQuantities[key] * itemPrices[key]; ///the issue
+                    itemTotal = radioQuantities[key] * itemPrices[key]; 
+                    
+                    cell0.style.width = '1px';
+                    cell0.id = `${refId}-${currentRowCount}`;
+                    
+                    cell1.style.textAlign = 'left';
+                    cell1.style.paddingLeft = '50px';
                     cell1.textContent = `${itemNames[key]}`;
+
+                    cell2.style.paddingLeft = '55px';
                     cell2.textContent = `x${radioQuantities[key]}`;
+
                     cell3.textContent = `${itemTotal.toFixed(2)}`;
                 }
             } else if (key.startsWith("cold")) {
@@ -324,11 +386,24 @@ document.addEventListener('DOMContentLoaded', () => {
                     row.remove(); // Remove the row if quantity becomes 0
                 } else {
                     itemTotal = radioQuantities[key] * itemPrices[key];
+
+                    cell0.style.width = '1px';
+                    cell0.id = `${refId}-${currentRowCount}`;
+
+                    cell1.style.textAlign = 'left';
+                    cell1.style.paddingLeft = '50px';
                     cell1.textContent = `${itemNames[key]}`;
+
+                    cell2.style.paddingLeft = '55px';
                     cell2.textContent = `x${radioQuantities[key]}`;
+
                     cell3.textContent = `${itemTotal.toFixed(2)}`;
                 }
             }
+
+
+
+            
     
             // Update the total price after changes
             updateTotalPrice();
@@ -343,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
             for (let rowIndex = 0; rowIndex < table.rows.length; rowIndex++){
                 const row = table.rows[rowIndex];
                 if (row.cells.length > 2) {
-                    let priceFloat = parseFloat(row.cells[2].textContent)
+                    let priceFloat = parseFloat(row.cells[3].textContent)
                     totalPrice += priceFloat;
                 }    
             }
@@ -356,7 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --------Order Modal Section---------
     function initModal() {
         // Get the modal
-        const modal = document.getElementById('myModal');
+        const modal = document.getElementById('confirmModal');
       
         // Get the button that opens the modal
         const openModalBtn = document.getElementById('finalOrder');
@@ -381,9 +456,6 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       }
-
-
-
 
       function hotCold() {
         for (let i = 1; i <= 6; i++) {
