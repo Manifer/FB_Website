@@ -697,6 +697,22 @@ caption {
     background-color: rgba(0,0,0,0.5); /* Black background with opacity */
 }
 
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+  
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* general order stuff */
+
 .orderFlexContainer{
     display: flex;
     padding-bottom: 10px;
@@ -714,21 +730,6 @@ caption {
     flex: 25%;
 }
 
-.close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
-  }
-  
-  .close:hover,
-  .close:focus {
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-/* general order stuff */
 .addToOrderFlex{
     display: flex;
     justify-content: center;

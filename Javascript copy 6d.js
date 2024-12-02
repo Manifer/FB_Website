@@ -226,6 +226,14 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('totalPriceRow').style.display = 'table-row';
             document.getElementById('modalSection').style.display = 'table-row';  
         }
+        if (!Show){
+            const elements = document.getElementsByClassName('orderSection');
+            for (let i = 0; i < elements.length; i++) {
+                elements[i].style.display = 'none';
+            }
+            document.getElementById('totalPriceRow').style.display = 'none';
+            document.getElementById('modalSection').style.display = 'none';
+        }
     }
 
     // Function to construct order table
@@ -310,6 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById(`quantity-box${refId}`).value = quantities[refId]; // Update the quantity box
             if (quantities[i] === 0) {
                 row.remove(); // Remove the row if quantity is 0
+                toggleOrderSection(false)
             } else{
                 itemTotal -= itemPrices[i];
 
@@ -355,6 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 radioQuantities[key] = Math.max(0, radioQuantities[key] - 1);
                 if (radioQuantities[key] === 0) {
                     row.remove(); // Remove the row if quantity becomes 0
+                    toggleOrderSection(false)
                 } else {
                     itemTotal = radioQuantities[key] * itemPrices[key]; 
                     
@@ -421,7 +431,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --------Order Modal Section---------
     function initModal() {
         // Get the modal
-        const modal = document.getElementById('myModal');
+        const modal = document.getElementById('confirmModal');
       
         // Get the button that opens the modal
         const openModalBtn = document.getElementById('finalOrder');
