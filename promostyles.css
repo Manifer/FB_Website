@@ -113,7 +113,7 @@ table {
     margin-bottom: 30px;
     position: relative;
     overflow: hidden;
-    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .image-item:hover {
@@ -138,15 +138,20 @@ table {
 }
 
 .image-item:hover .discount-label {
-    opacity: 0.85;
+    opacity: 0.8;
 }
 
-/* Image Styles */
 .image-item img {
     width: 100%;
     height: auto;
     border-radius: 12px;
     box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.image-item:hover img {
+    transform: scale(1.05);
+    opacity: 0.9;
 }
 
 /* Food Price Container */
