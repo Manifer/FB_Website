@@ -348,10 +348,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             for (let i = 1; i<=6; i++) {
             // Check if it's a hot or cold drink and decrement the corresponding quantity
-                if ((16+i) === refId) {
-                    quantities[16+i] = Math.max(0, quantities[16+i] - 1); // Decrement quantity but not below 0
-                    document.getElementById(`quantity-box${16+i}`).value = quantities[16+i]; // Update the quantity box
-                };
+                document.getElementById(`quantity-box${16+i}`).value = quantities[16+i]; // Update the quantity box 
+                quantities[16+i] = Math.max(0, quantities[16+i] - 1); // Decrement quantity but not below 0
+                            
             };
             if (key.startsWith("hot")) {
                 radioQuantities[key] = Math.max(0, radioQuantities[key] - 1);
