@@ -499,6 +499,13 @@ document.addEventListener('DOMContentLoaded', () => {
           modal.style.display = "none";
         }
 
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
         //Whenthe user clicks on confirmOrder, the order is finalized
         confirmOrder.onclick = function() {
             const table = document.getElementById('oTable')
@@ -508,13 +515,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 modal.style.display = "none";
             } else {
                 alert("No Orders Taken Yet!")
-            }
-        }
-      
-        // When the user clicks anywhere outside of the modal, close it
-        window.onclick = function(event) {
-            if (event.target == modal) {
-                modal.style.display = "none";
             }
         }
     }
@@ -539,9 +539,13 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const newRow = modalTable.insertRow();
             
-            for (let j = 1; j < (row.cells.length-1); j++) {
+            for (let j = 1; j < (row.cells.length - 1); j++) {
                 const newCell = newRow.insertCell();
                 newCell.textContent = row.cells[j].textContent;
+                if (j === 1){
+                    newCell.style.textAlign = 'left';
+                    newCell.style.paddingLeft = '50px';
+                }
                 newCell.style.color = 'white';
             }
         }
