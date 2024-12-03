@@ -147,11 +147,12 @@ table {
     border-radius: 12px;
     box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 1; /* Default state: fully visible */
 }
 
 .image-item:hover img {
     transform: scale(1.05);
-    opacity: 0.9;
+    opacity: 0.6; /* Reduced opacity on hover */
 }
 
 /* Food Price Container */
@@ -190,3 +191,10 @@ table {
     color: #D3D3D3;
     font-weight: bold;
 }
+
+/* Navigation Link Hover Effect */
+.nav a:hover {
+    color: #f0a500;
+    text-decoration: underline;
+}
+
