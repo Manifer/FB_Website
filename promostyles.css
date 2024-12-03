@@ -131,7 +131,7 @@ table {
 }
 
 .image-item:hover img {
-    transform: scale(1.1); /* Larger zoom effect */
+    transform: scale(1.5); /* Larger zoom effect */
     opacity: 0.5; /* Stronger opacity effect */
 }
 
