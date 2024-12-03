@@ -490,6 +490,8 @@ document.addEventListener('DOMContentLoaded', () => {
         // When the user clicks the button, open the modal
         checkoutOrder.onclick = function() {
           modal.style.display = "block";
+          copyTableToModal()
+          getTotal()
         }
       
         // When the user clicks on <span> (x), close the modal
@@ -517,9 +519,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function copyTableToModal(){
-        
+    // Update confirm modal total price
+    function getTotal(){
+        let totalPrice = document.getElementById('total-price').textContent;
+        document.getElementById('getTotal').textContent = totalPrice;
     }
+
+    // Function to copy table data into the modal
+    function copyTableToModal(){
+        const originalTable = document.getElementById('oTable');
+        const modalTable = document.getElementById('modalTable').getElementsByTagName('tbody')[0];
+
+        // Clear the modal table body before copying
+        modalTable.innerHTML = '';
+
+        // Loop through rows in the original table
+        for (let i = 0; i < originalTable.rows.length; i++) {
+            const row = originalTable.rows[i];
+            
+            const newRow = modalTable.insertRow();
+            
+            for (let j = 1; j < (row.cells.length-1); j++) {
+                const newCell = newRow.insertCell();
+                newCell.textContent = row.cells[j].textContent;
+                newCell.style.color = 'white';
+            }
+        }
+    }
+
+    
 
     function hotCold() {
         for (let i = 1; i <= 6; i++) {
