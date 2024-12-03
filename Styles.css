@@ -674,6 +674,16 @@ caption {
     color: #FFF0B5;
 }
 
+/*Promotion modal*/
+.modalPromoContent {
+    background-color: white;
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Modal width */
+}
+
+
 /*----------Order specific section-----------*/
 
 /* order modal button styles */
@@ -687,13 +697,17 @@ caption {
     cursor: pointer;
     flex-grow: 0.5; 
 }
-.modal-content {
-    background-color: white;
+
+.modalOrderContent {
+    background-color: #262a2b;
     margin: 15% auto;
     padding: 20px;
     border: 1px solid #888;
-    width: 80%; /* Modal width */
-  }
+    width: 60%; /* Modal width */
+}
+.modalOrderFont {
+    color: #f0a500;
+}
 
 .modal {
     display: none; /* Hidden by default */

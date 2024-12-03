@@ -146,7 +146,7 @@
                 </div>
                 <!-- The promotions modal structure -->
                 <div id="promoModal1" class="modal">
-                    <div class="modal-content">
+                    <div class="modalPromoContent">
                       <span id="closePromoBtn1" class="close">&times;</span>
                       <p>Would you like a</p>
                       <h2>Promotion???</h2>
@@ -155,7 +155,7 @@
                     </div>
                 </div>
                 <div id="promoModal2" class="modal">
-                    <div class="modal-content">
+                    <div class="modalPromoContent">
                       <span id="closePromoBtn2" class="close">&times;</span>
                       <p>Would you like a</p>
                       <h2>Promotion???</h2>
@@ -164,7 +164,7 @@
                     </div>
                 </div>
                 <div id="promoModal3" class="modal">
-                    <div class="modal-content">
+                    <div class="modalPromoContent">
                       <span id="closePromoBtn3" class="close">&times;</span>
                       <p>Would you like a</p>
                       <h2>Promotion???</h2>
@@ -988,15 +988,33 @@
                 <tr id="modalOrderSection" style="display: none;">
                     <td colspan="5">
                         <!-- Button to show final order list -->
-                         <button class="buttonOrder" id="confirmOrder">Confirm Order</button>
+                        <button class="buttonOrder" id="checkoutOrder">Checkout</button>
 
                         <!-- The modal structure -->
                         <div id="confirmModal" class="modal">
-                            <div class="modal-content">
-                              <span id="closeBtn" class="close">&times;</span>
-                              <h2>Hi, <span id="order-confirm-username"></span></h2>
-                              <h2>Order Successful!</h2>
-                              <p>Click the "X" or anywhere else to exit this screen!.</p>
+                            <div class="modalOrderContent">
+                                <div>
+                                    <span id="closeBtn" class="close">&times;</span>
+                                    <h4 class="modalOrderFont">hi, &nbsp;&nbsp; <span id="order-confirm-username"></span></h4>
+                                    <h3 class="modalOrderFont">Order Checkout</h3>
+                                </div>
+                                <div>
+                                    <!-- <table id="modalTable">
+                                        <thead>
+                                            <tr>
+                                                <th>Item Description</th>
+                                                <th>Quantity</th>
+                                                <th>Price</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table> -->
+                                </div>
+                                <div>
+                                    <button class="addToOrderMenu">Take Away</button> <button class="addToOrderMenu">Dine In</button> <br> <br>
+                                    <button class="buttonOrder" id="confirmOrder" style="text-align: center;">Confirm Order</button> <br>
+                                    <p style="color: #888;"><small> Click the "X" or anywhere else to exit this screen!. </small></p>
+                                </div>
                             </div>
                         </div>
                     </td>

@@ -453,7 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     promoAtF()
 
-    // --------Order Modal Section---------
+    // --------Promo Modal Section---------
     function initPromoModal(i) {
         // Get the modal
         const modal = document.getElementById(`promoModal${i}`);
@@ -480,15 +480,15 @@ document.addEventListener('DOMContentLoaded', () => {
     function initOrderModal() {
         // Get the modal
         const modal = document.getElementById('confirmModal');
-      
         // Get the button that opens the modal
-        const confirmOrder = document.getElementById('confirmOrder');
-      
+        const checkoutOrder = document.getElementById('checkoutOrder');
         // Get the <span> element that closes the modal
         const closeBtn = document.getElementById('closeBtn');
-      
+        // Get the confirm order button
+        const confirmOrder = document.getElementById('confirmOrder')
+        
         // When the user clicks the button, open the modal
-        confirmOrder.onclick = function() {
+        checkoutOrder.onclick = function() {
           modal.style.display = "block";
         }
       
@@ -496,16 +496,32 @@ document.addEventListener('DOMContentLoaded', () => {
         closeBtn.onclick = function() {
           modal.style.display = "none";
         }
+
+        //Whenthe user clicks on confirmOrder, the order is finalized
+        confirmOrder.onclick = function() {
+            const table = document.getElementById('oTable')
+            
+            if (table.rows[0] != null) {
+                alert("Order Submitted!");
+                modal.style.display = "none";
+            } else {
+                alert("No Orders Taken Yet!")
+            }
+        }
       
         // When the user clicks anywhere outside of the modal, close it
         window.onclick = function(event) {
-          if (event.target == modal) {
-            modal.style.display = "none";
-          }
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
         }
-      }
+    }
 
-      function hotCold() {
+    function copyTableToModal(){
+        
+    }
+
+    function hotCold() {
         for (let i = 1; i <= 6; i++) {
             const hotRadio = document.getElementById(`hot${i}`);
             const coldRadio = document.getElementById(`cold${i}`);
