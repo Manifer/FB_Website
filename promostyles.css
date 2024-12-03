@@ -121,6 +121,20 @@ table {
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
 }
 
+.image-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 1; /* Default state: fully visible */
+}
+
+.image-item:hover img {
+    transform: scale(1.1); /* Larger zoom effect */
+    opacity: 0.5; /* Stronger opacity effect */
+}
+
 .discount-label {
     position: absolute;
     top: 10px;
@@ -139,20 +153,6 @@ table {
 
 .image-item:hover .discount-label {
     opacity: 0.8;
-}
-
-.image-item img {
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
-    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
-    transition: transform 0.3s ease, opacity 0.3s ease;
-    opacity: 1; /* Default state: fully visible */
-}
-
-.image-item:hover img {
-    transform: scale(1.05);
-    opacity: 0.6; /* Reduced opacity on hover */
 }
 
 /* Food Price Container */
@@ -197,4 +197,3 @@ table {
     color: #f0a500;
     text-decoration: underline;
 }
-
