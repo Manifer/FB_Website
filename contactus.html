@@ -1,80 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="contactus.css">
-  <title>Contact Us</title>
-  <style>
-    /* Add some basic styling */
-    body {
-      font-family: Arial, sans-serif;
-      margin: 20px;
-    }
-
-    h1 {
-      text-align: center;
-    }
-
-    div {
-      margin-bottom: 10px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      box-sizing: border-box;
-    }
-
-    textarea {
-      resize: vertical;
-    }
-
-    .flex-container {
-      display: flex;
-      gap: 10px;
-    }
-
-    .flex-container div {
-      flex: 1;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Link to Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Bebas+Neue&family=Yellowtail&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <!-- Link to icons for insane styling -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Contact.css">
+    <title>Sunway Sizzle - Contact</title>
 </head>
 <body>
+    <nav class="nav">
+        <img src="Images/Screenshot_2024-11-11_132731-removebg-preview.png" style="height: 100px; width: 110px; padding-left:0;">
+        <a href="Hometrial.html#home1">Home</a><br>
+        <a href="Hometrial.html#promotions">Promotions</a><br>
+        <a href="Hometrial.html#starters">Menu</a><br>
+        <a href="Hometrial.html#order">Order</a><br>
+        <a href="Contact.html">Contact us</a><br>
+    </nav>
 
-  <h1>CONTACT US!</h1>
+    <div class="container">
+        <div class="aboutflexitem">
+            <h1 class="abouttext">About</h1>
+            <h1 class="home-restaurant-name">
+                <span class="sunway">SUNWAY</span> 
+                <span class="sizzle">SIZZLE</span>
+                <div class="trademark"> 
+                    <i class='bx bx-registered'></i>
+                </div>
+            </h1>
+            <img class="aboutimg" src="Images/brainstorm.jpg" alt="Brilliant minds in the initial stages of creating SUNWAY SIZZLE tm">
+            <p>
+                "Meet the talented individuals behind our project! Our team brought together diverse skills and perspectives to create something truly special. Here's a closer look at who we are and what we contributed to this exciting journey."
+            </p>
+        </div>
 
-  <form>
-    <div class="flex-container">
-      <div>
-        <label for="name">First Name</label>
-        <input type="text" id="name" placeholder="Enter first name" />
-      </div>
-      <div>
-        <label for="last-name">Last Name</label>
-        <input type="text" id="last-name" placeholder="Enter last name" />
-      </div>
+        <div class="profiles-container">
+            <img class="profilepic" src="Images/Gab_Profile.jpg" alt="Gabriel Gigachad">
+            <img class="profilepic" src="Images/Gab_Profile.jpg" alt="Gabriel Gigachad">
+            <img class="profilepic" src="Images/Gab_Profile.jpg" alt="Gabriel Gigachad">
+            <img class="profilepic" src="Images/Gab_Profile.jpg" alt="Gabriel Gigachad">
+        </div>
     </div>
 
-    <div>
-      <label for="email">Your Email</label>
-      <input type="email" id="email" placeholder="Enter your email address" />
-    </div>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Our Info</h4>
+                <p>123 Main Street, City, Country</p>
+                <p>Phone: +6016 715 1220</p>
+                <p>Email: 22124424@imail.sunway.edu.my</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class='bx bxl-facebook-circle'></i></a>
+                    <a href="#"><i class='bx bxl-twitter'></i></a>
+                    <a href="#"><i class='bx bxl-youtube' ></i></a>
+                    <a href="#"><i class='bx bxl-discord-alt'></i></a>
+                    <a href="#"><i class='bx bxl-whatsapp' ></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>® 2024 SunwaySizzle Sdn. Bhd. All rights reserved.</p>
+                <a href="/privacy-policy">Privacy Policy<br></a>
+                <img src="Images/Screenshot_2024-11-11_132731-removebg-preview.png" alt="Logo" class="footer-image">
+            </div>
+        </div>
+    </footer>
 
-    <div>
-      <label for="message">Your Message</label>
-      <textarea id="message" placeholder="Enter your message"></textarea>
-    </div>
-
-    <button type="submit">Submit</button>
-  </form>
+    <!-- Form -->
+    <form action="/submit" method="post">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <button type="submit" class="submit-button">Submit</button>
+    </form>
 
 </body>
 </html>
-
