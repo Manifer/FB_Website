@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Object to store quantity values for each item
     var quantities = {};
     var radioQuantities = {};
-    
     // Define prices for each item (example for 26 items)
     const itemPrices = {
         //starters (distinct)
@@ -37,6 +36,10 @@ document.addEventListener('DOMContentLoaded', () => {
         24: 10.00,
         25: 11.50,
         26: 10.00,
+        //promotions
+        27: 7.00,
+        28: 7.00,
+        29: 7.00,
     };
 
     const radioPrices = {
@@ -104,6 +107,11 @@ document.addEventListener('DOMContentLoaded', () => {
         24: 'DE002: Mango Sticky Rice',
         25: 'DE003: Pineapple Upside-Down Cake',
         26: 'DE004: Churros',
+        //promotions(distinct)
+        27: 'P001: BEESE CHURGER',
+        28: 'P002: BEESE CHURGER',
+        29: 'P003: BEESE CHURGER',
+
     };
 
     const radioNames = {
@@ -137,8 +145,8 @@ document.addEventListener('DOMContentLoaded', () => {
         24: 'D006: Strawberry Matcha Latte',
     }
     
-    // Loop through the "Add to Order" buttons (1 to 26)
-    for (let i = 1; i <= 26; i++) {
+    // Loop through the "Add to Order" buttons (1 to 29)
+    for (let i = 1; i <= 29; i++) {
         const addButton = document.getElementById(`addToOrder${i}`);
         const quantityBox = document.getElementById(`quantity-box${i}`);
 
@@ -147,22 +155,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Add event listener for the "Add to Order" button
         addButton.addEventListener('click', () => {
+        
+        if (!(i>26)) {
+        let currentValue = parseInt(quantityBox.value);
+        quantityBox.value = currentValue + 1;  // Increment quantity
+        quantities[i] = currentValue + 1;     // Update the quantities object
+        } else {
             let currentValue = parseInt(quantityBox.value);
-            quantityBox.value = currentValue + 1;  // Increment quantity
-            quantities[i] = currentValue + 1;     // Update the quantities object
-
-            hotColdCheck();
-
-            // Update the order summary immediately
-            addToOrder();  // Rebuild the order table with the latest quantities
-            hotColdUnCheck();
-            updateTotalPrice();
+            if (currentValue === 1){
+                alert("Promotions for an item are one-time purchases only!")
+            } else {
+                currentValue = Math.min(currentValue + 1, 1);
+                quantityBox.value = currentValue;
+                quantities[i] = currentValue;
+            }
+        }
+        hotColdCheck();
+        // Update the order summary immediately
+        addToOrder();  // Rebuild the order table with the latest quantities
+        hotColdUnCheck();
+        updateTotalPrice();
 
         });
     }
 
     // Function to add items to the order and calculate the price
     function addToOrder() {
+        
         const orderSummary = document.getElementById('order-summary');
         
         // Clear the order summary before adding new items
@@ -181,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const seenItems = new Set();  // To keep track of items we've already processed
 
         // Loop through the quantities object and add items with quantity > 0 to the order
-        for (let i = 1; i <= 26; i++) {
+        for (let i = 1; i <= 29; i++) {
             if((i>=5 && i<=10) || (i>=17 && i<=22)) {
                 isRadio = true;
                 if (quantities[i] > 0) {
@@ -205,9 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
             else if (quantities[i] > 0) {
                 isRadio = false;
                 key = null;
-
-                buildRow(isRadio, i, tBody, key);
-
+                buildRow(isRadio, i, tBody, key);   
             }
         }
     
@@ -231,7 +248,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Function to construct order table
     function buildRow(isRadio, i, tBody, key) {
         if (!isRadio) {
+            console.log(i);
+            
             var itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
+
             // Create a row for the current item
             const row = tBody.insertRow();
 
@@ -240,7 +260,8 @@ document.addEventListener('DOMContentLoaded', () => {
             var cell0 = row.insertCell();
             cell0.style.width = '1px';
             cell0.id = `${i}-${currentRowCount}`; // button ID-currentRowCount
-        
+            console.log(cell0.id)
+            
             // Insert item name 
             var cell1 = row.insertCell();
             cell1.style.textAlign = 'left';
