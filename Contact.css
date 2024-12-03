@@ -39,9 +39,9 @@ body {
 
 .container {
     display: flex;
+    flex-wrap: wrap;
     height: auto;
     margin-left: 150px;
-    margin-top: 50px;
     flex-direction: column;
     position: relative;
     align-items: center;
@@ -54,6 +54,7 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 10px;
+    width: inherit;
 }
 
 .abouttext{
@@ -104,9 +105,11 @@ body {
 .aboutimg{
     max-width: 50rem;
     border-radius: 20px;
+    width: 10%;
 }
 
 .aboutflexitem p{
+
     max-width: 60rem;
     font-size: 1.5rem;
     font-family: 'Poppins', sans-serif;
