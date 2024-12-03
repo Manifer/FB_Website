@@ -707,8 +707,20 @@ caption {
     justify-content: center; /* Horizontally center the modal content */
     align-items: center; /* Vertically center the modal content */
 }
+
 .modalOrderFont {
     color: #f0a500;
+}
+
+.modalTableContainer{
+    border: 1px solid #888;
+    border-radius: 10px;
+    overflow-y: auto;  /* Enable vertical scrolling if content overflows */
+    max-height: 20vh; /* Set a fixed height for the table container */
+}
+
+.modalTableBody {
+    border-collapse: collapse;
 }
 
 .modal {
