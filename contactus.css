@@ -1,62 +1,76 @@
+/* Add some basic styling */
 body {
-      background-color: #333;
-      color: #fff;
-      font-family: sans-serif;
-    }
-    .container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-    .form {
-      background-color: #222;
-      padding: 30px;
-      border-radius: 5px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-      width: 400px;
-    }
-    h1 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    label {
-      display: block;
-      margin-bottom: 5px;
-      font-weight: bold;
-    }
-    input, textarea {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 15px;
-      border: none;
-      border-radius: 5px;
-      background-color: #444;
-      color: #fff;
-    }
-    textarea {
-      height: 150px;
-      resize: none;
-    }
-    button {
-      background-color: #ff6600;
-      color: #fff;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 16px;
-    }
-    button:hover {
-      background-color: #e65c00;
-    }
-    .form-group {
-      margin-bottom: 15px;
-    }
-    .name-group {
-      display: flex;
-      gap: 10px;
-    }
-    .name-group input {
-      width: 50%;
-    }
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+h1 {
+  text-align: center;
+}
+
+div {
+  margin-bottom: 10px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  box-sizing: border-box;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.flex-container {
+  display: flex;
+  gap: 10px;
+}
+
+.flex-container div {
+  flex: 1;
+}
+
+/* Make form the container for absolute positioning */
+form {
+  position: relative; /* Enable absolute positioning for the button */
+}
+
+/* Button styling */
+button {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+  position: absolute; /* Absolute positioning */
+  bottom: 10px; /* Position from the bottom */
+  right: 10px; /* Position from the right */
+}
+
+/* Button hover effect */
+button:hover {
+  background-color: #45a049;
+}
+
+/* Input and textarea focus effect */
+input:focus, textarea:focus {
+  outline: none;
+  border: 2px solid #ff6600;
+}
+
+/* Responsive styling */
+@media (max-width: 600px) {
+  .flex-container {
+    flex-direction: column;
+  }
+}
