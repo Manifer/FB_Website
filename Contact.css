@@ -1,0 +1,126 @@
+html{
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: #FFF0B5;
+}
+
+body {
+    background-color: #262a2b;
+}
+
+
+.nav {
+    float: left;
+    width: 90px;
+    height: 100%;
+    background-color: #262a2b;
+    color: #FFF0B5;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 10px;
+    position: fixed;
+    clear: right;
+    border-right:#FFF0B5 1px solid;
+}
+
+.nav img {
+    padding: 0; /* Removes any padding */
+    margin: 0;
+    /* margin-left: -9px; */
+}
+
+
+.container {
+    display: flex;
+    height: auto;
+    margin-left: 150px;
+    margin-top: 50px;
+    flex-direction: column;
+    position: relative;
+    align-items: center;
+}
+
+
+/* Restaurant Name Styling */
+.aboutflexitem{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.abouttext{
+    margin: 0;
+    font-size: 3em;
+    text-align: center;
+    color: #FdFbF7;
+    font-family: 'Yellowtail', cursive;
+    font-weight: 200;
+}
+
+.home-restaurant-name {
+    font-size: 3rem;
+    display: flex;
+    line-height: 0;
+}
+
+.sunway {
+    font-size: 5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    color: #FFF0B5;
+    font-weight:100;
+    padding-left: 10px;
+}
+
+.sizzle {
+    font-size: 5rem;
+    font-family: 'Yellowtail', cursive;
+    color: #f0a500; 
+    font-weight: 100;
+    text-shadow:
+    1.5px 1.5px 0 #FFF0B5,  /* Outline color (bottom-right) */
+    -1.5px 1.5px 0 #FFF0B5, /* Outline color (bottom-left) */
+    1.5px -1.5px 0 #FFF0B5, /* Outline color (top-right) */
+    -1.5px -1.5px 0 #FFF0B5;/* Outline color (top-left) */
+
+}
+
+/* Restaurant Name subtexts */
+.trademark{
+    font-size: 25px;
+    font-weight: 100;
+    color: #FFF0B8;
+    padding: 0 0 0 6px;
+    transform: translateY(-35px);
+}
+
+.aboutimg{
+    max-width: 50rem;
+    border-radius: 20px;
+}
+
+.aboutflexitem p{
+    max-width: 60rem;
+    font-size: 1.5rem;
+    font-family: 'Poppins', sans-serif;
+    color: #FdFbF7;
+    text-align: center;
+}
+
+
+
+.profiles-container{
+
+}
+
+.profilepic{
+    border-radius: 30px;
+    width: 200px;
+}
