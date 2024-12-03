@@ -790,7 +790,7 @@ footer {
     padding: 0 20px; 
   }
   
-  .footer-section {
+  .footer-section{
     flex: 1 1 200px; 
     margin: 10px; 
   }
@@ -829,15 +829,18 @@ footer {
   .social-icons {
     display: flex;
     gap: 10px; /* Space between icons */
-  }
+    
+}
   
   .social-icons a i{
     font-size: 30px;
     transition: transform 0.3s; 
+    color: #fff0b8;
   }
   
   .social-icons a:hover i {
     transform: scale(1.2); 
+    color: #f0a500;
   }
   
   .footer-bottom {
@@ -849,7 +852,7 @@ footer {
   }
   
   .footer-bottom a {
-    color: #00bcd4; /* Link color */
+    color: #FFF0B8; /* Link color */
     text-decoration: none;
     margin-left: 10px;
   }
@@ -857,11 +860,13 @@ footer {
   
   .footer-bottom a:hover {
     text-decoration: underline; /* Underline on hover */
+    color: #f0a500;
   }
 
   .footer-image {
     -webkit-filter: grayscale(100%);
     filter: grayscale(100%) opacity(40%);
+    margin-top: 10px;
     max-width: 100px;
   }
   
@@ -875,5 +880,10 @@ footer {
     .footer-section {
       margin: 20px 0; /* Add vertical spacing */
     }
+    .social-icons{
+        justify-content: center;
+
+    }
+    
   }
   

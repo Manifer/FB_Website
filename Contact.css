@@ -124,3 +124,120 @@ body {
     border-radius: 30px;
     width: 200px;
 }
+
+
+
+/* General Footer Styling */
+footer {
+    margin-left: 150px;
+    background-color: #333;
+    color: #fff; 
+    padding: 20px 0;
+    font-family: Arial, sans-serif;
+  }
+  
+  .footer-container {
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: space-between; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 20px; 
+  }
+  
+  .footer-section{
+    flex: 1 1 200px; 
+    margin: 10px; 
+  }
+  
+  .footer-section h4 {
+    font-size: 18px;
+    margin-bottom: 15px; 
+    border-bottom: 2px solid #555; 
+    padding-bottom: 5px;
+  }
+  
+  .footer-section p, .footer-section ul {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  .footer-section ul {
+    list-style: none; 
+    padding: 0;
+  }
+  
+  .footer-section ul li {
+    margin-bottom: 10px;
+  }
+  
+  .footer-section ul li a {
+    color: #fff; 
+    text-decoration: none; 
+    transition: color 0.3s; 
+  }
+  
+  .footer-section ul li a:hover {
+    color: #00bcd4; 
+  }
+  
+  .social-icons {
+    display: flex;
+    gap: 10px; /* Space between icons */
+    
+}
+  
+  .social-icons a i{
+    font-size: 30px;
+    transition: transform 0.3s; 
+    color: #fff0b8;
+  }
+  
+  .social-icons a:hover i {
+    transform: scale(1.2); 
+    color: #f0a500;
+  }
+  
+  .footer-bottom {
+    text-align: center;
+    margin-top: 20px; /* Space above */
+    font-size: 12px;
+    border-top: 1px solid #555; /* Top border for separation */
+    padding-top: 10px;
+  }
+  
+  .footer-bottom a {
+    color: #FFF0B8; /* Link color */
+    text-decoration: none;
+    margin-left: 10px;
+  }
+
+  
+  .footer-bottom a:hover {
+    text-decoration: underline; /* Underline on hover */
+    color: #f0a500;
+  }
+
+  .footer-image {
+    -webkit-filter: grayscale(100%);
+    filter: grayscale(100%) opacity(40%);
+    margin-top: 10px;
+    max-width: 100px;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .footer-container {
+      flex-direction: column; /* Stack sections vertically */
+      text-align: center; /* Center text for small screens */
+    }
+  
+    .footer-section {
+      margin: 20px 0; /* Add vertical spacing */
+    }
+    .social-icons{
+        justify-content: center;
+
+    }
+  }
+  
