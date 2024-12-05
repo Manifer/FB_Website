@@ -646,6 +646,13 @@ document.addEventListener('DOMContentLoaded', function() {
     function handleButtonClick(event) {
         console.log('Button clicked:', event.target);
         event.target.classList.toggle('active'); // Toggle 'active' class
+
+        if (event.target.id === 'takeDine1') {
+            document.getElementById('takeDine2').classList.remove('active');
+        } else {
+            document.getElementById('takeDine1').classList.remove('active');
+        }
+
         manageButtonState(); // Manage the disabled state of the buttons
     }
 
@@ -653,21 +660,17 @@ document.addEventListener('DOMContentLoaded', function() {
     function manageButtonState() {
         const takeDine1 = document.getElementById('takeDine1');
         const takeDine2 = document.getElementById('takeDine2');
+        const confirmOrder = document.getElementById('confirmOrder')
         
         // If Take Away button is active, disable Dine In button
-        if (takeDine1.classList.contains('active')) {
-            takeDine2.disabled = true;
+        if (takeDine1.classList.contains('active') || takeDine2.classList.contains('active')) {
+            confirmOrder.disabled = false;
         } else {
-            takeDine2.disabled = false;
-        }
-
-        // If Dine In button is active, disable Take Away button
-        if (takeDine2.classList.contains('active')) {
-            takeDine1.disabled = true;
-        } else {
-            takeDine1.disabled = false;
+            confirmOrder.disabled = true;
         }
     }
+
+    manageButtonState();
 
     // Get buttons
     const takeDine1 = document.getElementById('takeDine1');

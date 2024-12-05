@@ -595,6 +595,11 @@ body {
     cursor: not-allowed;
 }
 
+.confirmOrder:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .radiogroup {
     display: flex;
     align-items: center;
