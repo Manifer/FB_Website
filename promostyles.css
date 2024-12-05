@@ -124,16 +124,17 @@ table {
 .image-item img {
     width: 100%;
     height: auto;
-    border-radius: 0; /* No rounding for images */
+    border-radius: 15px; /* Apply rounded corners */
     box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s ease, opacity 0.3s ease;
-    opacity: 1; /* Default state: fully visible */
+    opacity: 1;
 }
 
 .image-item:hover img {
-    transform: scale(1.5); /* Larger zoom effect */
-    opacity: 0.5; /* Stronger opacity effect */
+    transform: scale(1.5);
+    opacity: 0.5;
 }
+
 
 .discount-label {
     position: absolute;
