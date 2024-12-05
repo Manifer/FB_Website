@@ -124,7 +124,7 @@ table {
 .image-item img {
     width: 100%;
     height: auto;
-    border-radius: 0; /* Removed rounded edges */
+    border-radius: 0; /* No rounding for images */
     box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s ease, opacity 0.3s ease;
     opacity: 1; /* Default state: fully visible */
@@ -162,7 +162,7 @@ table {
     background-color: #808080;
     width: 100%;
     text-align: center;
-    border-radius: 0; /* Removed rounded edges */
+    border-radius: 12px; /* Rounded edges for both sides */
 }
 
 /* Food Name Styles */
@@ -197,4 +197,3 @@ table {
     color: #f0a500;
     text-decoration: underline;
 }
-
