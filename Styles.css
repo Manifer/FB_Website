@@ -568,6 +568,28 @@ body {
     opacity: 0.8;
 }
 
+.takeDine {
+    background: transparent;
+    color: white;
+    font-size: 15px;
+    border: 1px solid white;
+    border-radius: 20px;
+    cursor: pointer;
+    padding: 7px 20px;
+    width: 135px;
+    align-items: center;
+    margin-right: 13px;
+    transition: 0.15s;
+}
+
+.takeDine:hover {
+    opacity: 0.8;
+}
+
+.takeDine.active {
+    background: linear-gradient(to right, rgba(255, 89, 61), rgba(254, 129, 72));
+}
+
 .radiogroup {
     display: flex;
     align-items: center;
@@ -673,6 +695,20 @@ caption {
 .colorfontlo {
     color: #FFF0B5;
 }
+
+/* Pop up Styling*/
+.popUpStyle {
+    position: fixed;
+    top: -100px;  /* Initially hidden above the screen */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    border-radius: 5px;
+    display: none;
+    transition: top 1s ease-out;  /* Smooth transition for sliding */
+} 
 
 /*Promotion modal*/
 .modalPromoContent {

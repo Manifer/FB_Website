@@ -609,6 +609,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       // Initialize the order modal functionality
       initOrderModal();
+      
 
 
 });
@@ -616,6 +617,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // Gabriel's snippet
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Function to handle button clicks
+    function handleButtonClick(event) {
+        console.log('Button clicked:', event.target);
+        event.target.classList.toggle('active');
+    }
+
+    // Get buttons
+    const takeDine1 = document.getElementById('takeDine1');
+    const takeDine2 = document.getElementById('takeDine2');
+    
+    console.log(takeDine1, takeDine2); // Check if buttons are found
+
+    // Add event listeners for the buttons
+    if (takeDine1 && takeDine2) {
+        takeDine1.addEventListener('click', handleButtonClick);
+        takeDine2.addEventListener('click', handleButtonClick);
+    } else {
+        console.error("Buttons not found!");
+    }
+});
 
 updateUsername();
 

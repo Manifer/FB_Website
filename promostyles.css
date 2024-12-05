@@ -124,16 +124,17 @@ table {
 .image-item img {
     width: 100%;
     height: auto;
-    border-radius: 12px;
+    border-radius: 15px; /* Apply rounded corners */
     box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s ease, opacity 0.3s ease;
-    opacity: 1; /* Default state: fully visible */
+    opacity: 1;
 }
 
 .image-item:hover img {
-    transform: scale(1.5); /* Larger zoom effect */
-    opacity: 0.5; /* Stronger opacity effect */
+    transform: scale(1.5);
+    opacity: 0.5;
 }
+
 
 .discount-label {
     position: absolute;
@@ -159,11 +160,13 @@ table {
 .food-price-container {
     padding: 15px;
     font-size: 1.2rem;
-    border-radius: 8px;
     background-color: #808080;
-    width: 100%;
+    width: 100%; /* Ensure full-width coverage */
     text-align: center;
+    border-radius: 12px; /* Apply rounding to all corners */
+    box-sizing: border-box; /* Ensure padding doesn't affect width */
 }
+
 
 /* Food Name Styles */
 .food-name {
@@ -196,4 +199,4 @@ table {
 .nav a:hover {
     color: #f0a500;
     text-decoration: underline;
-}
+} 
