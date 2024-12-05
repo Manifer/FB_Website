@@ -586,14 +586,8 @@ body {
     opacity: 0.8;
 }
 
-.takeDine:active {
-    background: blue;
-}
-
 .takeDine.active {
-    background: green; /* Change the background color when active */
-    color: black;      /* Optional: Change text color */
-    border: 1px solid black; /* Optional: Change border color */
+    opacity: 0.8;
 }
 
 .radiogroup {

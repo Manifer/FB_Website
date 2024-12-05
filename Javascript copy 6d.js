@@ -487,7 +487,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Get the confirm order button
         const confirmOrder = document.getElementById('confirmOrder')
         
-        
         // When the user clicks the button, open the modal
         checkoutOrder.onclick = function() {
           modal.style.display = "block";
@@ -610,16 +609,6 @@ document.addEventListener('DOMContentLoaded', () => {
       
       // Initialize the order modal functionality
       initOrderModal();
-
-      document.getElementById('takeDine1').addEventListener('click', function() {
-        console.log('Button clicked:', this);
-        this.classList.toggle('active');
-    });
-
-    document.getElementById('takeDine2').addEventListener('click', function() {
-        console.log('Button clicked:', this);
-        this.classList.toggle('active');
-    });
 
 
 });
