@@ -10,12 +10,12 @@ document.addEventListener('DOMContentLoaded', () => {
         3: 8.00,
         4: 6.00,
         //main (regular/large)
-        5: 0.00,
-        6: 0.00,
-        7: 0.00,
-        8: 0.00,
-        9: 0.00,
-        10: 0.00,
+        5: 10.00,
+        6: 12.00,
+        7: 11.00,
+        8: 13.00,
+        9: 13.50,
+        10: 11.50,
         //sides (distinct)
         11: 4.00,
         12: 4.50,
@@ -201,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Loop through the quantities object and add items with quantity > 0 to the order
         for (let i = 1; i <= 29; i++) {
-            if((i>=5 && i<=10) || (i>=17 && i<=22)) {
+            if(i>=17 && i<=22) {
                 isRadio = true;
                 if (quantities[i] > 0) {
                     for (const key in radioQuantities) {
