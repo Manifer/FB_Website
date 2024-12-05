@@ -676,13 +676,29 @@ caption {
 
 /*Promotion modal*/
 .modalPromoContent {
-    background-color: white;
+    background-color: #262a2b;
     margin: 15% auto;
     padding: 20px;
     border: 1px solid #888;
     width: 80%; /* Modal width */
 }
 
+.addToOrderPromo {
+    background: linear-gradient(to right, rgba(255, 89, 61), rgba(254, 129, 72));
+    color: white;
+    font-size: 15px;
+    border: 1px solid white;
+    border-radius: 20px;
+    cursor: pointer;
+    padding: 7px 20px;
+    width: 135px;
+    transition: 0.15s;
+}
+
+.modalPromoFont {
+    color: #f0a500;
+    text-align: center;
+}
 
 /*----------Order specific section-----------*/
 
@@ -704,8 +720,6 @@ caption {
     padding: 20px;
     border: 1px solid #888;
     width: 50%; /* Modal width */
-    justify-content: center; /* Horizontally center the modal content */
-    align-items: center; /* Vertically center the modal content */
 }
 
 .modalOrderFont {
