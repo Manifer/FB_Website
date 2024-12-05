@@ -611,18 +611,14 @@ document.addEventListener('DOMContentLoaded', () => {
       // Initialize the order modal functionality
       initOrderModal();
 
-      function takeDine() {
-        for (let i = 1; i<=2; i++) {
-            const button = document.getElementById(`takeDine${i}`)
-            button.classList.toggle('active');
-        }
-      }
+      document.getElementById('takeDine1').addEventListener('click', function() {
+        console.log('Button clicked:', this);
+        this.classList.toggle('active');
+    });
 
-      document.querySelectorAll('.takeDine').forEach(button => {
-        button.addEventListener('click', () => {
-            console.log('Button clicked:', button);
-            takeDine();
-        });
+    document.getElementById('takeDine2').addEventListener('click', function() {
+        console.log('Button clicked:', this);
+        this.classList.toggle('active');
     });
 
 
