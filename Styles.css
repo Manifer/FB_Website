@@ -568,6 +568,28 @@ body {
     opacity: 0.8;
 }
 
+.takeDine {
+    background: linear-gradient(to right, rgba(255, 89, 61), rgba(254, 129, 72));
+    color: white;
+    font-size: 15px;
+    border: 1px solid white;
+    border-radius: 20px;
+    cursor: pointer;
+    padding: 7px 20px;
+    width: 135px;
+    align-items: center;
+    margin-right: 13px;
+    transition: 0.15s;
+}
+
+.takeDine:hover {
+    opacity: 0.8;
+}
+
+.takeDine:active {
+    background: blue;
+}
+
 .radiogroup {
     display: flex;
     align-items: center;

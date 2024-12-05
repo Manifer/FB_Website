@@ -487,6 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Get the confirm order button
         const confirmOrder = document.getElementById('confirmOrder')
         
+        
         // When the user clicks the button, open the modal
         checkoutOrder.onclick = function() {
           modal.style.display = "block";
@@ -609,6 +610,20 @@ document.addEventListener('DOMContentLoaded', () => {
       
       // Initialize the order modal functionality
       initOrderModal();
+
+      function takeDine() {
+        for (let i = 1; i<=2; i++) {
+            const button = document.getElementById(`takeDine${i}`)
+            button.classList.toggle('active');
+        }
+      }
+
+      document.querySelectorAll('.takeDine').forEach(button => {
+        button.addEventListener('click', () => {
+            console.log('Button clicked:', button);
+            takeDine();
+        });
+    });
 
 
 });
