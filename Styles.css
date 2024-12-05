@@ -708,6 +708,7 @@ caption {
     border-radius: 5px;
     display: none;
     transition: top 1s ease-out;  /* Smooth transition for sliding */
+    z-index: 10000;
 } 
 
 /*Promotion modal*/

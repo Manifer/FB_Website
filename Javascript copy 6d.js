@@ -458,6 +458,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     promoAtF()
 
+    function popUp() {
+        const popup = document.getElementById("popUp");
+
+        // Show the popup by setting top to a visible position
+        popup.style.display = "block";
+        popup.style.top = "20px";  // Position the popup at the top of the screen
+        
+        // After 1 second, slide the popup out of view
+        setTimeout(function() {
+            popup.style.top = "-100px";  // Move the popup above the screen
+        }, 1000);  // Slide after 1 second
+        
+        // Hide the popup completely after the slide is done
+        setTimeout(function() {
+            popup.style.display = "none";
+        }, 2000);  // Hide after 2 seconds (1 second for visibility, 1 second for sliding)
+    }
+
     // --------Promo Modal Section---------
     function initPromoModal(i) {
         // Get the modal
