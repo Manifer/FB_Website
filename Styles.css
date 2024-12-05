@@ -696,6 +696,20 @@ caption {
     color: #FFF0B5;
 }
 
+/* Pop up Styling*/
+.popUpStyle {
+    position: fixed;
+    top: -100px;  /* Initially hidden above the screen */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    border-radius: 5px;
+    display: none;
+    transition: top 1s ease-out;  /* Smooth transition for sliding */
+} 
+
 /*Promotion modal*/
 .modalPromoContent {
     background-color: #262a2b;
