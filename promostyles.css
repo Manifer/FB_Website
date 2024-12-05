@@ -124,7 +124,7 @@ table {
 .image-item img {
     width: 100%;
     height: auto;
-    border-radius: 12px;
+    border-radius: 0; /* Removed rounded edges */
     box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s ease, opacity 0.3s ease;
     opacity: 1; /* Default state: fully visible */
@@ -159,10 +159,10 @@ table {
 .food-price-container {
     padding: 15px;
     font-size: 1.2rem;
-    border-radius: 8px;
     background-color: #808080;
     width: 100%;
     text-align: center;
+    border-radius: 0; /* Removed rounded edges */
 }
 
 /* Food Name Styles */
@@ -197,3 +197,4 @@ table {
     color: #f0a500;
     text-decoration: underline;
 }
+
