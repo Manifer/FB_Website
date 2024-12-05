@@ -622,7 +622,28 @@ document.addEventListener('DOMContentLoaded', function() {
     // Function to handle button clicks
     function handleButtonClick(event) {
         console.log('Button clicked:', event.target);
-        event.target.classList.toggle('active');
+        event.target.classList.toggle('active'); // Toggle 'active' class
+        manageButtonState(); // Manage the disabled state of the buttons
+    }
+
+    // Function to manage button states
+    function manageButtonState() {
+        const takeDine1 = document.getElementById('takeDine1');
+        const takeDine2 = document.getElementById('takeDine2');
+        
+        // If Take Away button is active, disable Dine In button
+        if (takeDine1.classList.contains('active')) {
+            takeDine2.disabled = true;
+        } else {
+            takeDine2.disabled = false;
+        }
+
+        // If Dine In button is active, disable Take Away button
+        if (takeDine2.classList.contains('active')) {
+            takeDine1.disabled = true;
+        } else {
+            takeDine1.disabled = false;
+        }
     }
 
     // Get buttons

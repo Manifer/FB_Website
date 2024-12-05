@@ -590,6 +590,11 @@ body {
     background: linear-gradient(to right, rgba(255, 89, 61), rgba(254, 129, 72));
 }
 
+.takeDine:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .radiogroup {
     display: flex;
     align-items: center;
