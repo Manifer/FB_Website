@@ -249,6 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function buildRow(isRadio, i, tBody, key) {
         if (!isRadio) {
             console.log(i);
+            popUp();
             
             var itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
 
@@ -281,7 +282,11 @@ document.addEventListener('DOMContentLoaded', () => {
             removeButton(row, i, itemTotal, cell0, cell1, cell2, cell3, currentRowCount);
         
         } else {
+            console.log(i);
+            popUp();
+
             var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
+            
             const row = tBody.insertRow();
 
             // Get the current number of rows in the table body
