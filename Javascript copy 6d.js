@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function buildRow(isRadio, i, tBody, key) {
         if (!isRadio) {
             console.log(i);
-            popUp()
+            
             var itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
 
             // Create a row for the current item
@@ -281,14 +281,9 @@ document.addEventListener('DOMContentLoaded', () => {
             removeButton(row, i, itemTotal, cell0, cell1, cell2, cell3, currentRowCount);
         
         } else {
-            console.log(i);
-            popUp()
-
-            // Calculate item total
-            var itemTotal = itemPrices[key] * radioQuantities[key]; 
-            
+            var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
             const row = tBody.insertRow();
-            
+
             // Get the current number of rows in the table body
             const currentRowCount = tBody ? tBody.rows.length : 0;
             var cell0 = row.insertCell();
@@ -612,17 +607,12 @@ document.addEventListener('DOMContentLoaded', () => {
     hotCold();
 
       
-<<<<<<< Updated upstream
-    // Initialize the order modal functionality
-    initOrderModal();
-
-=======
       // Initialize the order modal functionality
       initOrderModal();
       
->>>>>>> Stashed changes
 
 
+});
 
 
 
@@ -696,5 +686,3 @@ function logoutHandler(event) {
 // Updated everytime u select it
 // We assign before the function the values for hot cold
 // check w3hich option, then update a quantity local for the the x3,x2 
-
-});
