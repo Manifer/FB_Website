@@ -840,8 +840,9 @@ caption {
     opacity: 0;
     transition: opacity 1s ease-out; /* Smooth fade-out */
     position: absolute; /* This ensures it doesn't interfere with other elements */
-    background-color: #FFFFFF; /* Tooltip background */
-    color: black; /* Tooltip text color */
+    background-color: black; /* Tooltip background */
+    color: #f0a500; /* Tooltip text color */
+    font-size: large;
     padding: 10px;
     border-radius: 5px;
     pointer-events: none; /* Prevents interference with other elements */

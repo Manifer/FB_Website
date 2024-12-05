@@ -599,8 +599,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const table = document.getElementById('oTable')
             
             if (table.rows[0] != null) {
+                // Alert the user that order has submitted
                 alert("Order Submitted!");
+                // Reset orders
+                table.parentNode.removeChild(table);
+                for (let i = 1; i <= 29; i++) {
+                    // Empty quantities
+                    quantities[i] = 0;
+                    document.getElementById(`quantity-box${i}`).value = 0; // Update the quantity box    
+                }
+                for (const key in radioQuantities) {
+                    radioQuantities[key] = 0; // Update the radio quantity values 
+                }
                 modal.style.display = "none";
+                updateTotalPrice() // Reset total price
             } else {
                 alert("No Orders Taken Yet!")
             }
