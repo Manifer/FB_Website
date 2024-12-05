@@ -46,6 +46,7 @@ body {
 
 /* Restaurant Name Styling */
 .aboutflexitem{
+    flex-wrap: wrap;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -72,8 +73,11 @@ body {
 }
 
 .home-restaurant-name {
+    height: 10vh;
     font-size: 3rem;
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     line-height: 0;
 }
 
@@ -100,12 +104,12 @@ body {
 
 /* Restaurant Name subtexts */
 .trademark{
+  align-self: flex-start;
     font-size: 25px;
     font-weight: 100;
     color: #FFF0B8;
     padding: 0 0 0 6px;
-    transform: translateY(-35px);
-}
+  }
 
 .aboutimg{
     border-radius: 20px;
@@ -123,9 +127,30 @@ body {
     margin-top: 80px;
 }
 
+.profiles-item{
+  width: 200px;
+}
+
 .profilepic{
     border-radius: 30px;
-    width: 200px;
+    width: inherit;
+}
+
+.profile-name{
+  width: inherit;
+  color: #fff0b5;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  text-align: center;
+  margin: 10px 0 0 0;
+}
+
+.profile-description{
+  width: inherit;
+  color: #FdFbF7;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 100;
+  text-align: center;
 }
 
 .contact-us{
@@ -149,7 +174,7 @@ body {
 
 /* General Footer Styling */
 footer {
-    margin-left: 150px;
+  width: 100%;
     background-color: #333;
     color: #fff; 
     padding: 20px 0;
@@ -247,6 +272,42 @@ footer {
   
   /* Responsive Design */
   @media (max-width: 768px) {
+    .nav{
+      visibility: hidden;
+    }
+    .container{
+      margin-left: 0px;
+    }
+    .container p{
+      font-size: 3vw;
+    }
+    .aboutflexitem{
+      gap: 0;
+    }
+    .home-restaurant-name{
+      margin-bottom: 1vh;
+      height: 10vw;
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .aboutimg{
+      width: 80%;
+    }
+    .sizzle{
+      font-size: 10vw;
+      line-height: 10vw;
+    }
+    .sunway{
+      font-size: 10vw;
+      line-height: 10vw;
+    }
+    .trademark{
+      font-size: 3vw;
+    }
+    .abouttext{
+      margin-top: 4vh;
+      font-size: 6vw;
+    }
     .footer-container {
       flex-direction: column; /* Stack sections vertically */
       text-align: center; /* Center text for small screens */
@@ -259,5 +320,6 @@ footer {
         justify-content: center;
 
     }
+    
   }
   
