@@ -111,30 +111,28 @@ table {
 .image-item {
     width: 300px;
     margin-bottom: 30px;
-    position: relative;
+    position: relative; /* Position relative to allow absolute positioning of image */
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.image-item:hover {
-    transform: translateY(-15px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
 }
 
 .image-item img {
     width: 100%;
     height: auto;
-    border-radius: 15px; /* Apply rounded corners */
+    border-radius: 15px; /* Rounded corners */
     box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
     transition: transform 0.3s ease, opacity 0.3s ease;
     opacity: 1;
+    position: absolute; /* Position image absolutely within the container */
+    top: -20px; /* Adjust the overlap of the top part */
+    left: 0;
+    right: 0;
 }
 
 .image-item:hover img {
     transform: scale(1.5);
     opacity: 0.5;
 }
-
 
 .discount-label {
     position: absolute;
@@ -166,7 +164,6 @@ table {
     border-radius: 12px; /* Apply rounding to all corners */
     box-sizing: border-box; /* Ensure padding doesn't affect width */
 }
-
 
 /* Food Name Styles */
 .food-name {
