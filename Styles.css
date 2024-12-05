@@ -810,6 +810,43 @@ caption {
     cursor: pointer;
 }
 
+.clearContainer {
+    position: relative;
+    display: inline-block;
+  }
+
+.hoverText {
+    visibility: hidden;
+    position: absolute;
+    top: 110%;
+    left: 30%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+    z-index: 500;
+}
+.clearContainer:hover .hoverText {
+    visibility: visible;
+    opacity: 1;
+}
+
+.tooltip {
+    visibility: hidden; /* Initially hidden */
+    opacity: 0;
+    transition: opacity 1s ease-out; /* Smooth fade-out */
+    position: absolute; /* This ensures it doesn't interfere with other elements */
+    background-color: #FFFFFF; /* Tooltip background */
+    color: black; /* Tooltip text color */
+    padding: 10px;
+    border-radius: 5px;
+    pointer-events: none; /* Prevents interference with other elements */
+}
+
 /* general order stuff */
 
 .orderFlexContainer{

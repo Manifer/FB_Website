@@ -910,7 +910,15 @@
                 <!-- This row will be shown when items are added to the order -->
                 <tr class="orderSection" style="display: none;">
                     <td colspan="5">
-                        <h3>Your Order</h3>
+                        <div class="close">
+                            <div class="clearContainer" style="padding-right: 20px;">
+                                <img src="Images/trash.png" style="height: 30px; width: auto;" alt="Remove table button" id="clearTable">  
+                                <div class="hoverText">Clear Order</div>  
+                            </div>
+                        </div>
+                        <div style="text-align: center;">
+                            <h3 style="width: 50%; display: inline-block;">Your Order</h3>
+                        </div>
                     </td>
                 </tr>
                 <tr class="orderSection" style="display: none;">
@@ -973,6 +981,7 @@
                                     <p style="text-align: right; color: white; padding-right: 10%;">Total Price: RM <span id="getTotal"></span> </p>
                                     <button id="takeDine1" class="takeDine">Take Away</button>
                                     <button id="takeDine2" class="takeDine">Dine In</button>
+                                    <div id="orderTooltip" class="tooltip">Select a dining option!</div>
                                     <br> <br>
                                     <button class="buttonOrder" id="confirmOrder" style="text-align: center;">Confirm Order</button> <br>
                                     <p style="text-align: center; color: #888;"><small> Click the "X" or anywhere else to exit this screen!. </small></p>

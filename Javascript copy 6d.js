@@ -184,6 +184,9 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const orderSummary = document.getElementById('order-summary');
         
+        const checkoutOrder = document.getElementById('checkoutOrder');
+        checkoutOrder.disabled = false;
+
         // Clear the order summary before adding new items
         orderSummary.innerHTML = '';  // Remove previous table
         
@@ -316,8 +319,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // function to remove whole table
+    function clearTable() {
+        document.addEventListener('click', (event) => {
+            if (event.target && event.target.id === 'clearTable') {
+                var table = document.getElementById('oTable');
+                if (table) {
+                    table.parentNode.removeChild(table);
+                    for (let i = 1; i <= 29; i++) {
+                        // Empty quantities
+                        quantities[i] = 0;
+                        document.getElementById(`quantity-box${i}`).value = 0; // Update the quantity box    
+                    }
+                    for (const key in radioQuantities) {
+                        radioQuantities[key] = 0; // Update the radio quantity values 
+                    }
+                    alert("Order Cleared!")
+                    updateTotalPrice()
+                }
+            }
+        });
+    }
+    //Initialize clearTable()
+    clearTable()
 
-
+    // function to build remove button on table cell
     function removeButton(row, i, itemTotal, cell0, cell1, cell2, cell3, currentRowCount) {
         var removeCell = row.insertCell();
         var removeButton = document.createElement("button");
@@ -336,6 +362,10 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById(`quantity-box${refId}`).value = quantities[refId]; // Update the quantity box
             if (quantities[i] === 0) {
                 row.remove(); // Remove the row if quantity is 0
+                const table = document.getElementById('oTable');
+                    if (table.rows.length === 0) {
+                        table.parentNode.removeChild(table);
+                    }
             } else{
                 itemTotal -= itemPrices[i];
 
@@ -382,6 +412,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 radioQuantities[key] = Math.max(0, radioQuantities[key] - 1);
                 if (radioQuantities[key] === 0) {
                     row.remove(); // Remove the row if quantity becomes 0
+                    const table = document.getElementById('oTable');
+                    if (table.rows.length === 0) {
+                        table.parentNode.removeChild(table);
+                    }
                 } else {
                     itemTotal = radioQuantities[key] * itemPrices[key]; 
                     
@@ -401,6 +435,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 radioQuantities[key] = Math.max(0, radioQuantities[key] - 1);
                 if (radioQuantities[key] === 0) {
                     row.remove(); // Remove the row if quantity becomes 0
+                    const table = document.getElementById('oTable');
+                    if (table.rows.length === 0) {
+                        table.parentNode.removeChild(table);
+                    }
                 } else {
                     itemTotal = radioQuantities[key] * itemPrices[key];
 
@@ -499,6 +537,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    orderCount = 0;
     // --------Order Modal Section---------
     function initOrderModal() {
         // Get the modal
@@ -508,15 +547,41 @@ document.addEventListener('DOMContentLoaded', () => {
         // Get the <span> element that closes the modal
         const closeBtn = document.getElementById('closeBtn');
         // Get the confirm order button
-        const confirmOrder = document.getElementById('confirmOrder')
+        const confirmOrder = document.getElementById('confirmOrder');
         
+        var orderTooltip = document.getElementById("orderTooltip");
+        // Show the tooltip immediately
+
         // When the user clicks the button, open the modal
         checkoutOrder.onclick = function() {
-          modal.style.display = "block";
-          copyTableToModal()
-          getTotal()
+            
+            if (confirmOrder.disabled === true || orderCount === 0) {
+                orderCount += 1;
+                console.log("times clicked: " + orderCount)
+                // Tooltip visibility
+                orderTooltip.style.visibility = "visible";
+                orderTooltip.style.opacity = 1;
+                // Set a timeout to hide the tooltip after 1 second (fade-out effect)
+                setTimeout(function() {
+                    orderTooltip.style.opacity = 0; // Start fading out
+                }, 1000); // 1 second delay before starting fade-out
+            }
+
+            // Get order table
+            const table = document.getElementById('oTable');
+            checkoutOrder.disabled = true;
+            if (table) {
+                console.log(table)
+                checkoutOrder.disabled = false;
+                modal.style.display = "block";
+                copyTableToModal()
+                getTotal()
+            } else {
+                console.log(table)
+                alert("No orders made!")
+                checkoutOrder.disabled = true;
+            }
         }
-      
         // When the user clicks on <span> (x), close the modal
         closeBtn.onclick = function() {
           modal.style.display = "none";
@@ -556,25 +621,27 @@ document.addEventListener('DOMContentLoaded', () => {
         // Clear the modal table body before copying
         modalTable.innerHTML = '';
 
-        // Loop through rows in the original table
-        for (let i = 0; i < originalTable.rows.length; i++) {
-            const row = originalTable.rows[i];
-            
-            const newRow = modalTable.insertRow();
-            
-            for (let j = 1; j < (row.cells.length - 1); j++) {
-                const newCell = newRow.insertCell();
-                newCell.textContent = row.cells[j].textContent;
-                if (j === 1){
-                    newCell.style.textAlign = 'left';
-                    newCell.style.paddingLeft = '50px';
+        // if table
+        if (originalTable) {
+
+            // Loop through rows in the original table
+            for (let i = 0; i < originalTable.rows.length; i++) {
+                const row = originalTable.rows[i];
+                
+                const newRow = modalTable.insertRow();
+                
+                for (let j = 1; j < (row.cells.length - 1); j++) {
+                    const newCell = newRow.insertCell();
+                    newCell.textContent = row.cells[j].textContent;
+                    if (j === 1){
+                        newCell.style.textAlign = 'left';
+                        newCell.style.paddingLeft = '50px';
+                    }
+                    newCell.style.color = 'white';
                 }
-                newCell.style.color = 'white';
             }
         }
     }
-
-    
 
     function hotCold() {
         for (let i = 1; i <= 6; i++) {
@@ -637,10 +704,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
-
-
-// Gabriel's snippet
-
+// Dine In/Takeaway
 document.addEventListener('DOMContentLoaded', function() {
     // Function to handle button clicks
     function handleButtonClick(event) {
@@ -685,8 +749,10 @@ document.addEventListener('DOMContentLoaded', function() {
     } else {
         console.error("Buttons not found!");
     }
-});
 
+
+
+// Gabriel's snippet
 updateUsername();
 
 function updateUsername(event) {
@@ -733,3 +799,5 @@ function logoutHandler(event) {
 // Updated everytime u select it
 // We assign before the function the values for hot cold
 // check w3hich option, then update a quantity local for the the x3,x2 
+
+});
