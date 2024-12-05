@@ -569,7 +569,7 @@ body {
 }
 
 .takeDine {
-    background: linear-gradient(to right, rgba(255, 89, 61), rgba(254, 129, 72));
+    background: transparent;
     color: white;
     font-size: 15px;
     border: 1px solid white;
@@ -587,7 +587,7 @@ body {
 }
 
 .takeDine.active {
-    opacity: 0.8;
+    background: linear-gradient(to right, rgba(255, 89, 61), rgba(254, 129, 72));
 }
 
 .radiogroup {
