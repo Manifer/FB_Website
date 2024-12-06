@@ -502,12 +502,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // Show the popup by setting top to a visible position
         popup.style.display = "block";
         popup.style.top = "20px";  // Position the popup at the top of the screen
-        
         // After 1 second, slide the popup out of view
         setTimeout(function() {
             popup.style.top = "-100px";  // Move the popup above the screen
         }, 1000);  // Slide after 1 second
-        
         // Hide the popup completely after the slide is done
         setTimeout(function() {
             popup.style.display = "none";
@@ -518,17 +516,13 @@ document.addEventListener('DOMContentLoaded', () => {
     function initPromoModal(i) {
         // Get the modal
         const modal = document.getElementById(`promoModal${i}`);
-      
         // Get the <span> element that closes the modal
         const closePromoBtn = document.getElementById(`closePromoBtn${i}`);
         modal.style.display = "block";
-        
-      
         // When the user clicks on <span> (x), close the modal
         closePromoBtn.onclick = function() {
             modal.style.display = "none";
         }
-      
         // When the user clicks anywhere outside of the modal, close it
         window.onclick = function(event) {
             if (event.target == modal) {
@@ -581,16 +575,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 alert("No orders made!")
                 checkoutOrder.disabled = true;
             }
-        }
-        // When the user clicks on <span> (x), close the modal
-        closeBtn.onclick = function() {
-          modal.style.display = "none";
-        }
+        
+            // When the user clicks on <span> (x), close the modal
+            closeBtn.onclick = function() {
+            modal.style.display = "none";
+            }
 
-        // When the user clicks anywhere outside of the modal, close it
-        window.onclick = function(event) {
-            if (event.target == modal) {
-                modal.style.display = "none";
+            // When the user clicks anywhere outside of the modal, close it
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
             }
         }
 
@@ -708,9 +703,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Call hotCold initially to set the correct state of the buttons
     hotCold();
 
-      
-      // Initialize the order modal functionality
-      initOrderModal();
+    // Initialize the order modal functionality
+    initOrderModal();
       
 
 
