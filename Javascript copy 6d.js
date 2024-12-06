@@ -192,6 +192,9 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Reveal the order section and total price row
         toggleOrderSection(true);
+
+        // Show a pop-up message stating order has been added
+        popUp();
     
         // Create a single table for the order summary
         const orderTable = document.createElement("table");
@@ -252,7 +255,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function buildRow(isRadio, i, tBody, key) {
         if (!isRadio) {
             console.log(i);
-            popUp();
             
             var itemTotal = itemPrices[i] * quantities[i]; // Calculate item total
 
@@ -286,7 +288,6 @@ document.addEventListener('DOMContentLoaded', () => {
         
         } else {
             console.log(i);
-            popUp();
 
             var itemTotal = itemPrices[key] * radioQuantities[key]; // Calculate total for this item
             
@@ -496,20 +497,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
     promoAtF()
 
-    function popUp() {
-        const popup = document.getElementById("popUp");
+    let lastPopupPosition = 20;  // Variable to track the last popup's bottom position
+    let isAnyPopupVisible = false;  // To track if there are any popups on the screen
 
-        // Show the popup by setting top to a visible position
-        popup.style.display = "block";
-        popup.style.top = "20px";  // Position the popup at the top of the screen
-        // After 1 second, slide the popup out of view
+    function popUp() {
+        // Create a new div for the popup
+        const popUp = document.createElement("div");
+        popUp.classList.add("popUpStyle");
+
+        // Set the message inside the new popup
+        popUp.textContent = "Order Added!";
+
+        // Select the container (e.g., a div with class or id 'popUpContainer')
+        const popUpContainer = document.getElementById('popUpContainer');
+
+        // Add the new popup to the container
+        popUpContainer.appendChild(popUp);
+
+        // Use a small delay to make sure the popup is added before applying styles
         setTimeout(function() {
-            popup.style.top = "-100px";  // Move the popup above the screen
-        }, 1000);  // Slide after 1 second
-        // Hide the popup completely after the slide is done
-        setTimeout(function() {
-            popup.style.display = "none";
-        }, 2000);  // Hide after 2 seconds (1 second for visibility, 1 second for sliding)
+            // Check if there's any popup already visible
+            if (!isAnyPopupVisible) {
+                // If no popups are visible, reset to the top position (e.g., 20px)
+                popUp.style.top = `20px`;
+                lastPopupPosition = 20;
+                isAnyPopupVisible = true;  // Mark that a popup is now visible
+            } else {
+                // If there are popups, set this one slightly below the last one
+                popUp.style.top = `${lastPopupPosition}px`;
+            }
+
+            // Update the lastPopupPosition after the popup has been positioned
+            lastPopupPosition += popUp.offsetHeight + 10; // 10px gap after each popup
+
+            // Make the popup visible by changing display to block
+            popUp.style.display = "block";
+
+            // After 1 second, slide the popup out of view
+            setTimeout(function() {
+                popUp.style.top = "-100px";  // Move the popup above the screen
+            }, 1000);  // Slide after 1 second
+
+            // Hide the popup completely after the slide is done
+            setTimeout(function() {
+                popUp.style.display = "none";
+                // Remove the popup from the container completely
+                popUpContainer.removeChild(popUp);
+
+                // Check if no popups are left in the container
+                if (popUpContainer.children.length === 0) {
+                    isAnyPopupVisible = false;  // Reset when there are no more popups
+                }
+            }, 2000);  // Hide after 2 seconds (1 second for visibility, 1 second for sliding)
+        }, 0); // Delay the animation a little bit to ensure the popup is added
     }
 
     // --------Promo Modal Section---------

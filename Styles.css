@@ -712,6 +712,7 @@ caption {
     top: -100px;  /* Initially hidden above the screen */
     left: 50%;
     transform: translateX(-50%);
+    border-top: solid 1px #888;
     background-color: #333;
     color: white;
     padding: 20px;
