@@ -75,27 +75,46 @@
 
             <form class="contact-us-form">
                 <div class="form-name-container">
-                <div>
+                <div class="form-name-item1">
                     <label for="name">Your name</label><br>
-                    <input type="text" id="name" placeholder="Enter first name" class="input-box1">
+                    <input type="text" id="name" placeholder="Enter first name">
                 </div>
-                <div>
+                <div class="form-name-item2">
                     <br>
-                    <input type="text" id="last-name" placeholder="Enter last name" class="input-box1">
+                    <input type="text" id="last-name" placeholder="Enter last name">
                 </div>
                 </div>
 
-                <div>
+                <div class="input-box-email">
                 <label for="email">Your Email</label><br>
-                    <input type="email" id="email" placeholder="Enter your email address" class="input-box1">
+                    <input type="email" id="email" placeholder="Enter your email address" class="email-input">
                 </div>
 
-                <div>
+                <div class="input-box">
                 <label for="message">Your Message</label><br>
-                    <textarea id="message" placeholder="Enter your message" class="input-box2"></textarea>
+                    <textarea id="message" placeholder="Enter your message"></textarea>
                 </div>
 
-                <button type="submit">Submit</button>
+                <div class="submission-container">
+                    <div class="rating">
+                        <input id="star-5" type="radio" name="rating" value="5" />
+                        <label>★</label>
+                      
+                        <input id="star-4" type="radio" name="rating" value="4" />
+                        <label>★</label>
+                      
+                        <input id="star-3" type="radio" name="rating" value="3" />
+                        <label>★</label>
+                      
+                        <input id="star-2" type="radio" name="rating" value="2" />
+                        <label>★</label>
+                      
+                        <input id="star-1" type="radio" name="rating" value="1" />
+                        <label>★</label>
+                      </div>
+                    
+                    <button type="submit" class="submitbtn">Submit</button>                    
+                </div>
                 
             </form>
         </div>
