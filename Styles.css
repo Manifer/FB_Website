@@ -750,6 +750,18 @@ caption {
     text-align: center;
 }
 
+.modalPromo {
+    display: none; /* Hidden by default */
+    position: fixed;
+    /* z-index: 1;*/
+    left: 0;
+    top: -100px;
+    width: 100%; /* Full width */
+    height: 150%; /* Full height */
+    background-color: rgba(0,0,0,0.5); /* Black background with opacity */
+    z-index: 100; /* Sit on top */
+}
+
 /*----------Order specific section-----------*/
 
 /* order modal button styles */
@@ -787,7 +799,7 @@ caption {
     border-collapse: collapse;
 }
 
-.modal {
+.modalOrder {
     display: none; /* Hidden by default */
     position: fixed;
     /* z-index: 1;*/
@@ -841,7 +853,7 @@ caption {
 .tooltip {
     visibility: hidden; /* Initially hidden */
     opacity: 0;
-    transition: opacity 1s ease-out; /* Smooth fade-out */
+    transition: opacity 0.5s ease-out; /* Smooth fade-out */
     position: absolute; /* This ensures it doesn't interfere with other elements */
     background-color: black; /* Tooltip background */
     color: #f0a500; /* Tooltip text color */
