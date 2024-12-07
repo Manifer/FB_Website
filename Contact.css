@@ -48,6 +48,10 @@ body {
     flex-direction: column;
     position: relative;
     align-items: center;
+    background-image: url(Images/Web_BKG.png);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
 }
 
 
@@ -184,7 +188,6 @@ body {
   font-weight: 100;
   font-size: 45px;
   color: #f38d1b;
-  margin-left: 4vw;
   backdrop-filter: blur(2px);
   background-color: #262a2b;
   border-radius: 20px;
@@ -448,6 +451,19 @@ footer {
     margin-top: 10px;
     max-width: 100px;
   }
+
+  /* Input error styling */
+input.error {
+  border: 2px solid red;
+}
+
+/* Error message styling */
+.firstname-error-msg , .lastname-error-msg, .email-error-msg {
+  color: #FFF0B8;
+  font-size: 0.9em;
+  padding: 0;
+  background-color: #6d6d6d;
+}
   
   /* Responsive Design */
   @media (max-width: 768px) {
@@ -510,7 +526,7 @@ footer {
     }
     .contact-us-form{
       width: inherit;
-      height: 70vh;
+      height: 80vh;
     }
     .submitbtn{
       flex-grow: 1;
