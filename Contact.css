@@ -10,6 +10,7 @@ a {
 
 body {
     background-color: #262a2b;
+    margin: 0;
 }
 
 
@@ -44,7 +45,7 @@ body {
     display: flex;
     flex-wrap: wrap;
     height: auto;
-    margin-left: 150px;
+    margin-left: 131px;
     flex-direction: column;
     position: relative;
     align-items: center;
@@ -193,6 +194,7 @@ body {
   border-radius: 20px;
   transform: translateY(60px);
   text-align: center;
+  padding: 0 1vw;
 }
 
 .contact-us-form{
