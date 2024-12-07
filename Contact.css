@@ -466,6 +466,8 @@ input.error {
   font-size: 0.9em;
   padding: 0;
   background-color: #6d6d6d;
+
+
 }
   
   /* Responsive Design */
@@ -533,7 +535,7 @@ input.error {
     }
     .submitbtn{
       flex-grow: 1;
-      margin: 0;
+      margin: 0 10vw;
     }
     .profiles-item{
       width: 150px;

@@ -27,7 +27,7 @@ body {
 }
 
 .homenavbar-container {
-    height: 100px;
+    height: auto;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -35,7 +35,7 @@ body {
     align-items: center;
     max-width: 100%;
     margin: auto 0;
-    padding: 0 0 0 10px;
+    padding: 0 0 10px 10px;
 }
 
 /* Restaurant Name Styling */
@@ -47,7 +47,7 @@ body {
 
 .home-restaurant-name-with-subtext{
     display: flex;
-    flex-wrap: wrap;
+    /* flex-wrap: wrap; */
     align-items: center;
 }
 
@@ -1076,15 +1076,16 @@ footer {
     }
     
 
-    .modalOrderContent{
+    .modalOrderContent, .modalPromoContent{
 
         /* margin: 15% 1vw; */
         position: absolute;
-        top: 50%;
+        top: 40%;
         left: 50%;
         transform: translate(-50%, -100%);
         width: 80%;
     }
+
     .order-modal-td{
         padding-left: 5vw;
     }
