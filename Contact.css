@@ -1,5 +1,6 @@
 html{
     scroll-behavior: smooth;
+    font-size: 18px;
 }
 
 a {
@@ -121,6 +122,7 @@ body {
 
 
 .profiles-container{
+  font-size: 16px;
     display: flex;
     flex-wrap: wrap;
     gap: 50px;
@@ -154,6 +156,29 @@ body {
 }
 
 .contact-us{
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+.contact-us > *{
+  flex-grow: 1;
+}
+
+.contact-us h1{
+  width: 15vw;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 5px;
+  font-weight: 100;
+  font-size: 45px;
+  color: #f38d1b;
+  margin-left: 4vw;
+  backdrop-filter: blur(2px);
+  background-color: #262a2b;
+  border-radius: 20px;
+  transform: translateY(60px);
+  text-align: center;
 }
 
 .contact-us-form{
@@ -166,10 +191,9 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
   width: 70vw;
-  height: 60vh;
+  height: 75vh;
   border-radius: 15px;
   box-sizing: border-box;
-  gap: 30px;
 }
 
 
@@ -203,17 +227,33 @@ body {
   padding: 0 1vw 0 2vw;
 }
 
-input, textarea {
+.input-box-container{
+  display: flex;
+  width: 100%;
+  gap: 30px;
+  flex-direction: column;
+}
+
+.input-box-container label{
+  margin-left: 2vw;
+}
+
+.input-box-container input, textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 10px;
+  padding: 10px 10px 10px 2vw;
   margin-bottom: 10px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 10px;
   background-color: #262a2b;
   color: #fff;
   height: 50px;
+}
 
+.input-box-container input::placeholder, textarea::placeholder{
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
 }
 
 textarea{
@@ -225,40 +265,57 @@ textarea{
   flex-direction: row;
   width: 100%;
   justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.rating-label{
+  align-self: flex-start;
+  margin-left: 4vw;
+  margin-top: 2vh;
+}
+
+.rating-label p{
+  margin: 0;
 }
 
     /* star rating system */
-    .rating {
-      margin-left: 2vw;
-      display: flex;
-      justify-content: center;
-      gap: 5px;
-      flex-direction: row-reverse; 
-    }
+  .rating{
+    margin-left: 4vw;
+  }
+  
+  .rating:not(:checked) > input {
+    position: absolute;
+    appearance: none;
+  }
 
-    .rating input {
-      display: none; 
-    }
+  .rating:not(:checked) > label {
+    float: right;
+    cursor: pointer;
+    font-size: 50px;
+    color: #666;
+  }
 
-    .rating label {
-      font-size: 30px;
-      color: #ccc;
-      cursor: pointer;
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
+  .rating:not(:checked) > label:before {
+    content: '★';
+  }
 
-    .rating input:checked ~ label {
-      color: #ffa500; 
-    }
+  .rating > input:checked + label:hover,
+  .rating > input:checked + label:hover ~ label,
+  .rating > input:checked ~ label:hover,
+  .rating > input:checked ~ label:hover ~ label,
+  .rating > label:hover ~ input:checked ~ label {
+    color: #e58e09;
+  }
 
-    .rating label:hover,
-    .rating label:hover ~ label {
-      color: #ffa500; 
-    }
+  .rating:not(:checked) > label:hover,
+  .rating:not(:checked) > label:hover ~ label {
+    color: #ff9e0b;
+  }
 
-    .rating label:hover {
-      transform: scale(1.2); 
-    }
+  .rating > input:checked ~ label {
+    color: #ffa723;
+  }
+
 
 
 .submitbtn{
@@ -276,6 +333,7 @@ textarea{
   background-image: linear-gradient(to right, rgba(254,52,24), rgba(254,143,47));
   letter-spacing: 5px;
   margin-right: 2vw;
+  align-self: center;
 }
 
 
