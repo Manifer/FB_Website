@@ -41,11 +41,8 @@ function validateForm(event){
     const usernameError = document.getElementById('username-error');
     const passwordError = document.getElementById('password-error');
     
-    usernameError.textContent= '';
-    passwordError.textContent = '';
-
-    document.forms[0].elements['username'].classList.remove('error');
-    document.forms[0].elements['userpass'].classList.remove('error');
+    removeUserError();
+    removePassError();
 
     let isValid = true;
 

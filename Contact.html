@@ -73,27 +73,30 @@
         <div class="contact-us">
             <h1>CONTACT US!</h1>
 
-            <form class="contact-us-form">
+            <form id="contact-form" class="contact-us-form">
                 <div class="input-box-container">
                     <div class="form-name-container">
                         <div class="form-name-item1">
                             <label for="name">Your name</label><br>
-                            <input type="text" id="name" placeholder="Enter first name" required>
+                            <input type="text" name="name" placeholder="Enter first name" required>
+                            <span id="firstname-error" class="firstname-error-msg"></span>
                         </div>
                         <div class="form-name-item2">
                             <br>
-                            <input type="text" id="last-name" placeholder="Enter last name" required>
+                            <input type="text" name="last-name" placeholder="Enter last name" required>
+                            <span id="lastname-error" class="lastname-error-msg"></span>
                         </div>
                     </div>
 
                     <div class="input-box-email">
                         <label for="email">Your Email</label><br>
-                        <input type="email" id="email" placeholder="Enter your email address" class="email-input" required>
+                        <input type="email" name="email" placeholder="Enter your email address" class="email-input" required>
+                        <span id="email-error" class="email-error-msg"></span>
                     </div>
 
                     <div class="input-box">
-                        <label for="message">Your Message</label><br>
-                        <textarea id="message" placeholder="Enter your message" required></textarea>
+                        <label for="message">Your Message (Optional)</label><br>
+                        <textarea name="message" placeholder="Enter your message"></textarea>
                     </div>
                 </div>
                 
