@@ -681,8 +681,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     const newCell = newRow.insertCell();
                     newCell.textContent = row.cells[j].textContent;
                     if (j === 1){
-                        newCell.style.textAlign = 'left';
-                        newCell.style.paddingLeft = '50px';
+                        // newCell.style.textAlign = 'left';
+                        // newCell.style.paddingLeft = '50px';
+                        newCell.classList.add('order-modal-td'); //for css access
                     }
                     newCell.style.color = 'white';
                 }

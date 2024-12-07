@@ -834,6 +834,13 @@ caption {
     z-index: 100; /* Sit on top */
 }
 
+.order-modal-td{
+    text-align: left;
+    padding-left: 50px;
+    color: white;
+}
+
+
 .close {
     color: #aaa;
     float: right;
@@ -1062,6 +1069,24 @@ footer {
     }
     .homenav-links{
         margin-bottom: 1vh;
+    }
+    .home-background-content p{
+        backdrop-filter: blur(10px);
+        border-radius: 10px;
+    }
+    
+
+    .modalOrderContent{
+
+        /* margin: 15% 1vw; */
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -100%);
+        width: 80%;
+    }
+    .order-modal-td{
+        padding-left: 5vw;
     }
   }
   
