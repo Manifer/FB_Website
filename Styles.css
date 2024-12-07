@@ -27,6 +27,7 @@ body {
 }
 
 .homenavbar-container {
+    height: 100px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -42,6 +43,12 @@ body {
     font-size: 3rem;
     display: flex;
     line-height: 0;
+}
+
+.home-restaurant-name-with-subtext{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
 }
 
 .sunway {
@@ -71,7 +78,7 @@ body {
     font-family: 'Poppins', sans-serif;
     color: #FFF0B8;
     padding: 0 0 0 6px;
-    transform: translateY(-15px);
+    transform: translateY(-10px);
 }
 
 .homenav-subtext{
@@ -90,7 +97,7 @@ body {
     flex-direction: row;
     justify-content: flex-end;
     margin-left: auto;
-    gap: 1%;
+    gap: 2vw;
     width: auto;
     padding: 0 10px 0 0;
 }
@@ -388,6 +395,7 @@ body {
     background-repeat: no-repeat;
     background-attachment: fixed;
     background-size: cover;
+    background-position: center;
 }
 
 /* home page description and background image */
@@ -401,8 +409,11 @@ body {
 }
 
 .home-background-content {
+    display: flex;
+    flex-direction: column;
     margin: 0px 0 0 20px; 
     color: #FDFBF7;
+    height: inherit;
 }
 
 .home-background-content h1{
@@ -414,18 +425,18 @@ body {
     font-family: 'Poppins', sans-serif;
     width: 50%;
     text-align: left;
+    margin: 0;
 }
 
 .home-background-content button{
     display: flex;
     align-items: center;
-    position: absolute;
+    /* position: absolute;
     top: 450px;
-    left: 20px;
-    display: flex;
+    left: 20px; */
+    margin: auto 0 3vh 0;
     width: 150px;
     height: 50px;
-
     border: 3px solid #FFF0B8;
     border-radius: 25px;
     background-color: rgba(38, 42, 43, .5);
@@ -1035,8 +1046,22 @@ footer {
     }
     .social-icons{
         justify-content: center;
-
     }
-    
+    .nav{
+        visibility: hidden;
+    }
+    .container{
+        margin-left: 0;
+    }
+    .home-background-container{
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .homenavbar-container{
+        height: auto;
+    }
+    .homenav-links{
+        margin-bottom: 1vh;
+    }
   }
   
