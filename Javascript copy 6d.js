@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             let currentValue = parseInt(quantityBox.value);
             if (currentValue === 1){
-                alert("Promotions for an item are one-time purchases only!")
+                alert("Promotional items are one-time purchases only!")
             } else {
                 currentValue = Math.min(currentValue + 1, 1);
                 quantityBox.value = currentValue;

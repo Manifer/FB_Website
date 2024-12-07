@@ -13,6 +13,12 @@ body {
 }
 
 
+/* Navigation Link Hover Effect */
+.nav a:hover {
+  color: #f0a500;
+  text-decoration: underline;
+} 
+
 .nav {
     float: left;
     width: 90px;

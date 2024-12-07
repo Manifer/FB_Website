@@ -362,6 +362,12 @@ body {
     /* margin-left: -9px; */
 }
 
+/* Navigation Link Hover Effect */
+.nav a:hover {
+    color: #f0a500;
+    text-decoration: underline;
+} 
+
 .menunav {
     border-collapse: collapse; 
     border-radius: 20px; 
