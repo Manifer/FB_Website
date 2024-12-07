@@ -131,9 +131,12 @@ body {
   font-size: 16px;
     display: flex;
     flex-wrap: wrap;
+    flex-direction: row;
     gap: 50px;
     margin-top: 80px;
-}
+    justify-content: center;
+    /* align-items: center; */
+  }
 
 .profiles-item{
   width: 200px;
@@ -162,10 +165,12 @@ body {
 }
 
 .contact-us{
+  align-items: center;
   font-family: 'Poppins', sans-serif;
   display: flex;
   flex-direction: column;
   flex-wrap: wrap;
+  margin-bottom: 5vh;
 }
 
 .contact-us > *{
@@ -173,7 +178,7 @@ body {
 }
 
 .contact-us h1{
-  width: 15vw;
+  width: auto;
   font-family: 'Bebas Neue', sans-serif;
   letter-spacing: 5px;
   font-weight: 100;
@@ -281,6 +286,7 @@ textarea{
 }
 
 .rating-label p{
+  font-size: 18px;
   margin: 0;
 }
 
@@ -452,13 +458,13 @@ footer {
       margin-left: 0px;
     }
     .container p{
-      font-size: 3vw;
+      font-size: 18px;
     }
     .aboutflexitem{
       gap: 0;
     }
     .home-restaurant-name{
-      margin-bottom: 1vh;
+      margin-bottom: 3vh;
       height: 10vw;
       display: flex;
       flex-wrap: wrap;
@@ -467,19 +473,19 @@ footer {
       width: 80%;
     }
     .sizzle{
-      font-size: 10vw;
-      line-height: 10vw;
+      font-size: 14vw;
+      line-height: 14vw;
     }
     .sunway{
-      font-size: 10vw;
-      line-height: 10vw;
+      font-size: 14vw;
+      line-height: 14vw;
     }
     .trademark{
       font-size: 3vw;
     }
     .abouttext{
       margin-top: 4vh;
-      font-size: 6vw;
+      font-size: 10vw;
     }
     .footer-container {
       flex-direction: column; /* Stack sections vertically */
@@ -493,6 +499,28 @@ footer {
         justify-content: center;
 
     }
-    
+    .email-input{
+      width: inherit;
+    }
+    .input-box-email{
+      width: 250px;
+    }
+    .contact-us{
+      width: 95%;
+    }
+    .contact-us-form{
+      width: inherit;
+      height: 70vh;
+    }
+    .submitbtn{
+      flex-grow: 1;
+      margin: 0;
+    }
+    .profiles-item{
+      width: 150px;
+    }
+    .profiles-container{
+      gap: 10vw;
+    }
   }
   
