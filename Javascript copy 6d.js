@@ -362,7 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
         removeButton.onclick = () => {
             popUp();
             refId = removeCell.id;
-            
+
             quantities[refId] = Math.max(0, quantities[refId] - 1); // Decrement quantity but not below 0
             document.getElementById(`quantity-box${refId}`).value = quantities[refId]; // Update the quantity box
             if (quantities[i] === 0) {
@@ -589,26 +589,44 @@ document.addEventListener('DOMContentLoaded', () => {
         const checkoutOrder = document.getElementById('checkoutOrder');
         // Get the <span> element that closes the modal
         const closeBtn = document.getElementById('closeBtn');
+
         // Get the confirm order button
         const confirmOrder = document.getElementById('confirmOrder');
-        
+        // Get tooltip Id
         var orderTooltip = document.getElementById("orderTooltip");
-        // Show the tooltip immediately
+        
+        // Function to show tooltip when button is disabled and hovered
+        confirmOrder.addEventListener('mouseenter', (e) => {
+            if (confirmOrder.disabled) {
+                const buttonRect = confirmOrder.getBoundingClientRect();
+                // Calculate the position where the tooltip should appear
+                const tooltipX = e.clientX - buttonRect.left; // X relative to the button
+                const tooltipY = e.clientY - buttonRect.top;  // Y relative to the button
+    
+                orderTooltip.style.left = `${tooltipX + 10}px`; // Add some offset for better positioning
+                orderTooltip.style.top = `${tooltipY + 10}px`; // Add some offset for better positioning
+                orderTooltip.style.opacity = '1'; // Fade in the tooltip
+                orderTooltip.style.visibility = 'visible'; // Make the tooltip visible
+            }
+        });
+
+        // Function to hide tooltip when mouse leaves the button
+        confirmOrder.addEventListener('mouseleave', () => {
+            orderTooltip.style.opacity = '0'; // Fade out the tooltip
+            orderTooltip.style.visibility = 'hidden'; // Hide the tooltip
+        });
+
+        // Function to handle button enable/disable state changes
+        confirmOrder.addEventListener('change', () => {
+            if (!confirmOrder.disabled) {
+                orderTooltip.style.visibility = 'hidden'; // Ensure tooltip is hidden when button is not disabled
+                orderTooltip.style.opacity = '0'; // Ensure opacity is 0 when hidden
+            }
+        });
+            
 
         // When the user clicks the button, open the modal
         checkoutOrder.onclick = function() {
-            
-            if (confirmOrder.disabled === true || orderCount === 0) {
-                orderCount += 1;
-                console.log("times clicked: " + orderCount)
-                // Tooltip visibility
-                orderTooltip.style.visibility = "visible";
-                orderTooltip.style.opacity = 1;
-                // Set a timeout to hide the tooltip after 1 second (fade-out effect)
-                setTimeout(function() {
-                    orderTooltip.style.opacity = 0; // Start fading out
-                }, 1000); // 1 second delay before starting fade-out
-            }
 
             // Get order table
             const table = document.getElementById('oTable');

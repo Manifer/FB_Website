@@ -629,11 +629,6 @@ body {
     cursor: not-allowed;
 }
 
-.confirmOrder:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
 .radiogroup {
     display: flex;
     align-items: center;
@@ -903,6 +898,16 @@ caption {
     padding: 10px;
     border-radius: 5px;
     pointer-events: none; /* Prevents interference with other elements */
+    z-index: 101;
+}
+
+.confirmOrder:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.confirmOrderWrapper{
+    position: relative;
 }
 
 /* general order stuff */
