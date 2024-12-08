@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         });
     }
-
+    isAdd=false;
     // Function to add items to the order and calculate the price
     function addToOrder() {
         
@@ -194,7 +194,8 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleOrderSection(true);
 
         // Show a pop-up message stating order has been added
-        popUp();
+        isAdd=true;
+        popUp(isAdd);
     
         // Create a single table for the order summary
         const orderTable = document.createElement("table");
@@ -359,8 +360,9 @@ document.addEventListener('DOMContentLoaded', () => {
         removeCell.id = setId;
 
         removeButton.onclick = () => {
-            
+            popUp();
             refId = removeCell.id;
+            
             quantities[refId] = Math.max(0, quantities[refId] - 1); // Decrement quantity but not below 0
             document.getElementById(`quantity-box${refId}`).value = quantities[refId]; // Update the quantity box
             if (quantities[i] === 0) {
@@ -403,7 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
         removeCell.id = setId;
 
         removeButton1.onclick = () => {
-
+            popUp();
             refId = parseInt(removeCell.id);
 
             for (let i = 1; i<=6; i++) {
@@ -503,13 +505,17 @@ document.addEventListener('DOMContentLoaded', () => {
     let lastPopupPosition = 20;  // Variable to track the last popup's bottom position
     let isAnyPopupVisible = false;  // To track if there are any popups on the screen
 
-    function popUp() {
+    function popUp(isAdd) {
         // Create a new div for the popup
         const popUp = document.createElement("div");
         popUp.classList.add("popUpStyle");
 
         // Set the message inside the new popup
-        popUp.textContent = "Order Added!";
+        if (isAdd) {
+            popUp.textContent = "Order Added!";
+        } else {
+            popUp.textContent = "Order Removed!";
+        }
 
         // Select the container (e.g., a div with class or id 'popUpContainer')
         const popUpContainer = document.getElementById('popUpContainer');
