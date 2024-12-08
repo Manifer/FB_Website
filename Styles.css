@@ -785,6 +785,10 @@ background-repeat: repeat;
     transition: 0.15s;
 }
 
+.addToOrderPromo:hover{
+    background: linear-gradient(to right, rgba(255, 120, 85), rgba(255, 174, 108))
+}
+
 .modalPromoFont {
     color: #f0a500;
     text-align: center;
