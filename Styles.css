@@ -364,6 +364,18 @@ body {
     border-right:#FFF0B5 1px solid;
 }
 
+.remove-button {
+    background-color: #f0f0f0; /* default background color */
+    color: red;
+    border: 1px solid black;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.remove-button:hover {
+    background-color: rgb(146, 146, 146); /* darker color on hover */
+}
+
 .nav img {
     padding: 0; /* Removes any padding */
     margin: 0;

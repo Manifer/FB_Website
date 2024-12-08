@@ -200,6 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const orderTable = document.createElement("table");
         orderTable.id = 'oTable';
         orderTable.style.backgroundColor = "#FFF0B5";
+        orderTable.style.borderRadius = "5px";
         const tBody = orderTable.createTBody(); // Create a single tbody for the whole table
         let isRadio = false;
 
@@ -351,6 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         removeButton.textContent = "X";
         removeButton.style.color = "red";
+        removeButton.classList.add("remove-button");
         removeCell.appendChild(removeButton);
 
         let setId = parseInt(cell0.id.split('-')[0]);
@@ -394,6 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         removeButton1.textContent = "X";
         removeButton1.style.color = "red";
+        removeButton1.classList.add("remove-button");
         removeCell.appendChild(removeButton1);
     
         let setId = parseInt(cell0.id.split('-')[0]);
