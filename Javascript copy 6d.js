@@ -202,6 +202,8 @@ document.addEventListener('DOMContentLoaded', () => {
         orderTable.id = 'oTable';
         orderTable.style.backgroundColor = "#FFF0B5";
         orderTable.style.borderRadius = "5px";
+        orderTable.style.fontFamily = "'Poppins' ,sans-serif";
+        orderTable.style.fontSize = "16px"
         const tBody = orderTable.createTBody(); // Create a single tbody for the whole table
         let isRadio = false;
 
@@ -283,6 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Insert individual item total
             var cell3 = row.insertCell();
+            cell3.style.paddingLeft = '15px';
             cell3.textContent = itemTotal.toFixed(2);
 
             // Insert "remove" button in the last cell
@@ -314,6 +317,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Insert item total price
             var cell3 = row.insertCell();
+            cell3.style.paddingLeft = '15px';
             cell3.textContent = `${itemTotal.toFixed(2)}`;
 
             // Insert remove button
@@ -384,6 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 cell2.style.paddingLeft = '55px';
                 cell2.textContent = "x" + quantities[i];
 
+                cell3.style.paddingLeft = '15px';
                 cell3.textContent = itemTotal.toFixed(2);
             }
             updateTotalPrice(); // Recalculate the total price
@@ -435,6 +440,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     cell2.style.paddingLeft = '55px';
                     cell2.textContent = `x${radioQuantities[key]}`;
 
+                    cell3.style.paddingLeft = '15px';
                     cell3.textContent = `${itemTotal.toFixed(2)}`;
                 }
             } else if (key.startsWith("cold")) {
@@ -458,6 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     cell2.style.paddingLeft = '55px';
                     cell2.textContent = `x${radioQuantities[key]}`;
 
+                    cell3.style.paddingLeft = '15px';
                     cell3.textContent = `${itemTotal.toFixed(2)}`;
                 }
             }
@@ -512,8 +519,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Set the message inside the new popup
         if (isAdd) {
+            popUp.style.fontFamily = "'Poppins', sans-serif";
             popUp.textContent = "Order Added!";
         } else {
+            popUp.style.fontFamily = "'Poppins', sans-serif";
             popUp.textContent = "Order Removed!";
         }
 
@@ -694,6 +703,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Clear the modal table body before copying
         modalTable.innerHTML = '';
+        modalTable.style.fontFamily = "'Poppins', sans-serif";
 
         // if table
         if (originalTable) {
