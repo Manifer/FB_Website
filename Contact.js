@@ -29,9 +29,14 @@ function removeLastNameError(){
 
 }
 function removeEmailError(){
-    const passwordError = document.getElementById('email-error');
-    passwordError.textContent = '';
+    const emailError = document.getElementById('email-error');
+    emailError.textContent = '';
     document.forms[0].elements['email'].classList.remove('error');
+
+}function removeMessageError(){
+    const messageError = document.getElementById('message-error');
+    messageError.textContent = '';
+    document.forms[0].elements['message'].classList.remove('error');
 
 }
 
@@ -43,10 +48,13 @@ function validateForm(event){
     const firstname = document.forms[0].elements['name'].value;
     const lastname = document.forms[0].elements['last-name'].value;
     const email = document.forms[0].elements['email'].value;
+    const message = document.forms[0].elements['message'].value;
+
 
     const firstnameError = document.getElementById('firstname-error');
     const lastnameError = document.getElementById('lastname-error');
     const emailError = document.getElementById('email-error');
+    const messageError = document.getElementById('message-error');
     
     removeEmailError();
     removeFirstNameError();
@@ -60,7 +68,7 @@ function validateForm(event){
         document.forms[0].elements['name'].classList.add('error');
         isValid = false;
     } else if(hasSymbols(firstname)){
-        firstnameError.textContent = "Names cannot have spaces or symbols"
+        firstnameError.textContent = "Names cannot have symbols"
         document.forms[0].elements['name'].classList.add('error')
         isValid = false;
     } 
@@ -70,7 +78,7 @@ function validateForm(event){
         document.forms[0].elements['last-name'].classList.add('error');
         isValid = false;
     } else if(hasSymbols(lastname)){
-        lastnameError.textContent = "Names cannot have spaces or symbols"
+        lastnameError.textContent = "Names cannot have symbols"
         document.forms[0].elements['last-name'].classList.add('error')
         isValid = false;
     } 
@@ -85,8 +93,14 @@ function validateForm(event){
         isValid = false;
     }
 
+    if(!message){
+        messageError.textContent = "Message cannot be empty";
+        document.forms[0].elements['message'].classList.add('error');
+        isValid = false;
+    }
+
     if(isValid){
-        window.alert("Message has been sent! We will get back to you shortly...");
+        window.alert("Submission successful! We will get back to you shortly...");
         document.forms[0].reset();
         window.location.href = 'Contact.html';
 
@@ -94,6 +108,7 @@ function validateForm(event){
         document.getElementById('firstname-error').addEventListener('click', removeFirstNameError)
         document.getElementById('lastname-error').addEventListener('click', removeLastNameError)
         document.getElementById('email-error').addEventListener('click', removeEmailError)
+        document.getElementById('message-error').addEventListener('click', removeMessageError)        
     }
 }
 

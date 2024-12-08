@@ -63,7 +63,7 @@ function validateForm(event){
 
     if(!password){
         passwordError.textContent = "Password cannot be empty";
-        document.forms[0].elements['username'].classList.add('error');
+        document.forms[0].elements['userpass'].classList.add('error');
         isValid = false;
     }else if(hasWhiteSpace(password) || hasSymbols(password)){
         passwordError.textContent = "Username cannot have spaces or symbols";

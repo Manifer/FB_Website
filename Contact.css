@@ -20,6 +20,10 @@ body {
   text-decoration: underline;
 } 
 
+input, textarea{
+  font-family: 'Poppins', sans-serif;
+}
+
 .nav {
     float: left;
     width: 90px;
@@ -456,12 +460,12 @@ footer {
   }
 
   /* Input error styling */
-input.error {
+input.error, textarea.error {
   border: 2px solid red;
 }
 
 /* Error message styling */
-.firstname-error-msg , .lastname-error-msg, .email-error-msg {
+.firstname-error-msg , .lastname-error-msg, .email-error-msg , .message-error-msg{
   color: #FFF0B8;
   font-size: 0.9em;
   padding: 0;
@@ -531,7 +535,7 @@ input.error {
     }
     .contact-us-form{
       width: inherit;
-      height: 80vh;
+      height: 85vh;
     }
     .submitbtn{
       flex-grow: 1;
