@@ -108,14 +108,14 @@
             </div>
     
             <div class="image-promotion-container">
-                <div class="image-promotion">30% Off on Your First Order!</div>
+                <div class="image-promotion" style="font-family: 'bebas neue', 'Poppins', sans-serif;">30% Off on Your First Order &#x1F525;&#x1F525;</div>
                 <div class="image-container">
                     <div class="image-item" id="promo1">
                         <!-- 30% OFF label inside the image container -->
                         <div class="discount-label">30% OFF</div>
                         <img src="Images/img9.jpg" alt="Image 1" class="image">
                         <div class="food-price-container">
-                            <div class="food-name">BEESE CHURGER SET</div>
+                            <div class="food-name">DOUBLE BEAST</div>
                             <div class="price-container">
                                 <span class="original-price">RM 10</span>
                                 <span class="discounted-price">RM 7</span>
@@ -149,35 +149,38 @@
                     </div>
                 </div>
                 <!-- The promotions modal structure -->
-                <div id="promoModal1" class="modalPromo">
+                <div id="promoModal1" class="modalPromo" style="font-family: 'bebas neue', 'Poppins', sans-serif;">
                     <div class="modalPromoContent">
                         <span id="closePromoBtn1" class="close">&times;</span> 
-                        <p class="modalPromoFont">Would you like to purchase</p>
-                        <h2 class="modalPromoFont">SUNWAY SIZZLE's Promotional offer?</h2>
+                        <p class="modalPromoFont" style="font-size: 24px;">Would you like to get</p>
+                        <h2 class="modalPromoFont">SUNWAY SIZZLE's <span style="font-size: 32px;">Promotional offer ?</span></h2>
+                        <br>
                         <div style="text-align: center;">
-                            <button id="addToOrder27" class="addToOrderPromo">Add to Order</button>
+                            <button id="addToOrder27" class="addToOrderPromo">ORDER NOW!</button>
                         </div>
                         <p style="text-align: center; color: #888;">Click the "X" or anywhere else to exit this screen!</p>
                     </div>
                 </div>
-                <div id="promoModal2" class="modalPromo">
+                <div id="promoModal2" class="modalPromo" style="font-family: 'bebas neue', 'Poppins', sans-serif;">
                     <div class="modalPromoContent">
                         <span id="closePromoBtn2" class="close">&times;</span> 
-                        <p class="modalPromoFont">Would you like to purchase</p> 
-                        <h2 class="modalPromoFont">SUNWAY SIZZLE's Promotional offer?</h2> 
+                        <p class="modalPromoFont" style="font-size: 24px;">Would you like to get</p> 
+                        <h2 class="modalPromoFont">SUNWAY SIZZLE's <span style="font-size: 32px;">Promotional offer ?</span></h2> 
+                        <br>
                         <div style="text-align: center;">
-                            <button id="addToOrder28" class="addToOrderPromo">Add to Order</button>
+                            <button id="addToOrder28" class="addToOrderPromo">ORDER NOW!</button>
                         </div>
                         <p style="text-align: center; color: #888;">Click the "X" or anywhere else to exit this screen!</p>
                     </div>
                 </div>
-                <div id="promoModal3" class="modalPromo">
+                <div id="promoModal3" class="modalPromo" style="font-family: 'bebas neue', 'Poppins', sans-serif;">
                     <div class="modalPromoContent">
                         <span id="closePromoBtn3" class="close">&times;</span> 
-                        <p class="modalPromoFont">Would you like to purchase</p>
-                        <h2 class="modalPromoFont">SUNWAY SIZZLE's Promotional offer?</h2>
+                        <p class="modalPromoFont" style="font-size: 24px;">Would you like to get</p>
+                        <h2 class="modalPromoFont">SUNWAY SIZZLE's <span style="font-size: 32px;">Promotional offer ?</span></h2>
+                        <br>
                         <div style="text-align: center;">
-                            <button id="addToOrder29" class="addToOrderPromo">Add to Order</button>
+                            <button id="addToOrder29" class="addToOrderPromo">ORDER NOW!</button>
                         </div>
                         <p style="text-align: center; color: #888;">Click the "X" or anywhere else to exit this screen!</p>
                     </div>
@@ -917,14 +920,14 @@
                             </div>
                         </div>
                         <div style="text-align: center;">
-                            <h3 style="width: 50%; display: inline-block;">Your Order</h3>
+                            <h3 style="width: 50%; display: inline-block; color: #FFF0B5; font-size: 24px; font-family: 'Bebas Neue', sans-serif;">Y o u r &nbsp;&nbsp;&nbsp; O r d e r</h3>
                         </div>
                     </td>
                 </tr>
                 <tr class="orderSection" style="display: none;">
                     <td colspan="5">
-                        <div class="orderFlexContainer">
-                            <div class="orderFlexDesc">Item Description</div>
+                        <div class="orderFlexContainer" style="font-size: 20px; font-family: 'Bebas Neue', sans-serif; color: #FFF0B5; letter-spacing: 5px; font-weight: 100;">
+                            <div class="orderFlexDesc">Item</div>
                             <div class="orderFlexItem">Quantity</div>
                             <div class="orderFlexItem">Price (RM)</div>
                             <div class="orderFlexItem">Remove</div>
@@ -946,29 +949,29 @@
                 <!-- This row will show the total price -->
                 <tr id="totalPriceRow" style="display: none;">
                     <td colspan="5">
-                        <h4 style="text-align: right; padding-right: 5%;">Total Price: RM <span style="font-size: larger;" id="total-price">0.00</span></h4>
+                        <h4 style="text-align: right; padding-right: 5%; color: #FFF0B5; font-family: 'Bebas Neue' ,sans-serif;">T o t a l : &nbsp;&nbsp;<span style="font-size: 36px;">RM <span id="total-price">0.00</span></span></h4>
                     </td>
                 </tr>
                 <tr id="modalOrderSection" style="display: none;">
                     <td colspan="5">
                         <!-- Button to show final order list -->
-                        <button class="buttonOrder" id="checkoutOrder">Checkout</button>
+                        <button class="buttonOrder" id="checkoutOrder" style=" font-size: 24px; font-family: 'Poppins' ,sans-serif;">Checkout</button>
 
                         <!-- The modal structure -->
                         <div id="confirmModal" class="modalOrder">
                             <div class="modalOrderContent">
-                                <div>
+                                <div style="font-family: 'Bebas Neue' ,sans-serif;">
                                     <span id="closeBtn" class="close">&times;</span> <br>
-                                    <h4 class="modalOrderFont">Hi, <span id="order-confirm-username"></span></h4>
-                                    <h3 class="modalOrderFont">Order Checkout</h3> 
+                                    <h4 style="font-size: 18px;" class="modalOrderFont">Hi, <span id="order-confirm-username"></span></h4>
+                                    <h3 style="font-size: 24px;" class="modalOrderFont">O r d e r &nbsp;&nbsp; C h e c k o u t</h3> 
                                 </div>
                                 <div class="modalTableContainer">
                                     <table id="modalTable" class="modalTableBody">
                                         <thead>
-                                            <tr>
-                                                <th class="modalOrderFont">Item Description </th>
-                                                <th class="modalOrderFont">Quantity </th>
-                                                <th class="modalOrderFont">Price (RM) </th>
+                                            <tr style="font-size: 20px; font-family: 'Bebas Neue' ,sans-serif;">
+                                                <th class="modalOrderFont">I t e m</th>
+                                                <th class="modalOrderFont">Q u a n t i t y </th>
+                                                <th class="modalOrderFont">P r i c e (RM) </th>
                                             </tr>
                                         </thead>
                                         <div>
@@ -977,13 +980,13 @@
                                     </table>
                                     <br>
                                 </div>
-                                <div>
-                                    <p style="font-size: large; text-align: right; color: white; padding-right: 10%;">Total Price: RM <span style="font-size: larger;" id="getTotal"></span> </p>
+                                <div style="font-family: 'Bebas Neue' ,sans-serif; color: #FFF0B5;">
+                                    <p style="font-size: 16px; text-align: right; color: white; padding-right: 10%;">T o t a l : &nbsp;&nbsp;<span style="font-size: 28px;">RM <span id="getTotal"></span></span> </p>
                                     <button id="takeDine1" class="takeDine">Take Away</button>
                                     <button id="takeDine2" class="takeDine">Dine In</button>
                                     <br> <br>
                                     <div class="confirmOrderWrapper">
-                                        <button class="buttonOrder" id="confirmOrder" style="text-align: center;">Confirm Order</button> <br>
+                                        <button class="buttonOrder" style="font-size: 24px; font-family: 'Poppins' ,sans-serif;" id="confirmOrder" style="text-align: center;">Confirm Order</button> <br>
                                         <div id="orderTooltip" class="tooltip">Please select a dining option</div>
                                     </div>
                                     <p style="text-align: center; color: #888;"><small> Click the "X" or anywhere else to exit this screen!. </small></p>

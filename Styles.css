@@ -587,12 +587,13 @@ body {
 .addToOrderMenu {
     background: linear-gradient(to right, rgba(255, 89, 61), rgba(254, 129, 72));
     color: white;
+    font-family: 'Poppins', sans-serif;
     font-size: 15px;
     border: 1px solid white;
     border-radius: 20px;
     cursor: pointer;
     padding: 7px 20px;
-    width: 135px;
+    width: 140px;
     align-items: center;
     margin-right: 13px;
     transition: 0.15s;
@@ -605,6 +606,7 @@ body {
 .takeDine {
     background: transparent;
     color: white;
+    font-family: 'Poppins', sans-serif;
     font-size: 15px;
     border: 1px solid white;
     border-radius: 20px;
@@ -756,23 +758,35 @@ caption {
 
 /*Promotion modal*/
 .modalPromoContent {
-    background-color: #262a2b;
+    background-image: repeating-linear-gradient(45deg, 
+        #262a2b, 
+        #2a2f30 25%, 
+        #333b3c 50%, 
+        #3d4647 75%, 
+        #262a2b 100%);
+background-repeat: repeat;
     margin: 15% auto;
     padding: 20px;
     border: 1px solid #888;
-    width: 80%; /* Modal width */
+    width: 40%; /* Modal width */
 }
 
 .addToOrderPromo {
     background: linear-gradient(to right, rgba(255, 89, 61), rgba(254, 129, 72));
     color: white;
-    font-size: 15px;
+    font-family: 'Poppins' ,sans-serif;
+    font-size: 20px;
+    font-weight: bold;
     border: 1px solid white;
     border-radius: 20px;
     cursor: pointer;
     padding: 7px 20px;
-    width: 135px;
+    width: 175x;
     transition: 0.15s;
+}
+
+.addToOrderPromo:hover{
+    background: linear-gradient(to right, rgba(255, 120, 85), rgba(255, 174, 108))
 }
 
 .modalPromoFont {
@@ -806,8 +820,18 @@ caption {
     flex-grow: 0.5; 
 }
 
+.buttonOrder:hover{
+    background: linear-gradient(to right, rgba(255, 120, 85), rgba(255, 174, 108))
+}
+
 .modalOrderContent {
-    background-color: #262a2b;
+    background-image: repeating-linear-gradient(45deg, 
+        #262a2b, 
+        #2a2f30 25%, 
+        #333b3c 50%, 
+        #3d4647 75%, 
+        #262a2b 100%);
+    background-repeat: repeat;
     margin: 15% auto;
     padding: 20px;
     border: 1px solid #888;
@@ -868,6 +892,7 @@ caption {
   }
 
 .hoverText {
+    font-family: sans-serif;
     visibility: hidden;
     position: absolute;
     top: 110%;

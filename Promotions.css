@@ -89,6 +89,7 @@
 
 /* Added 30% OFF label flexbox */
 .discount-label {
+    font-family: 'bebas neue', 'Poppins', sans-serif;
     position: absolute;
     top: 10px;
     left: 50%;
@@ -121,7 +122,8 @@
 
 /* Style for the food name */
 .food-name {
-    font-size: 1.5rem;
+    font-family: 'bebas neue', 'Poppins', sans-serif;
+    font-size: 2rem;
     margin: 15px 0;
     font-weight: bold;
     color: #333;
@@ -138,12 +140,16 @@
 
 /* Strikethrough style for the original price */
 .original-price {
+    font-family: 'bebas neue', 'Poppins', sans-serif;
     text-decoration: line-through;
-    color: #D3D3D3;
+    font-size: 24px;
+    color: #afaeae;
 }
 
 /* Style for the discounted price */
 .discounted-price {
+    font-family: 'bebas neue', 'Poppins', sans-serif;
+    font-size: 42px;
     color: #D3D3D3; /* Color to highlight the discounted price */
     font-weight: bold;
 }  
