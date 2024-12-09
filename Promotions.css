@@ -7,8 +7,11 @@
 }
 
 .promotion {
-    font-size: 2.5rem;
+    font-size: 3rem;
     font-weight: bold;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 5px;
+    font-weight: 200;
     color: #FFF0B5;
     background-color: #262a2b;
     padding: 15px 30px;
