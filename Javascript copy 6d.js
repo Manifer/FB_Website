@@ -145,6 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
         24: 'D006: Strawberry Matcha Latte',
     }
     
+    let isAdd=false;
     // Loop through the "Add to Order" buttons (1 to 29)
     for (let i = 1; i <= 29; i++) {
         const addButton = document.getElementById(`addToOrder${i}`);
@@ -160,6 +161,9 @@ document.addEventListener('DOMContentLoaded', () => {
         let currentValue = parseInt(quantityBox.value);
         quantityBox.value = currentValue + 1;  // Increment quantity
         quantities[i] = currentValue + 1;     // Update the quantities object
+        // Show a pop-up message stating order has been added
+        isAdd=true;
+        popUp(isAdd);
         } else {
             let currentValue = parseInt(quantityBox.value);
             if (currentValue === 1){
@@ -168,6 +172,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentValue = Math.min(currentValue + 1, 1);
                 quantityBox.value = currentValue;
                 quantities[i] = currentValue;
+                // Show a pop-up message stating order has been added
+                isAdd=true;
+                popUp(isAdd);
             }
         }
         hotColdCheck();
@@ -178,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         });
     }
-    isAdd=false;
+    
     // Function to add items to the order and calculate the price
     function addToOrder() {
         
@@ -192,10 +199,6 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Reveal the order section and total price row
         toggleOrderSection(true);
-
-        // Show a pop-up message stating order has been added
-        isAdd=true;
-        popUp(isAdd);
     
         // Create a single table for the order summary
         const orderTable = document.createElement("table");
