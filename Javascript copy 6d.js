@@ -108,9 +108,9 @@ document.addEventListener('DOMContentLoaded', () => {
         25: 'DE003: Pineapple Upside-Down Cake',
         26: 'DE004: Churros',
         //promotions(distinct)
-        27: 'P001: BEESE CHURGER',
-        28: 'P002: BEESE CHURGER',
-        29: 'P003: BEESE CHURGER',
+        27: 'P001: DOUBLE BEAST',
+        28: 'P002: CRUNCH APEX',
+        29: 'P003: PIZZA MANIAC',
 
     };
 
