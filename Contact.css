@@ -278,6 +278,8 @@ input, textarea{
 
 textarea{
   height: 100px;
+  resize: vertical;
+  min-height: 150px;
 }
 
 .submission-container{
