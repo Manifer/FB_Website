@@ -111,6 +111,11 @@
 .image-item:hover .discount-label {
     opacity: 0.8;
 }
+
+.image-item:hover {
+    cursor: pointer;
+}
+
 .food-price-container {
     padding: 15px;
     font-size: 1.2rem;
