@@ -110,8 +110,8 @@ document.addEventListener('DOMContentLoaded', () => {
         26: 'DE004: Churros',
         //promotions(distinct)
         27: 'P001: DOUBLE BEAST',
-        28: 'P002: CRUNCH APEX',
-        29: 'P003: PIZZA MANIAC',
+        28: 'P002: GOLDEN SHOWER MEAL',
+        29: 'P003: MCSIGMA SPECIAL',
 
     };
 
@@ -709,7 +709,7 @@ document.addEventListener('DOMContentLoaded', () => {
         modalTable.innerHTML = '';
         modalTable.style.fontFamily = "'Poppins', sans-serif";
 
-        // if table
+        // if table exist
         if (originalTable) {
 
             // Loop through rows in the original table
