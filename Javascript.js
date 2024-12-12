@@ -1,3 +1,4 @@
+//ensure DOMcontent is loaded
 document.addEventListener('DOMContentLoaded', () => {
     // Object to store quantity values for each item
     var quantities = {};
@@ -731,6 +732,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // toggle hot and cold
     function hotCold() {
         for (let i = 1; i <= 6; i++) {
             const hotRadio = document.getElementById(`hot${i}`);
@@ -745,6 +747,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     
+    // check toggle status and add correct quantity
     function hotColdCheck() {
         for (let i = 1; i <= 6; i++) {
             const hotRadio = document.getElementById(`hot${i}`);
@@ -766,6 +769,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // uncheck other radio button if second radio button is checked
     function hotColdUnCheck() {
         for (let i = 1; i <= 6; i++) {
             const hotRadio = document.getElementById(`hot${i}`);

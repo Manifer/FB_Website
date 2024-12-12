@@ -1,4 +1,4 @@
-//function to check for white space dont ask me how it works idk
+//function to check for white space
 function hasWhiteSpace(s) { 
     return s.indexOf(' ') >= 0;
 }
@@ -15,7 +15,7 @@ function underCharLimit(s) {
 }
 
 
-
+// remove error message
 function removeUserError(){
     const usernameError = document.getElementById('username-error');
     usernameError.textContent= '';
@@ -31,7 +31,7 @@ function removePassError(){
 }
 
 
-
+// validate forms
 function validateForm(event){   
     event.preventDefault();
     
