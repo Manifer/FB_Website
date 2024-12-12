@@ -82,7 +82,7 @@ function validateForm(event){
         document.forms[0].reset();
         
         localStorage.setItem('username', username);
-        window.location.href = 'Hometrial.html';
+        window.location.href = 'Home.html';
 
     }else{
         document.getElementById('password-error').addEventListener('click', removePassError)
