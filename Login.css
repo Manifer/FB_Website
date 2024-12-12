@@ -9,10 +9,10 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh; /* 100 from viewport height */
+    min-height: 100vh; 
     background: url(Images/Loginbg.png) no-repeat;
     background-size: cover; /* Ensures the image covers the entire area */
-    background-position: center; /* Centers the image */
+    background-position: center;
 }
 
 .arrowbtn i{
